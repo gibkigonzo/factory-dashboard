@@ -23,6 +23,7 @@ dependencies:
       add: cargo add --manifest-path src-tauri/Cargo.toml
       add_dev: cargo add --manifest-path src-tauri/Cargo.toml --dev
       features: --features
+      target: --target # skrzynia tylko dla jednej platformy, np. magazyn kluczy Androida
 
 zones:
   security:
