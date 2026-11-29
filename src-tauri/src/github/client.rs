@@ -1,7 +1,7 @@
 //! The single place where requests to GitHub are made.
 
 use super::TokenSource;
-use super::allowlist::is_allowed;
+use super::allowlist::is_allowed_request;
 use super::etag::EtagCache;
 use chrono::{DateTime, Local, TimeZone};
 use serde::{Deserialize, Serialize};
@@ -154,7 +154,7 @@ impl GithubClient {
     where
         Tz::Offset: std::fmt::Display,
     {
-        if !is_allowed(&request.method, &request.path) {
+        if !is_allowed_request(&request.method, &request.path, request.body.as_ref()) {
             return Err(GithubError::blocked());
         }
         let token = tokens.token().ok_or_else(GithubError::no_token)?;
