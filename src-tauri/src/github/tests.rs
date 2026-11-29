@@ -118,7 +118,13 @@ impl TestServer {
 }
 
 fn request(method: &str, path: &str) -> GithubRequest {
-    let body = (method == "POST").then(|| json!({ "x": 1 }));
+    let body = (method == "POST").then(|| {
+        if path.ends_with("/dispatches") {
+            json!({ "ref": "main", "inputs": { "stage": "plan" } })
+        } else {
+            json!({ "x": 1 })
+        }
+    });
     GithubRequest {
         method: method.to_string(),
         path: path.to_string(),
@@ -153,8 +159,36 @@ const ALLOWED: &[(&str, &str)] = &[
     ("POST", "/repos/o/r/issues/7/reactions"),
     ("POST", "/repos/o/r/issues/comments/9/reactions"),
     ("POST", "/repos/o/r/issues/7/labels"),
-    ("POST", "/repos/o/r/actions/workflows/ci.yml/dispatches"),
+    (
+        "POST",
+        "/repos/o/r/actions/workflows/factory.yml/dispatches",
+    ),
 ];
+
+/// Workflow dispatches that must be blocked: path, request body.
+fn blocked_dispatches() -> Vec<(&'static str, Option<serde_json::Value>)> {
+    let factory = "/repos/o/r/actions/workflows/factory.yml/dispatches";
+    vec![
+        (
+            "/repos/o/r/actions/workflows/release.yml/dispatches",
+            Some(json!({ "ref": "main" })),
+        ),
+        (
+            "/repos/o/r/actions/workflows/ci.yml/dispatches",
+            Some(json!({ "ref": "main" })),
+        ),
+        (
+            "/repos/o/r/actions/workflows/12345/dispatches",
+            Some(json!({ "ref": "main" })),
+        ),
+        (factory, Some(json!({ "ref": "develop" }))),
+        (factory, Some(json!({ "ref": "refs/heads/main" }))),
+        (factory, Some(json!({ "ref": 1 }))),
+        (factory, Some(json!({ "inputs": { "stage": "plan" } }))),
+        (factory, Some(json!("main"))),
+        (factory, None),
+    ]
+}
 
 const BLOCKED: &[(&str, &str)] = &[
     ("DELETE", "/repos/o/r"),
@@ -200,6 +234,19 @@ fn blocked_operations_never_reach_server() {
 }
 
 #[test]
+fn blocked_dispatches_never_reach_server() {
+    let server = TestServer::start(200, &[], "{}");
+    for (path, body) in blocked_dispatches() {
+        let mut req = request("POST", path);
+        req.body = body.clone();
+        let error = send(&server, req).unwrap_err();
+        assert_eq!(error.message, BLOCKED_MESSAGE, "{path} {body:?}");
+        assert_eq!(serde_json::to_value(&error).unwrap()["kind"], "blocked");
+    }
+    assert_eq!(server.recorded().len(), 0);
+}
+
+#[test]
 fn allowlist_rejects_traversal_encoded_segments_and_unknown_methods() {
     let rejected = [
         ("GET", "repos/o/r"),
@@ -216,6 +263,15 @@ fn allowlist_rejects_traversal_encoded_segments_and_unknown_methods() {
         ("HEAD", "/repos/o/r"),
         ("OPTIONS", "/repos/o/r"),
         ("PUT", "/repos/o/r/issues/7/labels"),
+        (
+            "POST",
+            "/repos/o/r/actions/workflows/release.yml/dispatches",
+        ),
+        ("POST", "/repos/o/r/actions/workflows/12345/dispatches"),
+        (
+            "POST",
+            "/repos/o/r/actions/workflows/Factory.yml/dispatches",
+        ),
     ];
     for (method, path) in rejected {
         assert!(!is_allowed(method, path), "{method} {path}");
@@ -420,7 +476,7 @@ fn write_requests_bypass_etag_cache() {
         "/repos/o/r/issues/7/reactions",
         "/repos/o/r/issues/7/labels",
         "/repos/o/r/issues",
-        "/repos/o/r/actions/workflows/ci.yml/dispatches",
+        "/repos/o/r/actions/workflows/factory.yml/dispatches",
     ];
     for path in writes {
         let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");
