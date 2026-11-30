@@ -535,6 +535,88 @@ fn not_modified_without_cache_entry_is_http_error() {
     assert_eq!(value["status"], 304);
 }
 
+#[derive(Default)]
+struct MemoryStore(Mutex<Option<String>>);
+
+impl crate::auth::TokenStore for MemoryStore {
+    fn get(&self) -> Result<Option<String>, crate::auth::StoreError> {
+        Ok(self.0.lock().unwrap().clone())
+    }
+
+    fn set(&self, token: &str) -> Result<(), crate::auth::StoreError> {
+        *self.0.lock().unwrap() = Some(token.to_string());
+        Ok(())
+    }
+
+    fn delete(&self) -> Result<(), crate::auth::StoreError> {
+        *self.0.lock().unwrap() = None;
+        Ok(())
+    }
+}
+
+type SignedIn = (
+    Arc<GithubClient>,
+    Arc<crate::auth::AuthService>,
+    Arc<MemoryStore>,
+);
+
+fn signed_in_service(server: &TestServer) -> SignedIn {
+    let client = Arc::new(GithubClient::new(&server.url));
+    let store = Arc::new(MemoryStore(Mutex::new(Some(TOKEN.to_string()))));
+    let auth = Arc::new(crate::auth::AuthService::new(
+        &server.url,
+        store.clone(),
+        Arc::clone(&client),
+    ));
+    (client, auth, store)
+}
+
+fn get_with(
+    client: &GithubClient,
+    auth: &crate::auth::AuthService,
+) -> Result<GithubResponse, GithubError> {
+    client.send_in(auth, request("GET", "/user/repos"), &utc_plus_one())
+}
+
+#[test]
+fn invalid_token_deletes_token_and_gives_session_expired() {
+    let server = TestServer::start(401, &[], "{\"message\":\"Bad credentials\"}");
+    let (client, auth, store) = signed_in_service(&server);
+    let error = get_with(&client, &auth).unwrap_err();
+    assert_eq!(
+        serde_json::to_value(&error).unwrap()["kind"],
+        "invalid_token"
+    );
+    assert_eq!(crate::auth::TokenStore::get(store.as_ref()).unwrap(), None);
+    assert_eq!(auth.status().message, "Sesja wygasła. Zaloguj się ponownie");
+}
+
+#[test]
+fn logout_clears_etag_cache() {
+    let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");
+    let (client, auth, _) = signed_in_service(&server);
+    get_with(&client, &auth).unwrap();
+    auth.logout();
+    auth.sign_in(TOKEN);
+    get_with(&client, &auth).unwrap();
+    assert_eq!(server.recorded()[1].if_none_match, None);
+}
+
+#[test]
+fn new_token_does_not_reuse_cached_response() {
+    let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");
+    let (client, auth, _) = signed_in_service(&server);
+    get_with(&client, &auth).unwrap();
+    auth.sign_in("gho_another_token");
+    get_with(&client, &auth).unwrap();
+    let recorded = server.recorded();
+    assert_eq!(recorded[1].if_none_match, None);
+    assert_eq!(
+        recorded[1].authorization.as_deref(),
+        Some("Bearer gho_another_token")
+    );
+}
+
 #[test]
 fn etag_cache_evicts_oldest_over_limit() {
     let mut cache = super::etag::EtagCache::with_limit(2);

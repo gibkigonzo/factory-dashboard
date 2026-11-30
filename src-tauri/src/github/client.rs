@@ -136,6 +136,13 @@ impl GithubClient {
         }
     }
 
+    /// Drops every cached response, e.g. when the token changes.
+    pub fn clear_cache(&self) {
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.clear();
+        }
+    }
+
     pub fn send(
         &self,
         tokens: &dyn TokenSource,
@@ -200,7 +207,11 @@ impl GithubClient {
                 }
                 Ok(GithubResponse { status, body })
             }
-            Err(ureq::Error::Status(401, _)) => Err(GithubError::invalid_token()),
+            Err(ureq::Error::Status(401, _)) => {
+                tokens.invalidate();
+                self.clear_cache();
+                Err(GithubError::invalid_token())
+            }
             Err(ureq::Error::Status(status, response)) => {
                 if status == 403 || status == 429 {
                     let exhausted = response.header("x-ratelimit-remaining") == Some("0");

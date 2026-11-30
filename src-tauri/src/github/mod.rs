@@ -4,7 +4,7 @@ mod allowlist;
 mod client;
 mod etag;
 
-pub use client::{GithubClient, GithubError, GithubRequest, GithubResponse};
+pub use client::{API_BASE, GithubClient, GithubError, GithubRequest, GithubResponse};
 
 use std::sync::Arc;
 
@@ -14,15 +14,9 @@ mod tests;
 /// Where the token comes from. The token never leaves the native side.
 pub trait TokenSource: Send + Sync {
     fn token(&self) -> Option<String>;
-}
 
-/// Placeholder until the login task adds the keychain-backed source.
-pub struct NoToken;
-
-impl TokenSource for NoToken {
-    fn token(&self) -> Option<String> {
-        None
-    }
+    /// Called when GitHub rejects the token (401): the source drops it.
+    fn invalidate(&self) {}
 }
 
 pub struct GithubState {
@@ -31,15 +25,8 @@ pub struct GithubState {
 }
 
 impl GithubState {
-    pub fn new(client: GithubClient, tokens: Arc<dyn TokenSource>) -> Self {
-        Self {
-            client: Arc::new(client),
-            tokens,
-        }
-    }
-
-    pub fn production() -> Self {
-        Self::new(GithubClient::new(client::API_BASE), Arc::new(NoToken))
+    pub fn new(client: Arc<GithubClient>, tokens: Arc<dyn TokenSource>) -> Self {
+        Self { client, tokens }
     }
 }
 
