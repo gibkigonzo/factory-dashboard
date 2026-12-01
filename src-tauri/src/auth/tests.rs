@@ -304,3 +304,18 @@ fn token_arriving_after_cancel_is_not_stored() {
     assert_eq!(kind(&waited), StatusKind::SignedOut);
     assert_eq!(store.get().unwrap(), None);
 }
+
+#[test]
+fn login_after_session_expired_clears_the_expired_state() {
+    let server = TestServer::start(code_body(900), vec![token_body()]);
+    let (auth, store) = service(&server.url);
+    store.set("gho_old_token").unwrap();
+    auth.invalidate("gho_old_token");
+    assert_eq!(kind(&auth.status()), StatusKind::SessionExpired);
+    assert_eq!(auth.token(), None);
+    auth.start().unwrap();
+    let status = auth.wait();
+    assert_eq!(kind(&status), StatusKind::SignedIn);
+    assert_eq!(kind(&auth.status()), StatusKind::SignedIn);
+    assert_eq!(auth.token().as_deref(), Some(TOKEN));
+}
