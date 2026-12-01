@@ -29,6 +29,11 @@ impl EtagCache {
         self.entries.get(key).cloned()
     }
 
+    pub fn clear(&mut self) {
+        self.entries.clear();
+        self.order.clear();
+    }
+
     pub fn put(&mut self, key: &str, etag: String, body: Value) {
         if self.entries.insert(key.to_string(), (etag, body)).is_none() {
             self.order.push_back(key.to_string());

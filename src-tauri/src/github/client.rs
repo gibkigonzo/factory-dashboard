@@ -136,6 +136,13 @@ impl GithubClient {
         }
     }
 
+    /// Drops every cached response, e.g. when the token changes.
+    pub fn clear_cache(&self) {
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.clear();
+        }
+    }
+
     pub fn send(
         &self,
         tokens: &dyn TokenSource,
@@ -193,14 +200,26 @@ impl GithubClient {
                 let etag = response.header("etag").map(str::to_string);
                 let text = response.into_string().map_err(|_| GithubError::network())?;
                 let body: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
-                if let (Some(key), Some(etag), 200) = (&cache_key, etag, status)
+                // The token may have changed while the request was in flight: then the
+                // response belongs to the old token and must not enter the cache.
+                let token_unchanged = tokens.token().as_deref() == Some(token.as_str());
+                if let (Some(key), Some(etag), 200, true) =
+                    (&cache_key, etag, status, token_unchanged)
                     && let Ok(mut cache) = self.cache.lock()
                 {
                     cache.put(key, etag, body.clone());
                 }
                 Ok(GithubResponse { status, body })
             }
-            Err(ureq::Error::Status(401, _)) => Err(GithubError::invalid_token()),
+            Err(ureq::Error::Status(401, _)) => {
+                // Only drop the session when the rejected token is still the current one:
+                // after a logout and a new login the new token must stay.
+                if tokens.token().as_deref() == Some(token.as_str()) {
+                    tokens.invalidate(&token);
+                    self.clear_cache();
+                }
+                Err(GithubError::invalid_token())
+            }
             Err(ureq::Error::Status(status, response)) => {
                 if status == 403 || status == 429 {
                     let exhausted = response.header("x-ratelimit-remaining") == Some("0");
