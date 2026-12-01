@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tablica: aplikacja-budzet</title>
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="board.css" />
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="sidebar-brand">Factory Dashboard</div>
+<nav class="nav" aria-label="Główna">
+<a href="projects.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /><path d="M8 10v4" /><path d="M12 10v2" /><path d="M16 10v6" /></svg>Projekty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" /></svg>Zadania</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>Koszty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>Ustawienia</a>
+</nav>
+<div class="sidebar-account">
+<span class="avatar" aria-hidden="true">W</span>
+<div>
+<div>wlasciciel</div>
+<div class="muted small">Zalogowano przez GitHuba</div>
+</div>
+</div>
+</aside>
+<main class="main">
+<a class="back-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Projekty</a>
+<header class="page-header">
+<div class="page-heading">
+<h1 class="page-title">aplikacja-budzet</h1>
+<p class="page-lead">10 otwartych zadań · odświeżono 2 min temu</p>
+<div class="project-status">
+<span class="badge badge-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>Limit do 14:30</span>
+<span class="muted">Etapy ruszą same o 14:30.</span>
+</div>
+</div>
+<div class="page-actions">
+<a class="button button-outline button-icon" href="https://github.com/" aria-label="Repo na GitHubie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span class="button-label">Repo na GitHubie</span></a>
+<a class="button button-icon" href="new-task.html" aria-label="Nowe zadanie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span class="button-label">Nowe zadanie</span></a>
+</div>
+</header>
+<button type="button" class="button button-outline column-picker" aria-haspopup="menu" aria-expanded="false">
+<span class="column-picker-label">Kolumna: Twoja decyzja <span class="badge badge-secondary">3</span></span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+</button>
+<div class="board">
+
+<section class="column" aria-labelledby="column-new">
+<h2 class="column-header"><span class="column-title" id="column-new">Nowe</span><span class="column-count">2</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#44</span> Powiadomienie o przekroczonym budżecie</a></h3>
+<div class="task-meta">
+<span class="badge badge-outline">notatka</span>
+</div>
+<div class="task-foot">
+<span>od 3 dni</span>
+
+</div>
+</article>
+</li>
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#45</span> Eksport wydatków do CSV</a></h3>
+<div class="task-meta">
+<span class="badge badge-outline">spec</span>
+</div>
+<div class="task-foot">
+<span>czeka na Twoją zgodę</span>
+
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-ready">
+<h2 class="column-header"><span class="column-title" id="column-ready">Gotowe</span><span class="column-count">1</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#43</span> Kategorie wydatków z ikonami</a></h3>
+
+<div class="task-foot">
+<span>czeka na plan</span>
+
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-needs-approval">
+<h2 class="column-header"><span class="column-title" id="column-needs-approval">Czeka na zgodę</span><span class="column-count">1</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#41</span> Synchronizacja z kontem bankowym</a></h3>
+
+<div class="task-foot">
+<span class="task-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg>nowe zależności: 2</span>
+<span class="task-cost">$0,48</span>
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-queued">
+<h2 class="column-header"><span class="column-title" id="column-queued">W kolejce</span><span class="column-count">1</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#42</span> Wykres wydatków w roku</a></h3>
+
+<div class="task-foot">
+<span class="task-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>czeka na #38</span>
+
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-in-progress">
+<h2 class="column-header"><span class="column-title" id="column-in-progress">W toku</span><span class="column-count">1</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#38</span> Wykres wydatków w miesiącu</a></h3>
+
+<div class="task-foot">
+<span>runda 2 z 3 · recenzja</span>
+<span class="task-cost">$1,94</span>
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column column-current" aria-labelledby="column-your-decision">
+<h2 class="column-header"><span class="column-title" id="column-your-decision">Twoja decyzja</span><span class="column-count">3</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#40</span> Import wyciągu z banku</a></h3>
+<div class="task-meta">
+<span class="badge badge-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>Pytanie do Ciebie</span>
+</div>
+<div class="task-foot">
+<span>plan czeka na odpowiedź</span>
+<span class="task-cost">$0,62</span>
+</div>
+</article>
+</li>
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#33</span> Budżet domowy dla kilku osób</a></h3>
+<div class="task-meta">
+<span class="badge">High</span>
+<span class="badge badge-outline">do Ciebie</span>
+</div>
+<div class="task-foot">
+<span>runda 3 z 3</span>
+<span class="task-cost">$4,12</span>
+</div>
+</article>
+</li>
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#36</span> Zmiana waluty w ustawieniach</a></h3>
+<div class="task-meta">
+<span class="badge badge-secondary">Low</span>
+<span class="badge badge-outline">scaliłaby</span>
+<span class="rating" role="img" aria-label="Twoja ocena: zgoda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg></span>
+</div>
+<div class="task-foot">
+<span>runda 1 z 3</span>
+<span class="task-cost">$1,08</span>
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-blocked">
+<h2 class="column-header"><span class="column-title" id="column-blocked">Zablokowane</span><span class="column-count">1</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#39</span> Logowanie przez Google</a></h3>
+
+<div class="task-foot">
+<span class="task-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m4.9 4.9 14.2 14.2" /></svg>brak klucza API w sekretach</span>
+<span class="task-cost">$0,35</span>
+</div>
+</article>
+</li>
+</ul>
+
+</section>
+
+<section class="column" aria-labelledby="column-done">
+<h2 class="column-header"><span class="column-title" id="column-done">Zrobione</span><span class="column-count">14</span></h2>
+<ul class="tasks">
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#31</span> Lista wydatków</a></h3>
+<div class="task-meta">
+<span class="badge badge-secondary">Low</span>
+<span class="badge badge-outline">scaliłaby</span>
+<span class="rating" role="img" aria-label="Twoja ocena: zgoda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg></span>
+</div>
+<div class="task-foot">
+<span></span>
+<span class="task-cost">$0,96</span>
+</div>
+</article>
+</li>
+
+<li>
+<article class="card card-sm">
+<h3 class="task-title"><a class="card-link" href="task.html"><span class="task-number">#30</span> Dodawanie wydatku</a></h3>
+<div class="task-meta">
+<span class="badge">High</span>
+<span class="badge badge-outline">do Ciebie</span>
+<span class="rating" role="img" aria-label="Twoja ocena: zgoda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg></span>
+</div>
+<div class="task-foot">
+<span></span>
+<span class="task-cost">$2,40</span>
+</div>
+</article>
+</li>
+</ul>
+<a class="column-more" href="#">Pokaż wszystkie (14)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+</section>
+</div>
+</main>
+<nav class="bottom-nav" aria-label="Główna">
+<a href="projects.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /><path d="M8 10v4" /><path d="M12 10v2" /><path d="M16 10v6" /></svg>Projekty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" /></svg>Zadania</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>Koszty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>Ustawienia</a>
+</nav>
+</div>
+</body>
+</html>
