@@ -78,7 +78,10 @@ fn production_sources(dir: &std::path::Path, found: &mut Vec<(String, String)>) 
     for entry in std::fs::read_dir(dir).unwrap() {
         let path = entry.unwrap().path();
         if path.is_dir() {
-            production_sources(&path, found);
+            // `tests/` holds the submodules of a `tests.rs`, which is test code too.
+            if path.file_name().is_some_and(|name| name != "tests") {
+                production_sources(&path, found);
+            }
             continue;
         }
         let name = path.file_name().unwrap().to_string_lossy().to_string();
