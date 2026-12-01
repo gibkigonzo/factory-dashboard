@@ -196,17 +196,21 @@ impl AuthService {
 
     pub fn logout(&self) -> AuthStatus {
         self.cancel();
-        let _ = self.store.delete();
         self.client.clear_cache();
+        if self.store.delete().is_err() {
+            // The token may still be in the keychain: do not claim a logout.
+            return AuthStatus::failed();
+        }
         self.session_expired.store(false, Ordering::SeqCst);
         AuthStatus::signed_out()
     }
 
     pub fn status(&self) -> AuthStatus {
-        if matches!(self.store.get(), Ok(Some(_))) {
-            AuthStatus::signed_in()
-        } else if self.session_expired.load(Ordering::SeqCst) {
+        if self.session_expired.load(Ordering::SeqCst) {
+            // A rejected token counts as gone even when the keychain would not delete it.
             AuthStatus::session_expired()
+        } else if matches!(self.store.get(), Ok(Some(_))) {
+            AuthStatus::signed_in()
         } else {
             AuthStatus::signed_out()
         }
@@ -228,13 +232,18 @@ impl AuthService {
 
 impl TokenSource for AuthService {
     fn token(&self) -> Option<String> {
+        if self.session_expired.load(Ordering::SeqCst) {
+            return None;
+        }
         self.store.get().ok().flatten()
     }
 
     fn invalidate(&self) {
+        // Mark the session first: if the keychain cannot delete the rejected token,
+        // it is still never used again and the UI asks for a new login.
+        self.session_expired.store(true, Ordering::SeqCst);
         let _ = self.store.delete();
         self.client.clear_cache();
-        self.session_expired.store(true, Ordering::SeqCst);
     }
 }
 

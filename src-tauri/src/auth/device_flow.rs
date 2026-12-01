@@ -16,8 +16,13 @@ pub struct DeviceCode {
     pub user_code: String,
     pub verification_uri: String,
     pub expires_in: u64,
-    #[serde(default)]
+    /// Seconds between polls; GitHub documents 5 as the default.
+    #[serde(default = "default_interval")]
     pub interval: u64,
+}
+
+fn default_interval() -> u64 {
+    5
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -48,29 +53,31 @@ fn agent() -> ureq::Agent {
         .build()
 }
 
-pub fn request_code(base: &str) -> Result<DeviceCode, FlowError> {
-    let url = format!("{}/login/device/code", base.trim_end_matches('/'));
-    let response = agent()
+fn post_form(base: &str, path: &str, form: &[(&str, &str)]) -> Result<ureq::Response, FlowError> {
+    let url = format!("{}{path}", base.trim_end_matches('/'));
+    agent()
         .post(&url)
         .set("Accept", "application/json")
         .set("User-Agent", "factory-dashboard")
-        .send_form(&[("client_id", CLIENT_ID)])
-        .map_err(map_error)?;
+        .send_form(form)
+        .map_err(map_error)
+}
+
+pub fn request_code(base: &str) -> Result<DeviceCode, FlowError> {
+    let response = post_form(base, "/login/device/code", &[("client_id", CLIENT_ID)])?;
     response.into_json().map_err(|_| FlowError::Failed)
 }
 
 pub fn poll(base: &str, device_code: &str) -> Result<PollOutcome, FlowError> {
-    let url = format!("{}/login/oauth/access_token", base.trim_end_matches('/'));
-    let response = agent()
-        .post(&url)
-        .set("Accept", "application/json")
-        .set("User-Agent", "factory-dashboard")
-        .send_form(&[
+    let response = post_form(
+        base,
+        "/login/oauth/access_token",
+        &[
             ("client_id", CLIENT_ID),
             ("device_code", device_code),
             ("grant_type", GRANT_TYPE),
-        ])
-        .map_err(map_error)?;
+        ],
+    )?;
     let body: PollResponse = response.into_json().map_err(|_| FlowError::Failed)?;
     if let Some(token) = body.access_token {
         return Ok(PollOutcome::Token(token));

@@ -28,5 +28,8 @@ dist-ssr
 /test-results
 /screenshots
 
+# Projekt Androida generuje scripts/android.sh (tauri android init)
+/src-tauri/gen/
+
 # Pliki robocze taśmy fabryki
 .factory/

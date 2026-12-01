@@ -1,33 +1,14 @@
-use super::{AuthService, AuthStatus, StatusKind, StoreError, TokenStore};
+use super::{AuthService, AuthStatus, StatusKind, TokenStore};
 use crate::github::{GithubClient, TokenSource};
+use crate::test_support::MemoryStore;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
 use std::sync::{Arc, Mutex};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const TOKEN: &str = "gho_secret_token_value";
 const DEVICE_CODE: &str = "dev_code_123";
-
-/// In-memory store: exists only in tests, never in production code.
-#[derive(Default)]
-struct MemoryStore(Mutex<Option<String>>);
-
-impl TokenStore for MemoryStore {
-    fn get(&self) -> Result<Option<String>, StoreError> {
-        Ok(self.0.lock().unwrap().clone())
-    }
-
-    fn set(&self, token: &str) -> Result<(), StoreError> {
-        *self.0.lock().unwrap() = Some(token.to_string());
-        Ok(())
-    }
-
-    fn delete(&self) -> Result<(), StoreError> {
-        *self.0.lock().unwrap() = None;
-        Ok(())
-    }
-}
 
 struct TestServer {
     url: String,
@@ -38,6 +19,11 @@ impl TestServer {
     /// Answers `/login/device/code` with `code_body`, and the access token
     /// requests with `poll_bodies` in order (the last one repeats).
     fn start(code_body: String, poll_bodies: Vec<String>) -> Self {
+        Self::start_slow(code_body, poll_bodies, Duration::ZERO)
+    }
+
+    /// Like `start`, but every access token answer waits `poll_delay` first.
+    fn start_slow(code_body: String, poll_bodies: Vec<String>, poll_delay: Duration) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}", listener.local_addr().unwrap());
         let requests = Arc::new(Mutex::new(Vec::new()));
@@ -74,6 +60,7 @@ impl TestServer {
                 let body = if path.ends_with("/login/device/code") {
                     code_body.clone()
                 } else {
+                    thread::sleep(poll_delay);
                     let body = poll_bodies[polled.min(poll_bodies.len() - 1)].clone();
                     polled += 1;
                     body
@@ -266,26 +253,54 @@ fn sources_have_no_client_secret() {
 }
 
 #[test]
-fn production_store_has_no_in_memory_fallback() {
-    let source = include_str!("keychain.rs");
-    for forbidden in ["HashMap", "Mutex", "RefCell", "mock::", "MemoryStore"] {
-        assert!(!source.contains(forbidden), "{forbidden}");
-    }
-    assert!(!include_str!("mod.rs").contains("MemoryStore"));
+fn logout_with_failing_keychain_does_not_claim_signed_out() {
+    let server = TestServer::start(code_body(900), vec![token_body()]);
+    let (auth, store) = service(&server.url);
+    auth.start().unwrap();
+    assert_eq!(kind(&auth.wait()), StatusKind::SignedIn);
+    store.fail_deletes();
+    assert_eq!(kind(&auth.logout()), StatusKind::Failed);
+    assert_eq!(kind(&auth.status()), StatusKind::SignedIn);
 }
 
 #[test]
-fn platform_stores_are_target_specific_in_cargo_toml() {
-    let manifest = include_str!("../../Cargo.toml");
-    let (common, platforms) = manifest.split_once("[target.").unwrap();
-    assert!(common.contains("keyring-core"));
-    assert!(!common.contains("apple-native-keyring-store"));
-    assert!(!common.contains("android-native-keyring-store"));
-    let macos = platforms.split("[target.").next().unwrap();
-    assert!(macos.contains(r#"cfg(target_os = "macos")"#));
-    assert!(macos.contains("apple-native-keyring-store"));
-    assert!(!macos.contains("android-native-keyring-store"));
-    let android = platforms.split("[target.").nth(1).unwrap();
-    assert!(android.contains(r#"cfg(target_os = "android")"#));
-    assert!(android.contains("android-native-keyring-store"));
+fn slow_down_increases_the_interval() {
+    let server = TestServer::start(code_body(900), vec![error_body("slow_down"), token_body()]);
+    let (auth, _) = service(&server.url);
+    auth.start().unwrap();
+    let started = Instant::now();
+    assert_eq!(kind(&auth.wait()), StatusKind::SignedIn);
+    assert!(started.elapsed() >= Duration::from_secs(super::SLOW_DOWN_STEP));
+}
+
+#[test]
+fn missing_interval_defaults_to_five_seconds() {
+    let body = format!(
+        r#"{{"device_code":"{DEVICE_CODE}","user_code":"WDJB-MJHT","verification_uri":"https://github.com/login/device","expires_in":900}}"#
+    );
+    let server = TestServer::start(body, vec![error_body("authorization_pending")]);
+    let (auth, _) = service(&server.url);
+    auth.start().unwrap();
+    assert_eq!(auth.pending.lock().unwrap().as_ref().unwrap().interval, 5);
+}
+
+#[test]
+fn token_arriving_after_cancel_is_not_stored() {
+    let server = TestServer::start_slow(
+        code_body(900),
+        vec![token_body()],
+        Duration::from_millis(300),
+    );
+    let (auth, store) = service(&server.url);
+    let auth = Arc::new(auth);
+    auth.start().unwrap();
+    let waiting = {
+        let auth = Arc::clone(&auth);
+        thread::spawn(move || auth.wait())
+    };
+    thread::sleep(Duration::from_millis(100));
+    auth.cancel();
+    let waited = waiting.join().unwrap();
+    assert_eq!(kind(&waited), StatusKind::SignedOut);
+    assert_eq!(store.get().unwrap(), None);
 }

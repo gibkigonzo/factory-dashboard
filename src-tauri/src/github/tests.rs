@@ -1,5 +1,6 @@
 use super::allowlist::is_allowed;
 use super::{GithubClient, GithubError, GithubRequest, GithubResponse, TokenSource};
+use crate::test_support::MemoryStore;
 use chrono::FixedOffset;
 use serde_json::json;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -535,25 +536,6 @@ fn not_modified_without_cache_entry_is_http_error() {
     assert_eq!(value["status"], 304);
 }
 
-#[derive(Default)]
-struct MemoryStore(Mutex<Option<String>>);
-
-impl crate::auth::TokenStore for MemoryStore {
-    fn get(&self) -> Result<Option<String>, crate::auth::StoreError> {
-        Ok(self.0.lock().unwrap().clone())
-    }
-
-    fn set(&self, token: &str) -> Result<(), crate::auth::StoreError> {
-        *self.0.lock().unwrap() = Some(token.to_string());
-        Ok(())
-    }
-
-    fn delete(&self) -> Result<(), crate::auth::StoreError> {
-        *self.0.lock().unwrap() = None;
-        Ok(())
-    }
-}
-
 type SignedIn = (
     Arc<GithubClient>,
     Arc<crate::auth::AuthService>,
@@ -562,7 +544,7 @@ type SignedIn = (
 
 fn signed_in_service(server: &TestServer) -> SignedIn {
     let client = Arc::new(GithubClient::new(&server.url));
-    let store = Arc::new(MemoryStore(Mutex::new(Some(TOKEN.to_string()))));
+    let store = Arc::new(MemoryStore::with_token(TOKEN));
     let auth = Arc::new(crate::auth::AuthService::new(
         &server.url,
         store.clone(),
@@ -592,12 +574,23 @@ fn invalid_token_deletes_token_and_gives_session_expired() {
 }
 
 #[test]
+fn invalid_token_that_cannot_be_deleted_is_not_used_again() {
+    let server = TestServer::start(401, &[], "{\"message\":\"Bad credentials\"}");
+    let (client, auth, store) = signed_in_service(&server);
+    store.fail_deletes();
+    get_with(&client, &auth).unwrap_err();
+    assert_eq!(auth.status().message, "Sesja wygasła. Zaloguj się ponownie");
+    assert_eq!(TokenSource::token(auth.as_ref()), None);
+}
+
+#[test]
 fn logout_clears_etag_cache() {
     let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");
-    let (client, auth, _) = signed_in_service(&server);
+    let (client, auth, store) = signed_in_service(&server);
     get_with(&client, &auth).unwrap();
     auth.logout();
-    auth.sign_in(TOKEN);
+    // Put the token back straight into the store: `sign_in` would clear the cache too.
+    crate::auth::TokenStore::set(store.as_ref(), TOKEN).unwrap();
     get_with(&client, &auth).unwrap();
     assert_eq!(server.recorded()[1].if_none_match, None);
 }
