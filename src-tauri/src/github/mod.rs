@@ -15,8 +15,9 @@ mod tests;
 pub trait TokenSource: Send + Sync {
     fn token(&self) -> Option<String>;
 
-    /// Called when GitHub rejects the token (401): the source drops it.
-    fn invalidate(&self) {}
+    /// Called when GitHub rejects `rejected` (401): the source drops it, unless
+    /// it has already been replaced by another token.
+    fn invalidate(&self, _rejected: &str) {}
 }
 
 pub struct GithubState {

@@ -238,7 +238,12 @@ impl TokenSource for AuthService {
         self.store.get().ok().flatten()
     }
 
-    fn invalidate(&self) {
+    fn invalidate(&self, rejected: &str) {
+        if let Ok(Some(current)) = self.store.get()
+            && current != rejected
+        {
+            return;
+        }
         // Mark the session first: if the keychain cannot delete the rejected token,
         // it is still never used again and the UI asks for a new login.
         self.session_expired.store(true, Ordering::SeqCst);

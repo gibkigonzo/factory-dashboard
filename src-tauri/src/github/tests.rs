@@ -583,6 +583,74 @@ fn invalid_token_that_cannot_be_deleted_is_not_used_again() {
     assert_eq!(TokenSource::token(auth.as_ref()), None);
 }
 
+/// Returns `first` on the first read (the request start) and `later` afterwards,
+/// like a logout and a new login while the request is in flight.
+struct SwappedToken {
+    first: String,
+    later: String,
+    reads: Mutex<usize>,
+    invalidated: Mutex<Vec<String>>,
+}
+
+impl SwappedToken {
+    fn new() -> Self {
+        Self {
+            first: "gho_old_token".to_string(),
+            later: "gho_new_token".to_string(),
+            reads: Mutex::new(0),
+            invalidated: Mutex::new(Vec::new()),
+        }
+    }
+}
+
+impl TokenSource for SwappedToken {
+    fn token(&self) -> Option<String> {
+        let mut reads = self.reads.lock().unwrap();
+        *reads += 1;
+        Some(
+            if *reads == 1 {
+                &self.first
+            } else {
+                &self.later
+            }
+            .clone(),
+        )
+    }
+
+    fn invalidate(&self, rejected: &str) {
+        self.invalidated.lock().unwrap().push(rejected.to_string());
+    }
+}
+
+#[test]
+fn late_401_for_old_token_does_not_invalidate_new_token() {
+    let server = TestServer::start(401, &[], "{\"message\":\"Bad credentials\"}");
+    let tokens = SwappedToken::new();
+    let client = GithubClient::new(&server.url);
+    let error = client
+        .send_in(&tokens, request("GET", "/user/repos"), &utc_plus_one())
+        .unwrap_err();
+    assert_eq!(
+        serde_json::to_value(&error).unwrap()["kind"],
+        "invalid_token"
+    );
+    assert!(tokens.invalidated.lock().unwrap().is_empty());
+}
+
+#[test]
+fn late_response_for_old_token_is_not_cached() {
+    let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");
+    let tokens = SwappedToken::new();
+    let client = GithubClient::new(&server.url);
+    client
+        .send_in(&tokens, request("GET", "/user/repos"), &utc_plus_one())
+        .unwrap();
+    client
+        .send_in(&tokens, request("GET", "/user/repos"), &utc_plus_one())
+        .unwrap();
+    assert_eq!(server.recorded()[1].if_none_match, None);
+}
+
 #[test]
 fn logout_clears_etag_cache() {
     let server = TestServer::start(200, ETAG_HEADERS, "{\"n\":1}");

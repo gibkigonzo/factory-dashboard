@@ -74,6 +74,40 @@ fn dev_csp_has_no_eval_or_external_hosts() {
     );
 }
 
+fn production_sources(dir: &std::path::Path, found: &mut Vec<(String, String)>) {
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            production_sources(&path, found);
+            continue;
+        }
+        let name = path.file_name().unwrap().to_string_lossy().to_string();
+        if name.ends_with(".rs") && name != "tests.rs" && name != "test_support.rs" {
+            found.push((name, std::fs::read_to_string(&path).unwrap()));
+        }
+    }
+}
+
+#[test]
+fn production_code_has_no_in_memory_token_store() {
+    let mut sources = Vec::new();
+    production_sources(
+        &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),
+        &mut sources,
+    );
+    assert!(sources.len() > 3, "production sources not found");
+    let mut implementors = Vec::new();
+    for (name, code) in &sources {
+        assert!(!code.contains("MemoryStore"), "{name}");
+        assert!(!code.contains("keyring_core::mock"), "{name}");
+        if code.contains("impl TokenStore for") {
+            implementors.push(name.as_str());
+        }
+    }
+    // The only token store in production code is the native keychain.
+    assert_eq!(implementors, ["keychain.rs"]);
+}
+
 /// Glob with `*` as the only wildcard, like the opener URL scope.
 fn glob_matches(pattern: &str, text: &str) -> bool {
     let parts: Vec<&str> = pattern.split('*').collect();
