@@ -62,7 +62,8 @@ scripts/android.sh        build APK debug, pomijany bez zmian w Ruście i zależ
 
 ## Wygląd
 
-- **Wzorcem są makiety w `design/`:** HTML ekranów z Claude Design i motyw. Ekran ma wyglądać jak makieta przy 390 i 1280 px. W specu „Agent może zmienić” dotyczy tylko tego, czego makieta nie pokazuje.
+- **Styl definiuje Design System aplikacji w Claude Design:** kolory, typografię, odstępy i komponenty z wytycznymi zmienia w nim właściciel, a potem trafiają do motywu w repo. Jedynym kolorem sygnałowym jest `destructive`.
+- **Wzorcem ekranów są makiety w `design/`:** HTML złożony z tokenów i komponentów systemu oraz motyw. Makiety robi Claude w sesji Claude Code, a właściciel akceptuje je na zrzutach. Ekran ma wyglądać jak makieta przy 390 i 1280 px. W specu „Agent może zmienić” dotyczy tylko tego, czego makieta nie pokazuje.
 - **Tokeny:**
   - motyw z makiet (zmienne CSS shadcn) leży w jednym pliku `src/styles/theme.css` i jest jedynym źródłem kolorów, promieni i czcionki;
   - komponenty używają tokenów przez klasy Tailwinda;

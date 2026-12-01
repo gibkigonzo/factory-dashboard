@@ -1,0 +1,146 @@
+/* Układ makiety tablicy zadań projektu: board.html. */
+
+.project-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Telefon: jedna kolumna naraz, wybierana przyciskiem z menu (DropdownMenu). */
+.column-picker {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.column-picker-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+}
+
+.column {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.column-current {
+  display: flex;
+}
+
+.column-header {
+  display: none;
+}
+
+.column-title {
+  font-weight: 500;
+}
+
+.column-count {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.column-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+/* Karta zadania (Card sm): numer i tytuł, plakietki ryzyka i werdyktu, runda albo powód oraz koszt. */
+.task-title {
+  font-weight: 500;
+}
+
+.task-number {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-foreground);
+}
+
+.task-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.task-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.task-note svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.task-cost {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desktop: wszystkie kolumny naraz, w dwóch rzędach po cztery (przed startem i w pracy), w kolumnie ekranu 1024 px. */
+@media (min-width: 1024px) {
+  .column-picker {
+    display: none;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .column {
+    display: flex;
+    padding: 0.5rem;
+    border-radius: var(--radius-xl);
+    background: color-mix(in oklch, var(--muted) 50%, transparent);
+  }
+
+  .column-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0.25rem 0.25rem 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .column-more {
+    min-height: 2rem;
+  }
+}
