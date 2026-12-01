@@ -5,8 +5,11 @@ import { test } from '@playwright/test'
 
 // Ekran <nazwa> ma zrzut <nazwa>@<szerokość>.png, a gdy istnieje makieta design/<nazwa>.html,
 // także wzorzec <nazwa>@<szerokość>.ref.png wyrenderowany w tej samej przeglądarce.
-const SCREENS = [
+const SCREENS: { name: string; path: string; click?: string }[] = [
   { name: 'projects', path: '/' },
+  { name: 'login', path: '/login' },
+  // Stan z kodem powstaje po kliknięciu w ekranie startowym.
+  { name: 'login-code', path: '/login', click: 'Zaloguj się przez GitHuba' },
   { name: 'patterns', path: '/patterns' },
 ]
 const WIDTHS = [390, 1280]
@@ -21,6 +24,14 @@ for (const screen of SCREENS) {
       await page.goto(screen.path)
       // Trasy ładują się leniwie: zrzut dopiero po wyrenderowaniu ekranu i po załadowaniu czcionek.
       await page.locator('#root > *').first().waitFor()
+      if (screen.click) {
+        const button = page.getByRole('button', { name: screen.click })
+        await button.waitFor()
+        await button.click()
+        await page.getByRole('status').waitFor()
+        // Kursor po kliknięciu nie może zostawić przycisku w stanie hover.
+        await page.mouse.move(0, 0)
+      }
       await page.waitForLoadState('networkidle')
       await page.evaluate(() => document.fonts.ready)
       await page.screenshot({ path: `${OUT}/${screen.name}@${width}.png`, fullPage: true, animations: 'disabled' })

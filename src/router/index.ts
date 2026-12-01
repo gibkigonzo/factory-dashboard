@@ -1,8 +1,15 @@
 import type { RouteObject } from 'react-router'
 import { createBrowserRouter } from 'react-router'
+import { requireAuth } from '@/features/auth/requireAuth'
+
+// Ekrany za logowaniem: loader przekierowuje na /login, gdy właściciel nie jest zalogowany.
+const protectedScreens: RouteObject[] = [
+  { index: true, lazy: async () => ({ Component: (await import('@/features/projects/ProjectsPage')).ProjectsPage }) },
+]
 
 const screens: RouteObject[] = [
-  { index: true, lazy: async () => ({ Component: (await import('@/features/projects/ProjectsPage')).ProjectsPage }) },
+  { path: 'login', lazy: async () => ({ Component: (await import('@/features/auth/LoginPage')).LoginPage }) },
+  { loader: requireAuth, children: protectedScreens },
 ]
 
 // Strona wzorców wspólnych elementów tylko w buildzie deweloperskim (e2e i zrzuty działają na serwerze Vite).
