@@ -44,23 +44,18 @@ export function LoginCodePanel({ code, onCancel }: LoginCodePanelProps) {
       </div>
       <div className="mt-auto flex flex-col gap-2 lg:m-0 lg:flex-row lg:items-center lg:justify-between lg:border-t lg:bg-muted/50 lg:p-4">
         <div className="contents lg:flex lg:gap-2">
-          <Button asChild size="touch" className="lg:order-1">
+          <Button asChild className="lg:order-1">
             <a href="https://github.com/login/device" target="_blank" rel="noreferrer">
               Otwórz GitHuba
               <ExternalLink aria-hidden="true" />
             </a>
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="touch"
-            onClick={() => void navigator.clipboard.writeText(code.user_code)}
-          >
+          <Button type="button" variant="outline" onClick={() => void navigator.clipboard.writeText(code.user_code)}>
             <Copy aria-hidden="true" />
             Skopiuj kod
           </Button>
         </div>
-        <Button type="button" variant="ghost" size="touch" className="lg:-order-1" onClick={onCancel}>
+        <Button type="button" variant="ghost" className="lg:-order-1" onClick={onCancel}>
           Anuluj
         </Button>
       </div>

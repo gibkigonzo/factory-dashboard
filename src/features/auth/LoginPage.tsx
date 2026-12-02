@@ -44,7 +44,7 @@ export function LoginPage() {
                 </p>
               </div>
               <div className="flex flex-col gap-4 lg:px-4">
-                <Button type="button" size="touch" onClick={() => void start()}>
+                <Button type="button" onClick={() => void start()}>
                   {state.phase === 'error' ? 'Spróbuj ponownie' : 'Zaloguj się przez GitHuba'}
                 </Button>
                 <p className="text-center text-xs text-muted-foreground lg:hidden">{NOTE}</p>
