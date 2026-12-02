@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zadanie #33</title>
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="task.css" />
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="sidebar-brand">Factory Dashboard</div>
+<nav class="nav" aria-label="Główna">
+<a href="projects.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /><path d="M8 10v4" /><path d="M12 10v2" /><path d="M16 10v6" /></svg>Projekty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" /></svg>Zadania</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>Koszty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>Ustawienia</a>
+</nav>
+<div class="sidebar-account">
+<span class="avatar" aria-hidden="true">W</span>
+<div>
+<div>wlasciciel</div>
+<div class="muted small">Zalogowano przez GitHuba</div>
+</div>
+</div>
+</aside>
+<main class="main">
+<a class="back-link" href="board.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>aplikacja-budzet</a>
+<header class="page-header">
+<div class="page-heading">
+<h1 class="page-title">#33 Budżet domowy dla kilku osób</h1>
+<div class="task-badges">
+<span class="badge">High</span>
+<span class="badge badge-outline">do Ciebie</span>
+</div>
+
+</div>
+</header>
+<div class="task-layout">
+<aside class="task-aside" aria-label="Decyzja">
+
+<section class="card">
+<div class="card-header">
+<h2 class="card-title">Werdykt fabryki</h2>
+<p class="card-description">Fabryka przekazałaby decyzję Tobie. Oceń werdykt i zdecyduj o PR.</p>
+</div>
+<div class="verdict-buttons">
+<button type="button" class="button button-outline" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>Zgoda</button>
+<button type="button" class="button button-outline" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>Niezgoda</button>
+</div>
+<div class="actions">
+<a class="button" href="https://github.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 0 0 9 9" /></svg>Scal na GitHubie</a>
+<button type="button" class="button button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>Poproś o zmianę</button>
+<button type="button" class="button button-destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>Odrzuć</button>
+</div>
+
+<dl class="facts">
+<dt>PR</dt><dd><a href="https://github.com/">#57</a></dd>
+<dt>Runda</dt><dd>3 z 3</dd>
+<dt>Koszt</dt><dd>$4,12</dd>
+</dl>
+<a class="button button-ghost" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>Zrzuty ekranu</a>
+</section>
+</aside>
+<div class="task-main">
+
+<section class="card">
+<div class="card-header">
+<h2 class="card-title">Ryzyko</h2>
+
+</div>
+<p class="lead-reason">Najważniejszy powód: zmiana dostępu do budżetu w strefie security.</p>
+<ul class="rows">
+<li class="row">
+<div class="row-head"><span>Strefy</span><span class="badge">High</span></div>
+<p class="row-detail">src/lib/budget/members.ts: strefa security</p>
+</li>
+<li class="row">
+<div class="row-head"><span>Zachowanie i odwracalność</span><span class="badge">High</span></div>
+<p class="row-detail">Zmienia, kto widzi budżet: dane innych osób trafiają do zaproszonych.</p>
+</li>
+<li class="row">
+<div class="row-head"><span>Brak testów</span><span class="badge badge-secondary">Low</span></div>
+<p class="row-detail">Zmieniony kod jest w strefach z testami.</p>
+</li>
+<li class="row">
+<div class="row-head"><span>Rozmiar</span><span class="badge badge-secondary">Low</span></div>
+<p class="row-detail">Kod produkcyjny: 86 linii, 4 pliki.</p>
+</li>
+<li class="row">
+<div class="row-head"><span>Dowody</span><span class="badge badge-secondary">Low</span></div>
+<p class="row-detail">Komplet dowodów dla Low.</p>
+</li>
+</ul>
+</section>
+
+<section class="card">
+<div class="card-header">
+<h2 class="card-title">Uwagi recenzentów</h2>
+
+</div>
+<ul class="rows">
+<li class="row">
+<div class="row-head"><span>security</span><span class="badge badge-outline">medium</span></div>
+<p class="row-detail">Zaproszenie do budżetu nie wygasa, więc stary link daje dostęp także po usunięciu osoby.</p>
+</li>
+<li class="row">
+<div class="row-head"><span>tests</span><span class="badge badge-outline">low</span></div>
+<p class="row-detail">Brak testu, że usunięty członek traci dostęp do budżetu od razu.</p>
+</li>
+</ul>
+</section>
+
+<section class="card">
+<div class="card-header">
+<h2 class="card-title">Plan</h2>
+
+</div>
+<p>Budżet dostaje listę członków z rolą. Właściciel budżetu zaprasza osobę linkiem i może ją usunąć.</p>
+<p class="muted">Szacunek: 90 linii, 4 pliki · prognoza High</p>
+<p class="section-label">Decyzje</p>
+<ul class="rows">
+<li class="row">
+<div class="row-head">Osobna tabela członków budżetu</div>
+<p class="row-detail">Rola i data dołączenia należą do członkostwa, nie do budżetu.</p>
+<p class="row-detail">Odrzucone: lista adresów e-mail w samym budżecie.</p>
+</li>
+</ul>
+</section>
+
+<section class="card">
+<div class="card-header">
+<h2 class="card-title">Spec</h2>
+
+</div>
+<p>Kilka osób prowadzi wspólny budżet domowy i widzi te same wydatki.</p>
+<p class="section-label">Kryteria akceptacji</p>
+<ul class="criteria">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Właściciel budżetu zaprasza osobę linkiem i widzi ją na liście członków.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Członek widzi i dodaje wydatki wspólnego budżetu.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Usunięta osoba traci dostęp do budżetu.</span></li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<nav class="bottom-nav" aria-label="Główna">
+<a href="projects.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /><path d="M8 10v4" /><path d="M12 10v2" /><path d="M16 10v6" /></svg>Projekty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" /></svg>Zadania</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>Koszty</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>Ustawienia</a>
+</nav>
+</div>
+</body>
+</html>
