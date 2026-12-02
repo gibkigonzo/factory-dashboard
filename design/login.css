@@ -192,13 +192,14 @@ ol {
   gap: 1rem;
 }
 
-/* Button: na telefonie 44 px (cel dotyku), od lg rozmiar lg (36 px). */
+/* Button według Design Systemu: rysowany na 32 px; na telefonie obszar dotyku rośnie do 44 px (::after), nie sam przycisk. */
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  height: 2.75rem;
+  height: 2rem;
   padding: 0 0.625rem;
   border: 1px solid transparent;
   border-radius: var(--radius-lg);
@@ -210,6 +211,12 @@ ol {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
 }
 
 .button:hover {
@@ -346,8 +353,8 @@ ol {
     display: none;
   }
 
-  .button {
-    height: 2.25rem;
+  .button::after {
+    display: none;
   }
 
   .panel-start .actions {

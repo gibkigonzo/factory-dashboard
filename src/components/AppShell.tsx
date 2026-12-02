@@ -5,8 +5,6 @@ import { useViewer } from '@/lib/github/useViewer'
 
 const NAV_ITEMS = [{ to: '/', label: 'Projekty', icon: FolderKanban }]
 
-const focusRing = 'outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
-
 /** Szkielet ekranów po zalogowaniu: boczny panel od lg, dolny pasek na telefonie, treść ekranu w `Outlet`. */
 export function AppShell() {
   const viewer = useViewer()
@@ -22,7 +20,7 @@ export function AppShell() {
               key={to}
               to={to}
               end
-              className={`flex h-8 items-center gap-2 rounded-md px-2 font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground ${focusRing}`}
+              className={`flex h-8 items-center gap-2 rounded-md px-2 font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground focus-ring`}
             >
               <Icon aria-hidden="true" className="size-4" />
               {label}
@@ -53,7 +51,7 @@ export function AppShell() {
             key={to}
             to={to}
             end
-            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground aria-[current=page]:text-foreground ${focusRing}`}
+            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground aria-[current=page]:text-foreground focus-ring`}
           >
             <Icon aria-hidden="true" className="size-5" />
             {label}

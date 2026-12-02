@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { buttonVariants } from '@/components/ui/button'
 
 interface PageHeaderProps {
   title: string
@@ -14,10 +15,7 @@ export function PageHeader({ title, description, actions, back }: PageHeaderProp
   return (
     <>
       {back && (
-        <Link
-          to={back.to}
-          className="relative inline-flex items-center gap-1 self-start font-medium text-muted-foreground outline-none after:absolute after:-inset-1.5 after:content-[''] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 lg:after:hidden"
-        >
+        <Link to={back.to} className={`${buttonVariants({ variant: 'back', size: 'inline' })} self-start`}>
           <ChevronLeft aria-hidden="true" className="size-4" />
           {back.label}
         </Link>
