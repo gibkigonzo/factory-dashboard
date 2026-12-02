@@ -4,6 +4,7 @@
 use serde_json::Value;
 
 const GET_PATTERNS: &[&str] = &[
+    "/user",
     "/user/repos",
     "/repos/{}/{}",
     "/repos/{}/{}/contents",
