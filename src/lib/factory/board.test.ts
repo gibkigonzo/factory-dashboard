@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOARD_COLUMNS, boardColumn, pausedMarker, type BoardTaskInput } from './board'
+import { BOARD_COLUMNS, boardColumn, pausedMarker, questionMarker, type BoardTaskInput } from './board'
 
 const task = (labels: string[], extra: Partial<BoardTaskInput> = {}): BoardTaskInput => ({
   state: 'open',
@@ -42,6 +42,7 @@ describe('board columns', () => {
   it.each([
     ['merge', 'your-decision'],
     ['escalate', 'your-decision'],
+    ['split', 'your-decision'],
     ['change', 'in-progress'],
     [null, 'in-progress'],
   ])('open factory PR maps to your-decision or in-progress by verdict %s', (verdict, column) => {
@@ -57,6 +58,18 @@ describe('board columns', () => {
     [['planned', 'ready'], {}, 'ready'],
   ])('precedence around the factory PR and in-progress rule %j', (labels, extra, column) => {
     expect(boardColumn(task(labels, extra))).toBe(column)
+  })
+
+  it('blocked with question maps to your-decision with question marker', () => {
+    expect(boardColumn(task(['blocked', 'question']))).toBe('your-decision')
+    expect(questionMarker(['blocked', 'question'])).toBe('Pytanie do Ciebie')
+    expect(boardColumn(task(['blocked', 'question'], { state: 'closed' }))).toBe('done')
+  })
+
+  it('blocked without question stays blocked without marker', () => {
+    expect(boardColumn(task(['blocked']))).toBe('blocked')
+    expect(questionMarker(['blocked'])).toBeNull()
+    expect(questionMarker(['question'])).toBeNull()
   })
 
   it('factory:paused keeps column and sets paused marker', () => {

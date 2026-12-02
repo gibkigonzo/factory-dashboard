@@ -1,9 +1,11 @@
-export type FactoryCommand = '/approve' | '/reject' | '/change' | '/split' | '/stop' | '/start' | '/release'
+export type FactoryCommand = '/approve' | '/reject' | '/change' | '/split' | '/plan' | '/stop' | '/start' | '/release'
 
 export interface CommandContext {
   place: 'issue' | 'pr' | 'project'
   labels: string[]
   hasOpenFactoryPr: boolean
+  /** The task (issue) is open; closed tasks take no plan comments. */
+  taskOpen: boolean
   lineStopped: boolean
   /** Text typed after the command. */
   text: string
@@ -15,11 +17,21 @@ export type CommandAvailability = { available: true } | { available: false; reas
 const ok: CommandAvailability = { available: true }
 const no = (reason: string): CommandAvailability => ({ available: false, reason })
 
+/** The plan waits for the owner: approval, queue, question or block. */
+const PLAN_WAITING_LABELS = ['needs-approval', 'queued', 'blocked']
+
 export function commandAvailability(command: FactoryCommand, ctx: CommandContext): CommandAvailability {
   switch (command) {
     case '/split':
       if (ctx.place !== 'issue') return null
       return ctx.hasOpenFactoryPr ? no('Za późno na podział: zadanie ma już PR') : ok
+    case '/plan':
+      if (ctx.place !== 'issue') return null
+      if (ctx.hasOpenFactoryPr) return no('Zadanie ma już PR: uwagi wpisz w PR przez /change')
+      if (!ctx.taskOpen) return no('Zadanie jest zamknięte')
+      return PLAN_WAITING_LABELS.some((label) => ctx.labels.includes(label))
+        ? ok
+        : no('Taśma teraz nie czeka na Twoją uwagę do planu')
     case '/change':
       if (ctx.place !== 'pr') return null
       return ctx.text.trim() === '' ? no('Wpisz uwagi') : ok

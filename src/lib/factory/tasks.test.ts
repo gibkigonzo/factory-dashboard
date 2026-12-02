@@ -14,6 +14,11 @@ describe('parseTasks', () => {
     expect(problems).toEqual([])
   })
 
+  it('parseTasks keeps the question label', () => {
+    const { value } = parseTasks('o/r', [issue(7, 'blocked', 'question')])
+    expect(value).toEqual([{ number: 7, labels: ['blocked', 'question'] }])
+  })
+
   it('reports unknown factory: label as problem and keeps other labels', () => {
     const { value, problems } = parseTasks('o/r', [issue(5, 'queued', 'factory:xyz')])
     expect(value).toEqual([{ number: 5, labels: ['queued'] }])

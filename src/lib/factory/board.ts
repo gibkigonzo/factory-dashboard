@@ -24,14 +24,21 @@ export const PAUSED_MARKER = 'czeka na wznowienie taśmy'
 export function boardColumn(input: BoardTaskInput): BoardColumnId {
   const has = (label: string) => input.labels.includes(label)
   if (input.state === 'closed' || has('rejected')) return 'done'
-  if (has('blocked')) return 'blocked'
+  if (has('blocked')) return has('question') ? 'your-decision' : 'blocked'
   if (has('needs-approval')) return 'needs-approval'
   if (input.pr?.open) {
-    return input.pr.verdict === 'merge' || input.pr.verdict === 'escalate' ? 'your-decision' : 'in-progress'
+    const verdict = input.pr.verdict
+    return verdict === 'merge' || verdict === 'escalate' || verdict === 'split' ? 'your-decision' : 'in-progress'
   }
   if (has('queued')) return 'queued'
   if (has('ready')) return 'ready'
   return 'new'
+}
+
+export const QUESTION_MARKER = 'Pytanie do Ciebie'
+
+export function questionMarker(labels: string[]): string | null {
+  return labels.includes('blocked') && labels.includes('question') ? QUESTION_MARKER : null
 }
 
 export function pausedMarker(labels: string[]): string | null {
