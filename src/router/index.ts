@@ -9,7 +9,11 @@ const protectedScreens: RouteObject[] = [
 
 const screens: RouteObject[] = [
   { path: 'login', lazy: async () => ({ Component: (await import('@/features/auth/LoginPage')).LoginPage }) },
-  { loader: requireAuth, children: protectedScreens },
+  {
+    loader: requireAuth,
+    lazy: async () => ({ Component: (await import('@/components/AppShell')).AppShell }),
+    children: protectedScreens,
+  },
 ]
 
 // Strona wzorców wspólnych elementów tylko w buildzie deweloperskim (e2e i zrzuty działają na serwerze Vite).

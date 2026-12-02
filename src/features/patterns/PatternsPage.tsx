@@ -1,3 +1,5 @@
+import { RefreshCw } from 'lucide-react'
+import { PageHeader } from '@/components/PageHeader'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
@@ -29,6 +31,31 @@ export function PatternsPage() {
           <Button type="button" size="touch">
             Cel dotyku (44 px, od lg 36 px)
           </Button>
+          <Button type="button" hitArea="none">
+            Bez powiększonego obszaru dotyku
+          </Button>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="page-header">
+        <h2 className="text-lg font-medium">PageHeader</h2>
+        <div className="flex flex-col gap-4">
+          <PageHeader title="Tytuł ekranu" description="Opis ekranu pod tytułem." />
+          <PageHeader
+            title="Z akcją"
+            description="Akcje stoją po prawej stronie tytułu."
+            actions={
+              <Button type="button" variant="outline">
+                <RefreshCw aria-hidden="true" />
+                Odśwież
+              </Button>
+            }
+          />
+          <PageHeader
+            title="Z linkiem powrotu"
+            description="Link powrotu stoi nad tytułem."
+            back={{ to: '/', label: 'Projekty' }}
+          />
         </div>
       </section>
 

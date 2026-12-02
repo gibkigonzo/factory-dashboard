@@ -31,10 +31,16 @@ const buttonVariants = cva(
         'icon-sm': 'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
         'icon-lg': 'size-9',
       },
+      // Obszar dotyku: na telefonie rośnie o 6 px z każdej strony (sam przycisk się nie zmienia), od lg bez powiększenia.
+      hitArea: {
+        extended: "relative after:absolute after:-inset-1.5 after:content-[''] lg:after:hidden",
+        none: '',
+      },
     },
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      hitArea: 'extended',
     },
   },
 )
@@ -43,6 +49,7 @@ function Button({
   className,
   variant = 'default',
   size = 'default',
+  hitArea = 'extended',
   asChild = false,
   ...props
 }: React.ComponentProps<'button'> &
@@ -56,7 +63,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, hitArea, className }))}
       {...props}
     />
   )
