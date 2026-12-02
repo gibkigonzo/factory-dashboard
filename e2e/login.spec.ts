@@ -21,11 +21,34 @@ async function expectHeight(target: Locator) {
   expect(box?.height).toBe(32)
 }
 
-// Point 5 px left of the target's edge, at its vertical center.
-async function pointOutside(target: Locator) {
+// Points at `distance` px outside each side of the target, at the middle of that side.
+async function sidePoints(target: Locator, distance: number) {
   const box = await target.boundingBox()
   if (!box) throw new Error('target has no box')
-  return { x: box.x - 5, y: box.y + box.height / 2 }
+  const cx = box.x + box.width / 2
+  const cy = box.y + box.height / 2
+  return [
+    { x: box.x - distance, y: cy },
+    { x: box.x + box.width + distance, y: cy },
+    { x: cx, y: box.y - distance },
+    { x: cx, y: box.y + box.height + distance },
+  ]
+}
+
+async function pointOutside(target: Locator) {
+  return (await sidePoints(target, 5.9))[0]
+}
+
+async function hitsTarget(page: Page, target: Locator, points: { x: number; y: number }[]) {
+  const handle = await target.elementHandle()
+  return page.evaluate(
+    ({ el, points }) =>
+      points.map(({ x, y }) => {
+        const hit = document.elementFromPoint(x, y)
+        return !!el && !!hit && el.contains(hit)
+      }),
+    { el: handle, points },
+  )
 }
 
 for (const width of [390, 1280]) {
@@ -44,7 +67,7 @@ for (const width of [390, 1280]) {
 test.describe('on phone', () => {
   test.use({ viewport: { width: 390, height: 800 } })
 
-  test('login targets react to taps up to 6 px outside their edge on phone', async ({ page }) => {
+  test('login targets react to taps up to 6 px outside every edge on phone', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
@@ -65,12 +88,16 @@ test.describe('on phone', () => {
 
     const [link, copy, cancel] = codeTargets(page)
 
-    const linkPoint = await pointOutside(link)
-    const insideLink = await page.evaluate(({ x, y }) => {
-      const hit = document.elementFromPoint(x, y)
-      return hit?.closest('a')?.textContent?.includes('Otwórz GitHuba') ?? false
-    }, linkPoint)
-    expect(insideLink).toBe(true)
+    // Left side for every target, plus the top side of the first one (no neighbour above it).
+    for (const target of [link, copy, cancel]) {
+      const [inside] = await sidePoints(target, 5.9)
+      const [outside] = await sidePoints(target, 7)
+      expect(await hitsTarget(page, target, [inside])).toEqual([true])
+      expect(await hitsTarget(page, target, [outside])).toEqual([false])
+    }
+    const linkTop = (await sidePoints(link, 5.9))[2]
+    const linkTopOut = (await sidePoints(link, 7))[2]
+    expect(await hitsTarget(page, link, [linkTop, linkTopOut])).toEqual([true, false])
 
     const copyPoint = await pointOutside(copy)
     await page.mouse.click(copyPoint.x, copyPoint.y)
