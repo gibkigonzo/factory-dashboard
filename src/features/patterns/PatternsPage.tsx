@@ -26,6 +26,9 @@ export function PatternsPage() {
           <Button type="button" variant="link">
             Link
           </Button>
+          <Button type="button" size="touch">
+            Cel dotyku (44 px, od lg 36 px)
+          </Button>
         </div>
       </section>
 
