@@ -5,6 +5,7 @@ use serde_json::json;
 const BLOCKED_MESSAGE: &str = "Ta operacja jest zablokowana w aplikacji";
 
 const ALLOWED: &[(&str, &str)] = &[
+    ("GET", "/user"),
     ("GET", "/user/repos"),
     ("GET", "/repos/o/r"),
     ("GET", "/repos/o/r/contents/docs/a.md"),
@@ -60,6 +61,8 @@ const BLOCKED: &[(&str, &str)] = &[
     ("PUT", "/repos/o/r/contents/a.md"),
     ("POST", "/repos/o/r/pulls/1/merge"),
     ("POST", "/repos/o/r"),
+    ("GET", "/user/emails"),
+    ("POST", "/user"),
     ("GET", "/repos/o/r/../../admin"),
     ("GET", "/repos/o/r/contents/../secret"),
     ("GET", "https://evil.example/repos/o/r"),

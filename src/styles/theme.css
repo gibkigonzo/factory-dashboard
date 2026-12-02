@@ -122,6 +122,15 @@
   }
 }
 
+/* Wspólny styl fokusu dla elementów spoza komponentów ui (linki nawigacji). */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
