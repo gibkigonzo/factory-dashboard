@@ -1,0 +1,214 @@
+/* Wspólny układ makiet ekranu zadania: task.html (PR z werdyktem), task-question.html (pytanie taśmy) i
+   task-blocked.html (zadanie zablokowane). */
+
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-main,
+.task-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-description {
+  color: var(--muted-foreground);
+}
+
+/* Decyzja właściciela: ocena werdyktu (Zgoda, Niezgoda) i akcje. */
+.verdict-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.verdict-buttons .button {
+  height: 2.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.button-destructive {
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+
+.button-destructive:hover {
+  background: color-mix(in oklch, var(--destructive) 20%, transparent);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.facts dt {
+  color: var(--muted-foreground);
+}
+
+.facts dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Listy w kartach: wiersze oddzielone linią border. */
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.row-head .badges {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.row-detail {
+  color: var(--muted-foreground);
+}
+
+.row-detail code,
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.lead-reason {
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+
+/* Spec: cel i kryteria akceptacji. */
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.criteria li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.criteria svg {
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+}
+
+.section-label {
+  font-weight: 500;
+}
+
+/* Pytanie taśmy: opcje z odpowiedzią przy każdej, rekomendacja oznaczona plakietką. */
+.question-card {
+  box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+
+.option-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.option-letter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.option .button {
+  align-self: flex-start;
+}
+
+.blocked-card {
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--destructive) 40%, transparent);
+}
+
+/* Desktop: treść po lewej, decyzja i fakty po prawej, przyklejone przy przewijaniu. */
+@media (min-width: 1024px) {
+  .task-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .task-aside {
+    position: sticky;
+    top: 2rem;
+    order: 1;
+  }
+
+  .verdict-buttons .button {
+    height: 2rem;
+  }
+}
