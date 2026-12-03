@@ -99,14 +99,19 @@ function falseLow(task: JournalTask): boolean {
 export function gateOne(journal: Journal): GateOne {
   const empty: GateOne = { rated: 0, of: GATE_PRS, agreement: null, low: 0, lowOf: GATE_LOW }
   if (journal.status !== 'present') return empty
-  const window = journal.tasks.filter((t) => t.rating !== undefined || falseLow(t)).slice(-GATE_PRS)
+  // Journal rows are appended in verdict order, so the newest verdict is the last row.
+  const window = [...journal.tasks]
+    .reverse()
+    .filter((t) => t.rating !== undefined || falseLow(t))
+    .slice(0, GATE_PRS)
   if (window.length === 0) return empty
+  const ratedCount = window.filter((t) => t.rating !== undefined).length
   const up = window.filter((t) => t.rating === 'up').length
   const low = window.filter((t) => wouldMerge(t) && t.rating === 'up' && !falseLow(t) && t.level === 'Low').length
   return {
     rated: window.length,
     of: GATE_PRS,
-    agreement: Math.round((up / window.length) * 100),
+    agreement: ratedCount === 0 ? null : Math.round((up / ratedCount) * 100),
     low,
     lowOf: GATE_LOW,
   }

@@ -118,7 +118,20 @@ describe('gate 1', () => {
   it('unrated false Low enters the window and lowers agreement', () => {
     const closed = task(2, { state: 'zamknięty bez merge’u' })
     delete closed.rating
-    expect(gateOne(present([task(1), closed]))).toEqual({ rated: 2, of: 20, agreement: 50, low: 1, lowOf: 8 })
+    expect(gateOne(present([task(1), closed]))).toEqual({ rated: 2, of: 20, agreement: 100, low: 1, lowOf: 8 })
+  })
+
+  it('agreement divides by rated PRs in the window, not by the whole window', () => {
+    const closed = task(3, { state: 'zamknięty bez merge’u' })
+    delete closed.rating
+    const gate = gateOne(present([task(1), task(2, { rating: 'down' }), closed]))
+    expect(gate.rated).toBe(3)
+    expect(gate.agreement).toBe(50)
+  })
+
+  it('window starts from the newest verdict', () => {
+    const tasks = [...Array.from({ length: 20 }, (_, i) => task(i)), task(99, { rating: 'down' })]
+    expect(gateOne(present(tasks)).agreement).toBe(95)
   })
 
   it('normalizes the apostrophe in the closed-unmerged state', () => {
