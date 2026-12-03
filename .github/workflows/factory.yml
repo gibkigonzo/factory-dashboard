@@ -56,7 +56,7 @@ jobs:
       pr: ${{ inputs.pr }}
       note: ${{ inputs.note }}
       factory_ref: main          # ta sama wersja fabryki co w uses
-      runs_on: macos-latest      # implementer i CI: aplikacja na macOS, runner ma też Android SDK i NDK
+      runs_on: ubuntu-latest     # implementer i CI: Linux z Android SDK i NDK; runner macOS bywał nieprzydzielony w 15 minut
       agents_runs_on: ubuntu-latest  # planer, recenzenci i oceniacz ryzyka nie budują projektu
       # trusted: konto-a,konto-b  # dodatkowe zaufane konta obok właściciela
       # max_parallel: '3'         # recenzenci naraz

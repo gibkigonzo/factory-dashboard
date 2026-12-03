@@ -1,17 +1,18 @@
 # Kontrakt projektu z fabryką. Zmiana tego pliku jest zawsze High.
-# CI uruchamia wszystkie komendy po kolei na runnerze projektu (macOS), implementer tylko te z listy, dosłownie.
+# CI uruchamia wszystkie komendy po kolei na runnerze projektu (Linux), implementer tylko te z listy, dosłownie.
+# Linux zamiast macOS, bo runnera macOS GitHub często nie przydziela w 15 minut; .dmg buduje tylko workflow wydania.
 
 project: factory-dashboard
 extends: [base, typescript, web, rust, tauri]
 
 commands:
-  setup: npm ci && npx playwright install chromium && rustup target add aarch64-linux-android
+  setup: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev && npm ci && npx playwright install --with-deps chromium && rustup target add aarch64-linux-android # pakiety systemowe Tauri na Linuksie
   lint: npm run lint # ESLint, Prettier, cargo fmt --check, clippy z błędem na ostrzeżenie
   format: npm run format # Prettier i cargo fmt; uruchamia tylko implementer przed lint, CI go pomija
   typecheck: npm run typecheck # tsc
   test: npm test # Vitest i cargo test
   e2e: npm run e2e # Playwright z mockIPC
-  build: npm run build # aplikacja .app na macOS, build debug
+  build: npx tauri build --debug --no-bundle -- --locked # build debug bez paczki: sprawdza front i Rusta na Linuksie
   android: npm run android # APK debug dla arm64; pomija build, gdy PR nie zmienia Rusta, zależności ani projektu Androida
 
 dependencies:
