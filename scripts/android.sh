@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# APK debug dla arm64 na runnerze z Android SDK i NDK (macOS w CI taśmy). Build pomija zmiany, które nie dotykają
+# APK debug dla arm64 na runnerze z Android SDK i NDK (Linux w CI taśmy). Build pomija zmiany, które nie dotykają
 # Rusta, zależności ani projektu Androida, bo trwa kilka-kilkanaście minut.
 set -euo pipefail
 
