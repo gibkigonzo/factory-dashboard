@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { BoardColumnId } from './board'
+import { boardColumn, type BoardColumnId } from './board'
 import { cardCounters, gateOne, lineStatus, lineStatusText, sortProjects, type LineIssue } from './card'
 import type { Journal, JournalTask } from './journal'
 
@@ -63,7 +63,11 @@ describe('counters from board columns', () => {
   })
 
   it('blocked task with a question is counted as your decision', () => {
-    expect(cardCounters(['your-decision'])).toEqual({ inProgress: 0, yourDecision: 1, blocked: 0 })
+    const columns = [
+      boardColumn({ state: 'open', labels: ['blocked', 'question'], pr: null }),
+      boardColumn({ state: 'open', labels: ['blocked'], pr: null }),
+    ]
+    expect(cardCounters(columns)).toEqual({ inProgress: 0, yourDecision: 1, blocked: 1 })
   })
 })
 
@@ -111,8 +115,20 @@ describe('gate 1', () => {
     expect(gateOne(present(tasks)).low).toBe(1)
   })
 
-  it('missing journal gives zero rated PRs', () => {
-    expect(gateOne({ status: 'missing' })).toEqual({ rated: 0, of: 20, agreement: null, low: 0, lowOf: 8 })
+  it('unrated false Low enters the window and lowers agreement', () => {
+    const closed = task(2, { state: 'zamknięty bez merge’u' })
+    delete closed.rating
+    expect(gateOne(present([task(1), closed]))).toEqual({ rated: 2, of: 20, agreement: 50, low: 1, lowOf: 8 })
+  })
+
+  it('normalizes the apostrophe in the closed-unmerged state', () => {
+    const closed = task(2, { state: "zamknięty bez merge'u" })
+    delete closed.rating
+    expect(gateOne(present([task(1), closed])).rated).toBe(2)
+  })
+
+  it.each([['missing' as const], ['invalid' as const]])('%s journal gives zero rated PRs', (status) => {
+    expect(gateOne({ status })).toEqual({ rated: 0, of: 20, agreement: null, low: 0, lowOf: 8 })
   })
 })
 
