@@ -73,6 +73,14 @@ describe('parseJournal', () => {
     expect(problems).toHaveLength(1)
   })
 
+  it('reads reverted flag of a row', () => {
+    const rows = [row(1, { reverted: true }), row(2, { reverted: 'yes' }), row(3)]
+    const { value } = present(journal({ rows }))
+    expect(value.tasks[0]?.reverted).toBe(true)
+    expect(value.tasks[1]).not.toHaveProperty('reverted')
+    expect(value.tasks[2]).not.toHaveProperty('reverted')
+  })
+
   it('invalid JSON gives invalid state and one problem', () => {
     const { value, problems } = parseJournal('o/r', '{nope')
     expect(value.status).toBe('invalid')

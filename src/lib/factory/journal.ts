@@ -10,6 +10,7 @@ export interface JournalTask {
   level?: string
   verdict?: string
   rating?: string
+  reverted?: boolean
   rounds: number
   stages: Record<string, number>
 }
@@ -78,6 +79,7 @@ function readTask(row: unknown): JournalTask | string {
   if (level !== undefined) task.level = level
   if (verdict !== undefined) task.verdict = verdict
   if (rating !== undefined) task.rating = rating
+  if (typeof row.reverted === 'boolean') task.reverted = row.reverted
   return task
 }
 
