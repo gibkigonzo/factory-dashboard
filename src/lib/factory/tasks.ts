@@ -7,6 +7,7 @@ export const PIPELINE_LABELS = [
   'queued',
   'needs-approval',
   'blocked',
+  'question',
   'split',
   'rejected',
   'refactor',

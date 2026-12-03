@@ -13,3 +13,14 @@ test('signed in owner sees the projects list', async ({ page }) => {
   await expect(page).not.toHaveURL(/\/login$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projekty')
 })
+
+test('signed in owner sees the projects list in 20 consecutive cold starts', async ({ browser, baseURL }) => {
+  test.setTimeout(120_000)
+  for (let run = 1; run <= 20; run++) {
+    const context = await browser.newContext({ baseURL })
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 }), `run ${run}`).toHaveText('Projekty')
+    await context.close()
+  }
+})
