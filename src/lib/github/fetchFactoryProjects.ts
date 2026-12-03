@@ -82,10 +82,27 @@ async function fetchPr(repo: string, pr: PullItem): Promise<CardPr> {
   return { ...base, verdict: verdicts.value.current?.action ?? null }
 }
 
+const MAX_ISSUE_PAGES = 10
+
+/** Open issues and PRs of a repo, all pages (the endpoint returns PRs too). */
+async function fetchOpenIssues(repo: string): Promise<IssueItem[]> {
+  const all: IssueItem[] = []
+  for (let page = 1; page <= MAX_ISSUE_PAGES; page++) {
+    const items = await githubRequest<IssueItem[]>({
+      method: 'GET',
+      path: `/repos/${repo}/issues`,
+      query: [['state', 'open'], PER_PAGE, ['page', String(page)]],
+    })
+    all.push(...items)
+    if (items.length < Number(PER_PAGE[1])) break
+  }
+  return all
+}
+
 async function fetchCard(repo: RepoItem, version: string | null): Promise<ProjectCard> {
   const name = repo.full_name
   const [issues, pulls, journalFile] = await Promise.all([
-    githubRequest<IssueItem[]>({ method: 'GET', path: `/repos/${name}/issues`, query: [['state', 'open'], PER_PAGE] }),
+    fetchOpenIssues(name),
     githubRequest<PullItem[]>({ method: 'GET', path: `/repos/${name}/pulls`, query: [['state', 'open'], PER_PAGE] }),
     getOrNull<ContentsFile>(`/repos/${name}/contents/journal.json`, [['ref', 'factory-journal']]),
   ])

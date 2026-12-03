@@ -110,10 +110,41 @@ describe('useFactoryProjects', () => {
     const { result } = renderFactoryProjects()
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(queryOf('/repos/wlasciciel/alpha/contents/journal.json')).toEqual({ ref: 'factory-journal' })
-    expect(queryOf('/repos/wlasciciel/alpha/issues')).toEqual({ state: 'open', per_page: '100' })
+    expect(queryOf('/repos/wlasciciel/alpha/issues')).toEqual({ state: 'open', per_page: '100', page: '1' })
     expect(queryOf('/repos/wlasciciel/alpha/pulls')).toEqual({ state: 'open', per_page: '100' })
     expect(queryOf('/repos/wlasciciel/alpha/issues/22/comments')).toEqual({ per_page: '100' })
     expect(queryOf('/user/repos')).toEqual({ per_page: '100', sort: 'pushed' })
+  })
+
+  it('fetches further issue pages when the first page is full', async () => {
+    const issuesPath = '/repos/wlasciciel/alpha/issues'
+    const firstPage = Array.from({ length: 100 }, (_, i) => ({
+      number: 1000 + i,
+      state: 'open',
+      title: `PR ${i}`,
+      body: null,
+      updated_at: '2026-12-01T00:00:00Z',
+      labels: [],
+      pull_request: {},
+    }))
+    const base = projectResponses as Record<string, unknown>
+    mockIPC((_command, args) => {
+      const request = (args as { request: { path: string; query?: [string, string][] } }).request
+      calls.push({ path: request.path, query: request.query ?? [] })
+      if (request.path === issuesPath) {
+        const page = request.query?.find(([k]) => k === 'page')?.[1]
+        return { status: 200, body: page === '1' ? firstPage : base[issuesPath] }
+      }
+      if (request.path in base) return { status: 200, body: base[request.path] }
+      return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
+    })
+    calls = []
+    const { result } = renderFactoryProjects()
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    const pages = calls.filter((c) => c.path === issuesPath).map((c) => c.query.find(([k]) => k === 'page')?.[1])
+    expect(pages).toEqual(['1', '2'])
+    const alpha = result.current.data?.find((c) => c.repo === 'wlasciciel/alpha')
+    expect(alpha?.counters).toEqual({ inProgress: 1, yourDecision: 1, blocked: 1 })
   })
 
   it('missing journal branch gives journal missing', async () => {
