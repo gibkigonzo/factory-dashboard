@@ -12,10 +12,24 @@ const journalText = projects['/repos/wlasciciel/alpha/contents/journal.json'].$f
 type Answers = Record<string, unknown>
 type Reject = (path: string) => unknown
 
+interface Call {
+  path: string
+  query: [string, string][]
+}
+
+let calls: Call[] = []
+
+function queryOf(path: string): Record<string, string> {
+  return Object.fromEntries(calls.filter((c) => c.path === path).flatMap((c) => c.query))
+}
+
 function mockGithub(answers: Answers = projectResponses, reject?: Reject): void {
+  calls = []
   mockIPC((command, args) => {
     if (command !== 'github_request') throw new Error(`Unexpected command ${command}`)
-    const path = (args as { request: { path: string } }).request.path
+    const request = (args as { request: { path: string; query?: [string, string][] } }).request
+    const path = request.path
+    calls.push({ path, query: request.query ?? [] })
     const error = reject?.(path)
     if (error !== undefined) return Promise.reject(error)
     if (path in answers) return { status: 200, body: answers[path] }
@@ -73,6 +87,33 @@ describe('useFactoryProjects', () => {
     expect(alpha?.gate).toEqual(gateOne(journal))
     expect(beta?.line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd kosztów' })
     expect(gamma?.line.kind).toBe('limit')
+  })
+
+  it('skips archived repos entirely', async () => {
+    mockGithub()
+    const { result } = renderFactoryProjects()
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(result.current.data?.map((c) => c.repo)).not.toContain('wlasciciel/zeta')
+    expect(calls.some((c) => c.path.startsWith('/repos/wlasciciel/zeta/'))).toBe(false)
+  })
+
+  it('does not fetch comments for a PR from a non-factory branch', async () => {
+    mockGithub()
+    const { result } = renderFactoryProjects()
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(calls.some((c) => c.path === '/repos/wlasciciel/gamma/issues/30/comments')).toBe(false)
+    expect(calls.some((c) => c.path === '/repos/wlasciciel/alpha/issues/22/comments')).toBe(true)
+  })
+
+  it('requests the journal from the factory-journal ref and lists open items per page', async () => {
+    mockGithub()
+    const { result } = renderFactoryProjects()
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(queryOf('/repos/wlasciciel/alpha/contents/journal.json')).toEqual({ ref: 'factory-journal' })
+    expect(queryOf('/repos/wlasciciel/alpha/issues')).toEqual({ state: 'open', per_page: '100' })
+    expect(queryOf('/repos/wlasciciel/alpha/pulls')).toEqual({ state: 'open', per_page: '100' })
+    expect(queryOf('/repos/wlasciciel/alpha/issues/22/comments')).toEqual({ per_page: '100' })
+    expect(queryOf('/user/repos')).toEqual({ per_page: '100', sort: 'pushed' })
   })
 
   it('missing journal branch gives journal missing', async () => {

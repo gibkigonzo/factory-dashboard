@@ -4,7 +4,8 @@
     { "full_name": "wlasciciel/beta", "pushed_at": "2026-11-28T09:00:00Z", "archived": false },
     { "full_name": "wlasciciel/gamma", "pushed_at": "2026-11-20T09:00:00Z", "archived": false },
     { "full_name": "wlasciciel/delta", "pushed_at": "2026-11-10T09:00:00Z", "archived": false },
-    { "full_name": "wlasciciel/epsilon", "pushed_at": "2026-11-05T09:00:00Z", "archived": false }
+    { "full_name": "wlasciciel/epsilon", "pushed_at": "2026-11-05T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/zeta", "pushed_at": "2026-11-03T09:00:00Z", "archived": true }
   ],
   "/repos/wlasciciel/alpha/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
   "/repos/wlasciciel/alpha/contents/.github/workflows/factory.yml": {
@@ -90,9 +91,15 @@
       "labels": [{ "name": "factory:stopped" }]
     }
   ],
-  "/repos/wlasciciel/gamma/pulls": [],
+  "/repos/wlasciciel/gamma/pulls": [
+    { "number": 30, "updated_at": "2026-11-01T08:00:00Z", "head": { "ref": "dependabot/npm_and_yarn/vite-7" } }
+  ],
   "/repos/wlasciciel/delta/contents/.github/workflows": [{ "path": ".github/workflows/ci.yml", "type": "file" }],
   "/repos/wlasciciel/delta/contents/.github/workflows/ci.yml": {
     "$file": "jobs:\n  ci:\n    runs-on: ubuntu-latest\n"
+  },
+  "/repos/wlasciciel/zeta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/zeta/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
   }
 }
