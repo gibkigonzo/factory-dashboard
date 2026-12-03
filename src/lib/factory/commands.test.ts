@@ -5,6 +5,7 @@ const ctx = (extra: Partial<CommandContext> = {}): CommandContext => ({
   place: 'issue',
   labels: [],
   hasOpenFactoryPr: false,
+  taskOpen: true,
   lineStopped: false,
   text: '',
   ...extra,
@@ -41,6 +42,28 @@ describe('commands', () => {
     expect(commandAvailability('/split', ctx({ place: 'project' }))).toBeNull()
     expect(commandAvailability('/release', ctx())).toBeNull()
     expect(commandAvailability('/release', ctx({ place: 'pr' }))).toBeNull()
+  })
+
+  it.each([
+    [{ labels: ['needs-approval'] }, { available: true }],
+    [{ labels: ['queued'] }, { available: true }],
+    [{ labels: ['blocked', 'question'] }, { available: true }],
+    [{ labels: ['blocked'] }, { available: true }],
+    [{ labels: ['ready'] }, { available: false, reason: 'Taśma teraz nie czeka na Twoją uwagę do planu' }],
+    [{ labels: ['planned'] }, { available: false, reason: 'Taśma teraz nie czeka na Twoją uwagę do planu' }],
+    [{ labels: ['idea'] }, { available: false, reason: 'Taśma teraz nie czeka na Twoją uwagę do planu' }],
+    [
+      { labels: ['queued'], hasOpenFactoryPr: true },
+      { available: false, reason: 'Zadanie ma już PR: uwagi wpisz w PR przez /change' },
+    ],
+    [
+      { labels: ['blocked'], taskOpen: false },
+      { available: false, reason: 'Zadanie jest zamknięte' },
+    ],
+    [{ labels: ['queued'], place: 'pr' as const }, null],
+    [{ labels: ['queued'], place: 'project' as const }, null],
+  ])('plan is available only when the plan waits and the task has no PR %j', (extra, expected) => {
+    expect(commandAvailability('/plan', ctx(extra))).toEqual(expected)
   })
 
   it('stop and start rules', () => {
