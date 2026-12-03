@@ -13,6 +13,9 @@ const githubResponses: Record<string, unknown> = {
   '/user': user,
 }
 
+/** Klucz w localStorage: wartość `signed_out` daje odpowiedź „niezalogowany” na `auth_status` (ustawia ją test e2e). */
+const AUTH_STATUS_KEY = 'mock:auth_status'
+
 export function installIpcMock(): void {
   mockIPC((command, args) => {
     if (command === 'github_request') {
@@ -22,6 +25,9 @@ export function installIpcMock(): void {
     }
     // Oczekiwanie na potwierdzenie w GitHubie nie kończy się: ekran z kodem zostaje widoczny.
     if (command === 'auth_wait') return new Promise(() => undefined)
+    if (command === 'auth_status' && localStorage.getItem(AUTH_STATUS_KEY) === 'signed_out') {
+      return { kind: 'signed_out', message: 'Niezalogowany' }
+    }
     if (command in responses) return responses[command]
     throw new Error(`Brak odpowiedzi testowej dla komendy ${command}`)
   })

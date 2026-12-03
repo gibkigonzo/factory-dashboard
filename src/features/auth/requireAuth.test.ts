@@ -28,6 +28,11 @@ describe('requireAuth', () => {
     expect(await redirectTarget()).toBe('/login')
   })
 
+  it('redirects to /login when no test responses are installed (build without VITE_MOCK_IPC)', async () => {
+    clearMocks()
+    expect(await redirectTarget()).toBe('/login')
+  })
+
   it('lets a signed in owner through', async () => {
     mockIPC(() => ({ kind: 'signed_in', message: 'Zalogowany' }))
     expect(await redirectTarget()).toBeNull()
