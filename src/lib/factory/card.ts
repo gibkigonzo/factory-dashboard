@@ -1,5 +1,6 @@
 import type { BoardColumnId } from './board'
 import type { Journal, JournalTask } from './journal'
+import { stoppedIssues } from './stop'
 import type { GithubIssue } from './tasks'
 
 export const LINE_RUNNING_TEXT = 'Taśma działa'
@@ -44,9 +45,7 @@ function formatTime(iso: string, timeZone?: string): string | null {
 
 /** The /stop issue wins over the limit issue, because it waits for /start. */
 export function lineStatus(issues: LineIssue[], timeZone?: string): LineStatus {
-  const stopped = issues
-    .filter((i) => i.state === 'open' && i.labels.some((l) => l.name === 'factory:stopped'))
-    .sort((a, b) => a.number - b.number)
+  const stopped = stoppedIssues(issues).sort((a, b) => a.number - b.number)
   const withLimit = stopped.map((issue) => {
     const until = stopUntil(issue.body)
     return { issue, time: until === null ? null : formatTime(until, timeZone) }
