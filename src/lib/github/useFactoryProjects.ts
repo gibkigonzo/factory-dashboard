@@ -18,5 +18,7 @@ export function useFactoryProjects() {
     queryKey: ['factory-projects'],
     queryFn: async () => sortCards(await fetchFactoryProjects()),
     refetchInterval: PROJECTS_REFETCH_MS,
+    // The request goes through the Rust command, not the browser, so navigator.onLine must not pause it.
+    networkMode: 'always',
   })
 }

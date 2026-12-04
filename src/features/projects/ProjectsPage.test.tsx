@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { projectResponses } from '../../mocks/fixtures'
 import { ProjectsPage } from './ProjectsPage'
 
@@ -67,6 +67,17 @@ describe('ProjectsPage', () => {
     expect(alert.textContent).toContain('Brak połączenia z GitHubem')
     expect(screen.getByRole('button', { name: 'Spróbuj ponownie' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'alpha' })).toBeNull()
+  })
+
+  it('shows the network error when the browser reports offline', async () => {
+    const online = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false)
+    try {
+      mockGithub({ reposError: () => ({ kind: 'network', message: 'x' }) })
+      renderPage()
+      expect((await screen.findByRole('alert')).textContent).toContain('Brak połączenia z GitHubem')
+    } finally {
+      online.mockRestore()
+    }
   })
 
   it('shows another title for an error other than network', async () => {
