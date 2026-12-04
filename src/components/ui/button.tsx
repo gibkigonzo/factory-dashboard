@@ -26,6 +26,9 @@ const buttonVariants = cva(
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: 'h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
         inline: 'gap-1',
+        // Cel dotyku 44 px na telefonie, od lg domyślna wysokość.
+        touch:
+          'h-11 gap-1.5 px-4 lg:h-8 lg:px-2.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 lg:has-data-[icon=inline-end]:pr-2 lg:has-data-[icon=inline-start]:pl-2',
         icon: 'size-8',
         // Ikona na telefonie, od lg przycisk z etykietą.
         'icon-label': 'size-11 lg:h-8 lg:w-auto lg:gap-1.5 lg:px-2.5',

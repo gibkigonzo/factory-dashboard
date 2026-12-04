@@ -31,6 +31,7 @@ function renderPage() {
       <ProjectsPage />
     </QueryClientProvider>,
   )
+  return client
 }
 
 describe('ProjectsPage', () => {
@@ -91,12 +92,17 @@ describe('ProjectsPage', () => {
   it('failed background refresh keeps the list without the error card', async () => {
     let fail = false
     mockGithub({ reposError: () => (fail ? { kind: 'network', message: 'x' } : undefined) })
-    renderPage()
+    const client = renderPage()
     await screen.findByRole('link', { name: 'alpha' })
     fail = true
     const before = reposCalls
     await userEvent.click(screen.getByRole('button', { name: 'Odśwież' }))
     await waitFor(() => expect(reposCalls).toBe(before + 1))
+    await waitFor(() => {
+      const state = client.getQueryCache().getAll()[0]?.state
+      expect(state?.status).toBe('error')
+      expect(state?.fetchStatus).toBe('idle')
+    })
     expect(screen.getByRole('link', { name: 'alpha' })).toBeTruthy()
     expect(screen.queryByRole('alert')).toBeNull()
   })

@@ -1,4 +1,4 @@
-import { ChevronRight, Clock, Pause } from 'lucide-react'
+import { ChevronRight, CircleX, Clock } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardFooter, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -15,7 +15,7 @@ function LineBadge({ line }: { line: ProjectCardData['line'] }) {
   if (line.kind === 'stopped') {
     return (
       <Badge variant="destructive">
-        <Pause aria-hidden="true" />
+        <CircleX aria-hidden="true" />
         {text}
       </Badge>
     )
