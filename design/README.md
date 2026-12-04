@@ -6,6 +6,7 @@ Wzorzec wyglądu aplikacji. Makiety są złożone z tokenów i komponentów Desi
 - `theme.css`: motyw makiet ze zmiennymi CSS shadcn. Ten sam motyw trafia do `src/styles/theme.css`.
 - `<ekran>.css`: układ wspólny dla makiet jednego ekranu w kilku stanach, np. `login.css` dla `login.html` (start) i `login-code.html` (kod wygenerowany).
 - `<ekran>-<stan>.html`: dodatkowy stan ekranu, np. `projects-empty.html`, `projects-loading.html` i `projects-error.html`. Wzorcem zrzutu jest `<ekran>.html`.
+- `guidelines.md`: wytyczne komponentów z systemu (wymiary, stany, cele dotyku), wspólne dla makiet i kodu.
 - `app.css`: szkielet ekranów po zalogowaniu (dolny pasek na telefonie, boczny panel od 1024 px, nagłówek ekranu) i wspólne elementy: Button, Card, Badge, Progress, Skeleton. Ekrany go nie kopiują.
 - Czcionkę `theme.css` bierze z `node_modules`, tak jak aplikacja, więc makiety wymagają `npm ci`.
 - Makieta ma stałe dane, bez losowości i bieżącej daty, a szerokość ustawia okno przeglądarki.

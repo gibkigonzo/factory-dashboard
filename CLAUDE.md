@@ -64,6 +64,7 @@ scripts/android.sh        build APK debug, pomijany bez zmian w Ruście i zależ
 
 - **Styl definiuje Design System aplikacji w Claude Design:** kolory, typografię, odstępy i komponenty z wytycznymi zmienia w nim właściciel, a potem trafiają do motywu w repo. Jedynym kolorem sygnałowym jest `destructive`.
 - **Wzorcem ekranów są makiety w `design/`:** HTML złożony z tokenów i komponentów systemu oraz motyw. Makiety robi Claude w sesji Claude Code, a właściciel akceptuje je na zrzutach. Ekran ma wyglądać jak makieta przy 390 i 1280 px. W specu „Agent może zmienić” dotyczy tylko tego, czego makieta nie pokazuje.
+- **Wytyczne komponentów** (wymiary, stany, cele dotyku) są w `design/guidelines.md`. Czytasz je przed zmianą albo recenzją wyglądu i mają pierwszeństwo przed ogólnymi zasadami, np. cel dotyku 44 px daje obszar trafienia, a nie wysokość przycisku.
 - **Tokeny:**
   - motyw z makiet (zmienne CSS shadcn) leży w jednym pliku `src/styles/theme.css` i jest jedynym źródłem kolorów, promieni i czcionki;
   - komponenty używają tokenów przez klasy Tailwinda;
@@ -82,7 +83,7 @@ scripts/android.sh        build APK debug, pomijany bez zmian w Ruście i zależ
   - przycisk to `<button type="button">`;
   - przejście to `<a>` albo `Link` z React Routera, także gdy na razie nic nie robi;
   - `span` ani `div` nie udają przycisku ani linku;
-  - cele dotyku mają co najmniej 44 px;
+  - cele dotyku mają co najmniej 44 px, według `design/guidelines.md`;
   - na desktopie wszystko działa z klawiatury, z widocznym fokusem.
 
 ## Testy i dowody

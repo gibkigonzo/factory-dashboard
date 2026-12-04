@@ -20,7 +20,7 @@ export function ProjectsError({ network, onRetry }: ProjectsErrorProps) {
           : 'GitHub odpowiedział błędem. Spróbuj ponownie za chwilę.'
       }
     >
-      <Button type="button" size="touch" className="mt-2" onClick={onRetry}>
+      <Button type="button" className="mt-2" onClick={onRetry}>
         <RefreshCw aria-hidden="true" />
         Spróbuj ponownie
       </Button>

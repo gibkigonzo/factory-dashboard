@@ -9,7 +9,7 @@ export function ProjectsEmpty() {
       title="Brak projektów z fabryką"
       description="Projekt pojawi się tutaj, gdy jego repo ma plik factory.yml i workflow taśmy."
     >
-      <Button asChild variant="outline" size="touch" className="mt-2">
+      <Button asChild variant="outline" className="mt-2">
         <a href="https://github.com/gibkigonzo/factory#readme" target="_blank" rel="noreferrer">
           Jak podłączyć projekt
           <ExternalLink aria-hidden="true" />
