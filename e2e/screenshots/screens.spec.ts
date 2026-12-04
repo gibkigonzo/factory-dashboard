@@ -5,8 +5,11 @@ import { test } from '@playwright/test'
 
 // Ekran <nazwa> ma zrzut <nazwa>@<szerokość>.png, a gdy istnieje makieta design/<nazwa>.html,
 // także wzorzec <nazwa>@<szerokość>.ref.png wyrenderowany w tej samej przeglądarce.
-const SCREENS: { name: string; path: string; click?: string }[] = [
+const SCREENS: { name: string; path: string; click?: string; scenario?: string; wait?: 'alert' | 'busy' }[] = [
   { name: 'projects', path: '/' },
+  { name: 'projects-empty', path: '/', scenario: 'empty' },
+  { name: 'projects-loading', path: '/', scenario: 'loading', wait: 'busy' },
+  { name: 'projects-error', path: '/', scenario: 'network-error', wait: 'alert' },
   { name: 'login', path: '/login' },
   // Stan z kodem powstaje po kliknięciu w ekranie startowym.
   { name: 'login-code', path: '/login', click: 'Zaloguj się przez GitHuba' },
@@ -21,7 +24,13 @@ for (const screen of SCREENS) {
   for (const width of WIDTHS) {
     test(`${screen.name}@${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
+      if (screen.scenario) {
+        const scenario = screen.scenario
+        await page.addInitScript((value) => localStorage.setItem('mock:projects', value), scenario)
+      }
       await page.goto(screen.path)
+      if (screen.wait === 'alert') await page.getByRole('alert').waitFor({ timeout: 20_000 })
+      if (screen.wait === 'busy') await page.locator('[aria-busy="true"]').waitFor()
       // Trasy ładują się leniwie: zrzut dopiero po wyrenderowaniu ekranu i po załadowaniu czcionek.
       await page.locator('#root > *').first().waitFor()
       if (screen.click) {

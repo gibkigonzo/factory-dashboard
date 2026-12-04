@@ -32,8 +32,11 @@ test.describe('phone', () => {
 
   test('bottom nav ends at the bottom of the full page at 390 px', async ({ page }) => {
     await page.goto('/')
+    // Lista się doładowuje i wydłuża stronę, więc mierzymy dopiero po wczytaniu kart.
+    await expect(page.getByRole('link', { name: 'alpha' })).toBeVisible()
     const nav = page.getByRole('navigation', { name: 'Główna' }).filter({ visible: true })
     await expect(nav).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
     const bottom = await nav.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
     const height = await page.evaluate(() => document.documentElement.scrollHeight)
     expect(Math.round(bottom)).toBe(height)
