@@ -1,0 +1,105 @@
+{
+  "/user/repos": [
+    { "full_name": "wlasciciel/alpha", "pushed_at": "2026-12-01T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/beta", "pushed_at": "2026-11-28T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/gamma", "pushed_at": "2026-11-20T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/delta", "pushed_at": "2026-11-10T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/epsilon", "pushed_at": "2026-11-05T09:00:00Z", "archived": false },
+    { "full_name": "wlasciciel/zeta", "pushed_at": "2026-11-03T09:00:00Z", "archived": true }
+  ],
+  "/repos/wlasciciel/alpha/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/alpha/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  },
+  "/repos/wlasciciel/alpha/contents/journal.json": {
+    "$file": "{\"updated\":\"2026-12-01T10:00:00Z\",\"stopped\":null,\"rows\":[{\"issue\":1,\"pr\":2,\"title\":\"Pierwsze\",\"state\":\"scalony\",\"level\":\"Low\",\"verdict\":\"scaliłaby\",\"rating\":\"up\",\"rounds\":1,\"stages\":{\"planner\":0.1}},{\"issue\":3,\"pr\":4,\"title\":\"Drugie\",\"state\":\"scalony\",\"level\":\"High\",\"verdict\":\"eskalowałaby\",\"rating\":\"down\",\"rounds\":2,\"stages\":{\"planner\":0.2}}]}"
+  },
+  "/repos/wlasciciel/alpha/issues": [
+    {
+      "number": 12,
+      "state": "open",
+      "title": "Gotowe do decyzji",
+      "body": null,
+      "updated_at": "2026-12-01T08:00:00Z",
+      "labels": [{ "name": "queued" }]
+    },
+    {
+      "number": 13,
+      "state": "open",
+      "title": "W toku",
+      "body": null,
+      "updated_at": "2026-11-30T08:00:00Z",
+      "labels": [{ "name": "queued" }]
+    },
+    {
+      "number": 14,
+      "state": "open",
+      "title": "Zablokowane",
+      "body": null,
+      "updated_at": "2026-11-29T08:00:00Z",
+      "labels": [{ "name": "blocked" }]
+    },
+    {
+      "number": 22,
+      "state": "open",
+      "title": "PR do 12",
+      "body": null,
+      "updated_at": "2026-12-01T08:00:00Z",
+      "labels": [],
+      "pull_request": {}
+    }
+  ],
+  "/repos/wlasciciel/alpha/pulls": [
+    { "number": 22, "updated_at": "2026-12-02T08:00:00Z", "head": { "ref": "factory/12-decyzja" } },
+    { "number": 23, "updated_at": "2026-11-30T08:00:00Z", "head": { "ref": "factory/13-w-toku" } }
+  ],
+  "/repos/wlasciciel/alpha/issues/22/comments": [
+    {
+      "id": 501,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:shadow -->\n<!-- factory:shadow-data {\"round\":1,\"level\":\"Low\",\"action\":\"merge\"} -->"
+    }
+  ],
+  "/repos/wlasciciel/alpha/issues/23/comments": [],
+  "/repos/wlasciciel/beta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/beta/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  },
+  "/repos/wlasciciel/beta/contents/journal.json": { "$file": "{\"stopped\":null,\"rows\":[]}" },
+  "/repos/wlasciciel/beta/issues": [
+    {
+      "number": 5,
+      "state": "open",
+      "title": "Stop: przegląd kosztów",
+      "body": null,
+      "updated_at": "2026-11-28T08:00:00Z",
+      "labels": [{ "name": "factory:stopped" }]
+    }
+  ],
+  "/repos/wlasciciel/beta/pulls": [],
+  "/repos/wlasciciel/gamma/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/gamma/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  },
+  "/repos/wlasciciel/gamma/issues": [
+    {
+      "number": 9,
+      "state": "open",
+      "title": "Limit zapytań",
+      "body": "<!-- factory:stop {\"until\":\"2099-01-01T12:00:00Z\"} -->",
+      "updated_at": "2026-11-20T08:00:00Z",
+      "labels": [{ "name": "factory:stopped" }]
+    }
+  ],
+  "/repos/wlasciciel/gamma/pulls": [
+    { "number": 30, "updated_at": "2026-11-01T08:00:00Z", "head": { "ref": "dependabot/npm_and_yarn/vite-7" } }
+  ],
+  "/repos/wlasciciel/delta/contents/.github/workflows": [{ "path": ".github/workflows/ci.yml", "type": "file" }],
+  "/repos/wlasciciel/delta/contents/.github/workflows/ci.yml": {
+    "$file": "jobs:\n  ci:\n    runs-on: ubuntu-latest\n"
+  },
+  "/repos/wlasciciel/zeta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/zeta/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  }
+}
