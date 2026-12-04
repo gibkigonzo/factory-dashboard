@@ -1,5 +1,6 @@
-import { RefreshCw } from 'lucide-react'
+import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
+import { StateCard } from '@/components/StateCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
@@ -53,6 +54,16 @@ export function PatternsPage() {
             description="Link powrotu stoi nad tytułem."
             back={{ to: '/', label: 'Projekty' }}
           />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="state-card">
+        <h2 className="text-lg font-medium">StateCard</h2>
+        <div className="flex flex-col gap-4">
+          <StateCard icon={Inbox} title="Stan pusty" description="Opis stanu pustego pod tytułem." />
+          <StateCard icon={TriangleAlert} tone="destructive" title="Stan błędu" description="Opis błędu pod tytułem.">
+            <Button type="button">Spróbuj ponownie</Button>
+          </StateCard>
         </div>
       </section>
 
