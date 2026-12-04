@@ -14,13 +14,12 @@ export function ProjectsPage() {
   const { data, isPending, isError, error, dataUpdatedAt } = query
 
   let description = 'Wczytuję projekty…'
-  if (isError) description = 'Nie udało się wczytać projektów'
-  else if (data) {
+  if (data) {
     description =
       data.length === 0
         ? `${projectsCount(0)} z fabryką`
         : `${projectsCount(data.length)} z fabryką · odświeżono ${relativeTime(dataUpdatedAt)}`
-  }
+  } else if (isError) description = 'Nie udało się wczytać projektów'
 
   const network = isGithubError(error) && error.kind === 'network'
 
@@ -44,7 +43,7 @@ export function ProjectsPage() {
         }
       />
       {isPending && <ProjectsLoading />}
-      {isError && <ProjectsError network={network} onRetry={() => void query.refetch()} />}
+      {isError && !data && <ProjectsError network={network} onRetry={() => void query.refetch()} />}
       {data && data.length === 0 && <ProjectsEmpty />}
       {data && data.length > 0 && (
         <section aria-label="Projekty" className="grid gap-4 md:grid-cols-2">

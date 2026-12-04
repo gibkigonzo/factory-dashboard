@@ -77,6 +77,19 @@ describe('ProjectsPage', () => {
     expect(alert.textContent).not.toContain('Brak połączenia z GitHubem')
   })
 
+  it('failed background refresh keeps the list without the error card', async () => {
+    let fail = false
+    mockGithub({ reposError: () => (fail ? { kind: 'network', message: 'x' } : undefined) })
+    renderPage()
+    await screen.findByRole('link', { name: 'alpha' })
+    fail = true
+    const before = reposCalls
+    await userEvent.click(screen.getByRole('button', { name: 'Odśwież' }))
+    await waitFor(() => expect(reposCalls).toBe(before + 1))
+    expect(screen.getByRole('link', { name: 'alpha' })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
   it('refresh fetches the projects again', async () => {
     mockGithub()
     renderPage()

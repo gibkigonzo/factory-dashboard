@@ -27,6 +27,9 @@ function SkeletonCard() {
 export function ProjectsLoading() {
   return (
     <section aria-busy="true" aria-label="Projekty" className="grid gap-4 md:grid-cols-2">
+      <p role="status" className="sr-only">
+        Wczytywanie listy projektów
+      </p>
       <SkeletonCard />
       <SkeletonCard />
       <SkeletonCard />

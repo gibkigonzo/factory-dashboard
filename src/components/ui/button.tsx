@@ -28,7 +28,7 @@ const buttonVariants = cva(
         inline: 'gap-1',
         icon: 'size-8',
         // Ikona na telefonie, od lg przycisk z etykietą.
-        'icon-label': 'size-8 lg:w-auto lg:gap-1.5 lg:px-2.5',
+        'icon-label': 'size-11 lg:h-8 lg:w-auto lg:gap-1.5 lg:px-2.5',
         'icon-xs':
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
         'icon-sm': 'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
