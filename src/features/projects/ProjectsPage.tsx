@@ -1,6 +1,7 @@
 import { RefreshCw } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
+import { isGithubError } from '@/lib/github/request'
 import { useFactoryProjects } from '@/lib/github/useFactoryProjects'
 import { projectsCount, relativeTime } from './format'
 import { ProjectCard } from './ProjectCard'
@@ -21,7 +22,7 @@ export function ProjectsPage() {
         : `${projectsCount(data.length)} z fabryką · odświeżono ${relativeTime(dataUpdatedAt)}`
   }
 
-  const network = (error as { kind?: string } | null)?.kind === 'network'
+  const network = isGithubError(error) && error.kind === 'network'
 
   return (
     <>
@@ -32,11 +33,10 @@ export function ProjectsPage() {
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="icon-label"
             aria-label="Odśwież"
             disabled={isPending}
             onClick={() => void query.refetch()}
-            className="lg:w-auto lg:gap-1.5 lg:px-2.5"
           >
             <RefreshCw aria-hidden="true" />
             <span className="hidden lg:inline">Odśwież</span>

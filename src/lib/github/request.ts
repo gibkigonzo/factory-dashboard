@@ -14,6 +14,11 @@ export interface GithubError {
   status?: number | null
 }
 
+/** Type guard: błąd z komendy `github_request` ma `kind` i `message`. */
+export function isGithubError(error: unknown): error is GithubError {
+  return typeof error === 'object' && error !== null && 'kind' in error && 'message' in error
+}
+
 interface GithubResponse<T> {
   status: number
   body: T
