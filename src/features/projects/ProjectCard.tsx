@@ -1,39 +1,13 @@
-import { ChevronRight, CircleX, Clock } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { ChevronRight } from 'lucide-react'
+import { Link } from 'react-router'
+import { LineBadge } from '@/components/LineBadge'
 import { Card, CardFooter, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
-import { lineStatusText } from '@/lib/factory/card'
 import type { ProjectCard as ProjectCardData } from '@/lib/factory/projectCard'
 import { relativeTime } from './format'
 
 interface ProjectCardProps {
   card: ProjectCardData
-}
-
-function LineBadge({ line }: { line: ProjectCardData['line'] }) {
-  const text = lineStatusText(line)
-  if (line.kind === 'stopped') {
-    return (
-      <Badge variant="destructive">
-        <CircleX aria-hidden="true" />
-        {text}
-      </Badge>
-    )
-  }
-  if (line.kind === 'limit') {
-    return (
-      <Badge variant="outline">
-        <Clock aria-hidden="true" />
-        {text}
-      </Badge>
-    )
-  }
-  return (
-    <Badge variant="outline">
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {text}
-    </Badge>
-  )
 }
 
 function Counter({ label, value, attention = false }: { label: string; value: number; attention?: boolean }) {
@@ -59,15 +33,13 @@ export function ProjectCard({ card }: ProjectCardProps) {
         <div className="flex min-w-0 items-center justify-between gap-2">
           <CardTitle>
             <h2>
-              <a
-                href={`https://github.com/${card.repo}`}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to={`/projects/${card.repo}`}
                 className="inline-flex items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {name}
                 <ChevronRight aria-hidden="true" className="size-4 text-muted-foreground" />
-              </a>
+              </Link>
             </h2>
           </CardTitle>
           <LineBadge line={line} />

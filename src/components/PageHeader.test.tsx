@@ -18,6 +18,17 @@ describe('PageHeader', () => {
     expect(screen.getByRole('button', { name: 'Odśwież' })).toBeTruthy()
   })
 
+  it('renders the status slot under the description', () => {
+    render(
+      <MemoryRouter>
+        <PageHeader title="Tablica" description="Opis" status={<span>Stan taśmy</span>} />
+      </MemoryRouter>,
+    )
+    const description = screen.getByText('Opis')
+    const status = screen.getByText('Stan taśmy')
+    expect(description.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('renders back link only when given', () => {
     const { rerender } = render(
       <MemoryRouter>

@@ -5,14 +5,23 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { AppShell } from './AppShell'
 
-function setup() {
+function setup(path = '/') {
   mockIPC((command) => {
     if (command === 'github_request') return { status: 200, body: { login: 'wlasciciel' } }
     throw new Error(`unexpected command ${command}`)
   })
   const router = createMemoryRouter(
-    [{ path: '/', element: <AppShell />, children: [{ index: true, element: <h1>Projekty</h1> }] }],
-    { initialEntries: ['/'] },
+    [
+      {
+        path: '/',
+        element: <AppShell />,
+        children: [
+          { index: true, element: <h1>Projekty</h1> },
+          { path: 'projects/:owner/:repo', element: <h1>Tablica</h1> },
+        ],
+      },
+    ],
+    { initialEntries: [path] },
   )
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
@@ -45,6 +54,15 @@ describe('AppShell', () => {
       expect(links.length).toBe(1)
       expect(links[0]?.textContent).toBe('Projekty')
       expect(links[0]?.getAttribute('aria-current')).toBe('page')
+    }
+  })
+
+  it('keeps Projekty marked aria-current=page on the project board', async () => {
+    setup('/projects/gibkigonzo/alpha')
+    await screen.findByText('wlasciciel')
+
+    for (const nav of screen.getAllByRole('navigation', { name: 'Główna' })) {
+      expect(nav.querySelector('a')?.getAttribute('aria-current')).toBe('page')
     }
   })
 })

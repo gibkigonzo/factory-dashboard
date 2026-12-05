@@ -24,7 +24,7 @@ const AUTH_STATUS_KEY = 'mock:auth_status'
 export function installIpcMock(): void {
   mockIPC((command, args) => {
     if (command === 'github_request') {
-      const path = (args as { request: { path: string } }).request.path
+      const { path, query } = (args as { request: { path: string; query?: [string, string][] } }).request
       if (path === '/user/repos') {
         const scenario = localStorage.getItem(PROJECTS_KEY)
         if (scenario === 'empty') return { status: 200, body: [] }
@@ -32,6 +32,12 @@ export function installIpcMock(): void {
         if (scenario === 'network-error') {
           return Promise.reject({ kind: 'network', message: 'Nie udało się połączyć z GitHubem' })
         }
+      }
+      // Like GitHub, the issues list answers only the requested `state`.
+      const state = query?.find(([key]) => key === 'state')?.[1]
+      const issues = githubResponses[path]
+      if (path.endsWith('/issues') && Array.isArray(issues) && state) {
+        return { status: 200, body: issues.filter((issue: { state?: string }) => issue.state === state) }
       }
       if (path in githubResponses) return { status: 200, body: githubResponses[path] }
       // Jak Rust: ścieżka bez odpowiedzi to 404, np. brak gałęzi dziennika.
