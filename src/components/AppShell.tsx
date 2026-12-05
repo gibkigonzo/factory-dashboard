@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useViewer } from '@/lib/github/useViewer'
 
+// NavLink bez `end`: „Projekty” zostaje zaznaczone także na tablicy projektu (`projects/:owner/:repo`).
 const NAV_ITEMS = [{ to: '/', label: 'Projekty', icon: FolderKanban }]
 
 /** Szkielet ekranów po zalogowaniu: boczny panel od lg, dolny pasek na telefonie, treść ekranu w `Outlet`. */
@@ -19,7 +20,6 @@ export function AppShell() {
             <NavLink
               key={to}
               to={to}
-              end
               className={`flex h-8 items-center gap-2 rounded-md px-2 font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground focus-ring`}
             >
               <Icon aria-hidden="true" className="size-4" />
@@ -50,7 +50,6 @@ export function AppShell() {
           <NavLink
             key={to}
             to={to}
-            end
             className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground aria-[current=page]:text-foreground focus-ring`}
           >
             <Icon aria-hidden="true" className="size-5" />

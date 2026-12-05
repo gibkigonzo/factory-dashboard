@@ -10,7 +10,7 @@ export function TaskCard({ task }: { task: BoardTask }) {
             href={task.url}
             target="_blank"
             rel="noreferrer"
-            className="rounded-sm outline-none after:absolute after:inset-0 after:content-['']focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-sm outline-none after:absolute after:inset-0 after:content-[''] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <span className="text-muted-foreground tabular-nums">#{task.number}</span> {task.title}
           </a>

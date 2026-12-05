@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useParams } from 'react-router'
 import { LineBadge } from '@/components/LineBadge'
 import { PageHeader } from '@/components/PageHeader'
-import { cn } from 'cn'
 import { Button, buttonVariants } from '@/components/ui/button'
 import type { BoardColumnId } from '@/lib/factory/board'
 import type { LineStatus } from '@/lib/factory/card'
@@ -49,7 +48,7 @@ export function BoardPage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Repo na GitHubie"
-            className={cn(buttonVariants({ variant: 'outline', size: 'icon-label' }))}
+            className={buttonVariants({ variant: 'outline', size: 'icon-label' })}
           >
             <ExternalLink aria-hidden="true" />
             <span className="hidden lg:inline">Repo na GitHubie</span>
