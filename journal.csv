@@ -1,0 +1,36 @@
+zadanie,pr,tytul,stan,poziom,werdykt,ocena,rundy,cofniety,gotowe,scalone,koszt_usd,plan_usd,implementacja_usd,recenzja_usd,ocena_ryzyka_usd,przeglad_architektury_usd,tokeny_wyjscia,recenzent_accessibility-web_usd,recenzent_correctness_usd,recenzent_maintainability_usd,recenzent_security_usd,recenzent_spec_usd,recenzent_tests_usd,recenzent_ux-visual_usd
+81,,Link z tablicy do ekranu zadania i zrzuty trzech stanów według makiet,bez PR (queued),,,,0,nie,2026-12-05T19:01:08Z,,0,,,,,,0,,,,,,,
+80,,Pytanie taśmy i powód blokady na ekranie zadania,bez PR (queued),,,,0,nie,2026-12-05T19:01:05Z,,0,,,,,,0,,,,,,,
+79,,Karta „Uwagi recenzentów” na ekranie zadania,bez PR (queued),,,,0,nie,2026-12-05T19:01:02Z,,0,,,,,,0,,,,,,,
+78,,Karta „Ryzyko” na ekranie zadania,bez PR (queued),,,,0,nie,2026-12-05T19:00:59Z,,0,,,,,,0,,,,,,,
+77,,Karta „Plan” na ekranie zadania,bez PR (queued),,,,0,nie,2026-12-05T19:00:56Z,,0,,,,,,0,,,,,,,
+76,83,"Ekran zadania: trasa, nagłówek, karta „Zadanie” z linkami i karta „Spec”",otwarty,High,do Ciebie,,0,nie,2026-12-05T19:00:53Z,,3.3431,1.3234,0.6495,1.2068,0.1634,,44431,0.1346,0.1648,0.1226,0.3777,0.1718,0.2353,
+69,74,Szczegóły kart tablicy i kolumna „Zrobione” według makiety,scalony,High,do Ciebie,👍,4,nie,2026-12-05T05:10:52Z,2026-12-05T15:26:03Z,10.9086,1.0216,2.5143,6.9735,0.3992,,136108,0.771,0.9541,0.7551,1.7046,1.0336,1.0079,0.7472
+68,73,"Ekran tablicy zadań: kolumny, menu kolumn i nagłówek",scalony,High,do Ciebie,👍,3,nie,2026-12-05T05:10:48Z,2026-12-05T11:40:44Z,8.1622,0.868,1.7096,5.3887,0.1959,,108066,0.6543,0.6968,0.6371,1.2687,0.7804,0.891,0.4604
+67,71,Dane tablicy zadań projektu,scalony,High,do Ciebie,👍,3,nie,2026-12-05T05:10:44Z,2026-12-05T06:46:28Z,6.2002,0.6212,1.0689,4.3334,0.1767,,73828,0.465,0.644,0.567,1.1993,0.6865,0.7716,
+55,64,Ekran listy projektów według makiety,scalony,High,do Ciebie,👍,4,nie,2026-12-03T05:17:27Z,2026-12-04T19:36:39Z,9.3788,1.3274,1.6505,6.0565,0.3444,,121014,0.6927,0.736,0.6764,1.4959,0.8569,0.9392,0.6594
+54,62,Dane listy projektów z GitHuba,scalony,High,do Ciebie,👍,3,nie,2026-12-03T05:17:26Z,2026-12-04T04:14:59Z,7.1617,1.1006,1.6129,4.261,0.1872,,100244,0.493,0.5967,0.5731,1.1419,0.7075,0.7488,
+53,57,"Stan karty projektu: Bramka 1, stan taśmy, liczniki i kolejność",scalony,High,do Ciebie,👍,4,nie,2026-12-03T05:17:24Z,2026-12-03T18:52:05Z,5.5469,0.887,1.0447,3.329,0.2862,,69734,,0.5599,0.4478,0.9565,0.657,0.7078,
+50,51,Testy e2e: odpowiedzi testowe przed sprawdzeniem logowania,scalony,High,do Ciebie,,2,nie,2026-12-02T14:56:21Z,2026-12-03T05:16:56Z,3.3057,0.7443,0.5751,1.8649,0.1214,,45221,,0.3626,0.2587,0.5731,0.3462,0.3243,
+46,52,Przyciski ekranu logowania według Design Systemu,scalony,High,do Ciebie,👍,3,nie,2026-12-02T05:29:25Z,2026-12-03T02:46:38Z,4.7546,0.47,0.7502,3.3995,0.1349,,60884,0.3678,0.4717,0.3663,0.6865,0.5014,0.4585,0.5473
+45,,Komendy taśmy z ekranu zadania,bez PR (queued),,,,0,nie,2026-12-02T05:29:24Z,,0,,,,,,0,,,,,,,
+44,,Ocena werdyktu z ekranu zadania,bez PR (queued),,,,0,nie,2026-12-02T05:29:23Z,,0,,,,,,0,,,,,,,
+43,,Ekran zadania do odczytu według makiet,bez PR (split),,,,0,nie,2026-12-02T05:29:22Z,,0.8048,0.8048,,,,,12167,,,,,,,
+42,,Tablica zadań projektu według makiety,bez PR (split),,,,0,nie,2026-12-02T05:29:21Z,,0.6829,0.6829,,,,,8455,,,,,,,
+41,,Lista projektów według makiety,bez PR (split),,,,0,nie,2026-12-02T05:29:20Z,,0.6814,0.6814,,,,,8824,,,,,,,
+40,49,Szkielet ekranów po zalogowaniu według makiet,scalony,High,do Ciebie,👍,1,nie,2026-12-02T05:29:20Z,2026-12-02T14:55:30Z,4.2948,0.7062,1.0505,2.3726,0.1655,,61198,0.2551,0.3099,0.2726,0.6792,0.3177,0.3156,0.2225
+39,48,Pytanie taśmy i werdykt „do podziału” w kolumnie „Twoja decyzja”,scalony,High,do Ciebie,👍,4,nie,2026-12-02T05:29:19Z,2026-12-03T02:44:56Z,4.23,0.5687,0.9136,2.5357,0.212,,54539,0.1407,0.3873,0.2994,0.5878,0.4672,0.4588,0.1945
+28,32,Uruchamianie tylko workflowu taśmy z gałęzi main,scalony,High,poprawki bramek,👍,0,nie,2026-11-29T17:14:30Z,2026-11-29T18:03:58Z,1.6842,0.4653,0.3014,0.7884,0.1291,,15814,,0.0925,0.0931,0.3455,0.0939,0.1634,
+20,21,Uprawnienia Androida sprawdzane w zbudowanym APK,scalony,High,do Ciebie,👍,1,nie,2026-11-22T15:50:42Z,2026-11-23T12:51:56Z,1.8842,0.3202,0.5715,0.8537,0.1388,,26497,,0.1739,0.0916,0.3544,0.1158,0.118,
+19,,Przegląd architektury,bez PR,,,,0,nie,2026-11-22T15:47:59Z,,0,,,,,,0,,,,,,,
+16,26,Bloki fabryki tylko z komentarzy konta taśmy,scalony,High,do Ciebie,👍,0,nie,2026-11-21T17:08:38Z,2026-11-24T14:21:57Z,3.3423,1.5633,0.9613,0.7237,0.094,,63341,,0.1271,0.0973,0.2477,0.1253,0.1263,
+13,36,Ekran logowania według makiety,scalony,,,,0,nie,2026-11-29T17:23:08Z,2026-12-02T05:28:28Z,2.6723,0.6686,0.7903,1.2134,,,46872,0.1332,0.1762,0.1264,0.3417,0.1377,0.1853,0.1129
+12,35,Logowanie do GitHuba kodem urządzenia i token w pęku kluczy,scalony,High,do podziału,👎,4,nie,2026-11-29T17:23:06Z,2026-12-01T17:36:36Z,13.2581,3.0015,2.6723,7.2417,0.3426,,178977,,1.1933,1.0165,2.6199,1.2296,1.1824,
+11,27,Cache ETag dla odczytów z GitHuba,scalony,High,do Ciebie,👍,2,nie,2026-11-21T04:58:40Z,2026-11-24T14:24:23Z,2.4229,0.3036,0.6048,1.4187,0.0958,,35376,,0.2376,0.1908,0.509,0.2508,0.2305,
+10,23,Kolumny tablicy zadań i dostępność komend,scalony,High,do Ciebie,👍,3,nie,2026-11-21T04:58:38Z,2026-11-24T14:23:32Z,5.3772,1.5577,1.0336,2.7021,0.0838,,84326,,0.4598,0.381,0.7956,0.5262,0.5395,
+9,17,Projekt Androida i APK debug w CI,scalony,High,do Ciebie,👍,1,nie,2026-11-21T04:58:34Z,2026-11-22T15:46:19Z,1.3249,0.3715,0.3399,0.5401,0.0734,,20650,,0.1133,0.0763,0.1416,0.1111,0.0978,
+8,14,Ścisłe CSP i uprawnienia aplikacji,scalony,High,do Ciebie,👍,2,nie,2026-11-21T04:58:32Z,2026-11-21T16:59:07Z,2.4136,0.4317,0.4965,1.3115,0.1739,,34116,,0.1767,0.1833,0.4786,0.2523,0.2206,
+7,24,Komenda zapytań do GitHuba z listą dozwolonych operacji,scalony,High,do Ciebie,👍,1,nie,2026-11-21T04:58:31Z,2026-11-23T13:44:48Z,3.073,0.3102,0.7287,1.8612,0.1729,,51316,,0.3107,0.2509,0.6619,0.3302,0.3075,
+6,18,Odczyt dziennika taśmy z journal.json,scalony,High,do Ciebie,👍,0,nie,2026-11-21T04:58:37Z,2026-11-22T15:45:46Z,2.1416,0.9273,0.3051,0.7815,0.1277,,26723,,0.1598,0.0961,0.2531,0.1244,0.1481,
+5,15,"Odczyt werdyktu trybu cienia, oceny i kosztów z komentarzy",scalony,High,do Ciebie,👍,1,nie,2026-11-21T04:58:35Z,2026-11-21T17:01:41Z,2.0086,0.3898,0.6247,0.8438,0.1503,,32573,,0.1191,0.0971,0.3204,0.1315,0.1757,
+3,4,"Odczyt zadań, projektu fabryki i zatrzymania taśmy z danych GitHuba",scalony,High,do Ciebie,👍,1,nie,2026-11-17T11:37:07Z,2026-11-21T15:58:59Z,1.7735,0.3686,0.4631,0.8087,0.1331,,25247,,0.1754,0.1013,0.2957,0.1266,0.1097,

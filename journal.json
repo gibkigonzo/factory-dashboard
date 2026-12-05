@@ -1,0 +1,4456 @@
+{
+  "updated": "2026-12-05T19:24:42.568Z",
+  "stopped": null,
+  "tasks": 35,
+  "cost": 112.8321,
+  "rows": [
+    {
+      "issue": 81,
+      "title": "Link z tablicy do ekranu zadania i zrzuty trzech stanów według makiet",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-05T19:01:08Z"
+    },
+    {
+      "issue": 80,
+      "title": "Pytanie taśmy i powód blokady na ekranie zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-05T19:01:05Z"
+    },
+    {
+      "issue": 79,
+      "title": "Karta „Uwagi recenzentów” na ekranie zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-05T19:01:02Z"
+    },
+    {
+      "issue": 78,
+      "title": "Karta „Ryzyko” na ekranie zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-05T19:00:59Z"
+    },
+    {
+      "issue": 77,
+      "title": "Karta „Plan” na ekranie zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-05T19:00:56Z"
+    },
+    {
+      "pr": 83,
+      "title": "Ekran zadania: trasa, nagłówek, karta „Zadanie” z linkami i karta „Spec”",
+      "state": "otwarty",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 1.3234,
+          "turns": 42,
+          "ms": 124937,
+          "input": 6709,
+          "output": 14224,
+          "cacheRead": 1316444,
+          "cacheWrite": 97645,
+          "chars": {
+            "thinking": 0,
+            "text": 231,
+            "tools": 13625
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 1,
+          "cost": 0.6495,
+          "turns": 37,
+          "ms": 348042,
+          "input": 6946,
+          "output": 19229,
+          "cacheRead": 1219337,
+          "cacheWrite": 83667,
+          "chars": {
+            "thinking": 0,
+            "text": 512,
+            "tools": 37423
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1346,
+          "turns": 5,
+          "ms": 11903,
+          "input": 5135,
+          "output": 1945,
+          "cacheRead": 115207,
+          "cacheWrite": 26736,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 1014,
+            "tools": 1178
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1648,
+          "turns": 7,
+          "ms": 12601,
+          "input": 4731,
+          "output": 1678,
+          "cacheRead": 128602,
+          "cacheWrite": 33714,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 893,
+            "tools": 1278
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1226,
+          "turns": 5,
+          "ms": 6937,
+          "input": 5276,
+          "output": 828,
+          "cacheRead": 76777,
+          "cacheWrite": 26573,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 987
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.3777,
+          "turns": 6,
+          "ms": 9996,
+          "input": 4854,
+          "output": 1426,
+          "cacheRead": 63822,
+          "cacheWrite": 42931,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 970
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1718,
+          "turns": 7,
+          "ms": 11329,
+          "input": 4822,
+          "output": 1778,
+          "cacheRead": 85858,
+          "cacheWrite": 36295,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 1184,
+            "tools": 1454
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.2353,
+          "turns": 6,
+          "ms": 17167,
+          "input": 5070,
+          "output": 2465,
+          "cacheRead": 74634,
+          "cacheWrite": 51264,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1138,
+            "tools": 1276
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1634,
+          "turns": 6,
+          "ms": 5479,
+          "input": 2657,
+          "output": 858,
+          "cacheRead": 59022,
+          "cacheWrite": 37707,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 659
+          }
+        }
+      ],
+      "cost": 3.3431,
+      "output": 44431,
+      "stages": {
+        "plan": 1.3234,
+        "implement": 0.6495,
+        "review": 1.2068,
+        "assess": 0.1634
+      },
+      "reviewers": {
+        "accessibility-web": 0.1346,
+        "correctness": 0.1648,
+        "maintainability": 0.1226,
+        "security": 0.3777,
+        "spec": 0.1718,
+        "tests": 0.2353
+      },
+      "issue": 76,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "readyAt": "2026-12-05T19:00:53Z"
+    },
+    {
+      "pr": 74,
+      "title": "Szczegóły kart tablicy i kolumna „Zrobione” według makiety",
+      "state": "scalony",
+      "rounds": 4,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 1.0216,
+          "turns": 32,
+          "ms": 121390,
+          "input": 6827,
+          "output": 13698,
+          "cacheRead": 638803,
+          "cacheWrite": 77428,
+          "chars": {
+            "thinking": 0,
+            "text": 172,
+            "tools": 13947
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 5,
+          "cost": 2.5143,
+          "turns": 186,
+          "ms": 1822932,
+          "input": 35624,
+          "output": 59004,
+          "cacheRead": 6643820,
+          "cacheWrite": 314198,
+          "chars": {
+            "thinking": 0,
+            "text": 1876,
+            "tools": 87031
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.771,
+          "turns": 25,
+          "ms": 51300,
+          "input": 26325,
+          "output": 6899,
+          "cacheRead": 415200,
+          "cacheWrite": 164675,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 4495,
+            "tools": 5002
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.9541,
+          "turns": 37,
+          "ms": 57243,
+          "input": 24313,
+          "output": 6948,
+          "cacheRead": 718762,
+          "cacheWrite": 202887,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 900,
+            "tools": 5595
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.7551,
+          "turns": 29,
+          "ms": 45022,
+          "input": 27044,
+          "output": 5574,
+          "cacheRead": 459677,
+          "cacheWrite": 162951,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 858,
+            "tools": 5945
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.7046,
+          "turns": 29,
+          "ms": 44188,
+          "input": 24930,
+          "output": 4580,
+          "cacheRead": 383265,
+          "cacheWrite": 192097,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 4652
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.0336,
+          "turns": 51,
+          "ms": 95836,
+          "input": 24772,
+          "output": 14189,
+          "cacheRead": 686334,
+          "cacheWrite": 207691,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 1705,
+            "tools": 11881
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.0079,
+          "turns": 28,
+          "ms": 80611,
+          "input": 26010,
+          "output": 10935,
+          "cacheRead": 434195,
+          "cacheWrite": 213339,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 5430,
+            "tools": 6032
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.7472,
+          "turns": 49,
+          "ms": 84125,
+          "input": 32666,
+          "output": 11729,
+          "cacheRead": 594964,
+          "cacheWrite": 142724,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 4361,
+            "tools": 8586
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.3992,
+          "turns": 14,
+          "ms": 15871,
+          "input": 5452,
+          "output": 2552,
+          "cacheRead": 133216,
+          "cacheWrite": 91459,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1827
+          }
+        }
+      ],
+      "cost": 10.9086,
+      "output": 136108,
+      "stages": {
+        "plan": 1.0216,
+        "implement": 2.5143,
+        "review": 6.9735,
+        "assess": 0.3992
+      },
+      "reviewers": {
+        "accessibility-web": 0.771,
+        "correctness": 0.9541,
+        "maintainability": 0.7551,
+        "security": 1.7046,
+        "spec": 1.0336,
+        "tests": 1.0079,
+        "ux-visual": 0.7472
+      },
+      "issue": 69,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-05T05:10:52Z",
+      "mergedAt": "2026-12-05T15:26:03Z"
+    },
+    {
+      "pr": 73,
+      "title": "Ekran tablicy zadań: kolumny, menu kolumn i nagłówek",
+      "state": "scalony",
+      "rounds": 3,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.868,
+          "turns": 30,
+          "ms": 102227,
+          "input": 6687,
+          "output": 10417,
+          "cacheRead": 506546,
+          "cacheWrite": 70379,
+          "chars": {
+            "thinking": 0,
+            "text": 90,
+            "tools": 11878
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 4,
+          "cost": 1.7096,
+          "turns": 146,
+          "ms": 1299522,
+          "input": 28427,
+          "output": 44976,
+          "cacheRead": 4332107,
+          "cacheWrite": 206072,
+          "chars": {
+            "thinking": 211,
+            "text": 1325,
+            "tools": 72934
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.6543,
+          "turns": 19,
+          "ms": 62544,
+          "input": 20528,
+          "output": 7451,
+          "cacheRead": 289924,
+          "cacheWrite": 137351,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 219,
+            "text": 3253,
+            "tools": 4133
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.6968,
+          "turns": 24,
+          "ms": 48349,
+          "input": 18916,
+          "output": 6572,
+          "cacheRead": 394092,
+          "cacheWrite": 150519,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1873,
+            "tools": 3374
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.6371,
+          "turns": 26,
+          "ms": 47374,
+          "input": 21106,
+          "output": 5265,
+          "cacheRead": 381015,
+          "cacheWrite": 136253,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 6017
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 1.2687,
+          "turns": 24,
+          "ms": 55550,
+          "input": 19420,
+          "output": 5525,
+          "cacheRead": 424359,
+          "cacheWrite": 137197,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3776
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.7804,
+          "turns": 29,
+          "ms": 58222,
+          "input": 19288,
+          "output": 6905,
+          "cacheRead": 420436,
+          "cacheWrite": 167727,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 2656,
+            "tools": 4645
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.891,
+          "turns": 25,
+          "ms": 93033,
+          "input": 20282,
+          "output": 12397,
+          "cacheRead": 433331,
+          "cacheWrite": 180563,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 5397,
+            "tools": 5985
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4604,
+          "turns": 40,
+          "ms": 60389,
+          "input": 25980,
+          "output": 7840,
+          "cacheRead": 411514,
+          "cacheWrite": 84812,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 557,
+            "tools": 7129
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1959,
+          "turns": 6,
+          "ms": 7431,
+          "input": 2657,
+          "output": 718,
+          "cacheRead": 67022,
+          "cacheWrite": 45486,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 665
+          }
+        }
+      ],
+      "cost": 8.1622,
+      "output": 108066,
+      "stages": {
+        "plan": 0.868,
+        "implement": 1.7096,
+        "review": 5.3887,
+        "assess": 0.1959
+      },
+      "reviewers": {
+        "accessibility-web": 0.6543,
+        "correctness": 0.6968,
+        "maintainability": 0.6371,
+        "security": 1.2687,
+        "spec": 0.7804,
+        "tests": 0.891,
+        "ux-visual": 0.4604
+      },
+      "issue": 68,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-05T05:10:48Z",
+      "mergedAt": "2026-12-05T11:40:44Z"
+    },
+    {
+      "pr": 71,
+      "title": "Dane tablicy zadań projektu",
+      "state": "scalony",
+      "rounds": 3,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.6212,
+          "turns": 17,
+          "ms": 75452,
+          "input": 6514,
+          "output": 8037,
+          "cacheRead": 230631,
+          "cacheWrite": 51755,
+          "chars": {
+            "thinking": 0,
+            "text": 81,
+            "tools": 9487
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 4,
+          "cost": 1.0689,
+          "turns": 79,
+          "ms": 966808,
+          "input": 28355,
+          "output": 29901,
+          "cacheRead": 1544649,
+          "cacheWrite": 153311,
+          "chars": {
+            "thinking": 165,
+            "text": 721,
+            "tools": 53381
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.465,
+          "turns": 13,
+          "ms": 20131,
+          "input": 20088,
+          "output": 1705,
+          "cacheRead": 150532,
+          "cacheWrite": 107935,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 347,
+            "tools": 1664
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.644,
+          "turns": 24,
+          "ms": 57654,
+          "input": 18484,
+          "output": 7115,
+          "cacheRead": 332520,
+          "cacheWrite": 136222,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1319,
+            "tools": 4157
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.567,
+          "turns": 24,
+          "ms": 52568,
+          "input": 20682,
+          "output": 6840,
+          "cacheRead": 314656,
+          "cacheWrite": 116482,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 4141,
+            "tools": 6173
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 1.1993,
+          "turns": 23,
+          "ms": 59184,
+          "input": 18992,
+          "output": 4070,
+          "cacheRead": 382932,
+          "cacheWrite": 130231,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3736
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.6865,
+          "turns": 28,
+          "ms": 52412,
+          "input": 18860,
+          "output": 6684,
+          "cacheRead": 343570,
+          "cacheWrite": 146048,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 3392,
+            "tools": 4541
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.7716,
+          "turns": 23,
+          "ms": 67053,
+          "input": 19848,
+          "output": 8565,
+          "cacheRead": 287450,
+          "cacheWrite": 164597,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 3222,
+            "tools": 4744
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1767,
+          "turns": 6,
+          "ms": 8296,
+          "input": 2657,
+          "output": 911,
+          "cacheRead": 61361,
+          "cacheWrite": 40737,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 724
+          }
+        }
+      ],
+      "cost": 6.2002,
+      "output": 73828,
+      "stages": {
+        "plan": 0.6212,
+        "implement": 1.0689,
+        "review": 4.3334,
+        "assess": 0.1767
+      },
+      "reviewers": {
+        "accessibility-web": 0.465,
+        "correctness": 0.644,
+        "maintainability": 0.567,
+        "security": 1.1993,
+        "spec": 0.6865,
+        "tests": 0.7716
+      },
+      "issue": 67,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-05T05:10:44Z",
+      "mergedAt": "2026-12-05T06:46:28Z"
+    },
+    {
+      "pr": 64,
+      "title": "Ekran listy projektów według makiety",
+      "state": "scalony",
+      "rounds": 4,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 2,
+          "cost": 1.3274,
+          "turns": 48,
+          "ms": 134907,
+          "input": 11888,
+          "output": 16212,
+          "cacheRead": 868973,
+          "cacheWrite": 104951,
+          "chars": {
+            "thinking": 0,
+            "text": 250,
+            "tools": 18691
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 5,
+          "cost": 1.6505,
+          "turns": 146,
+          "ms": 1694638,
+          "input": 32888,
+          "output": 47177,
+          "cacheRead": 3826478,
+          "cacheWrite": 203081,
+          "chars": {
+            "thinking": 0,
+            "text": 1360,
+            "tools": 75644
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.6927,
+          "turns": 26,
+          "ms": 72226,
+          "input": 22433,
+          "output": 8037,
+          "cacheRead": 433887,
+          "cacheWrite": 141910,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 2199,
+            "tools": 6040
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.736,
+          "turns": 26,
+          "ms": 60735,
+          "input": 21296,
+          "output": 6393,
+          "cacheRead": 384819,
+          "cacheWrite": 158107,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1719,
+            "tools": 4362
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.6764,
+          "turns": 29,
+          "ms": 57369,
+          "input": 24039,
+          "output": 8238,
+          "cacheRead": 397250,
+          "cacheWrite": 142068,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 1571,
+            "tools": 6274
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.4959,
+          "turns": 26,
+          "ms": 37336,
+          "input": 21925,
+          "output": 4073,
+          "cacheRead": 326271,
+          "cacheWrite": 168700,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3976
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.8569,
+          "turns": 49,
+          "ms": 60150,
+          "input": 21765,
+          "output": 6683,
+          "cacheRead": 594484,
+          "cacheWrite": 182358,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 5622
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.9392,
+          "turns": 31,
+          "ms": 86774,
+          "input": 23003,
+          "output": 10404,
+          "cacheRead": 375621,
+          "cacheWrite": 199669,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 3936,
+            "tools": 5939
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.6594,
+          "turns": 74,
+          "ms": 75833,
+          "input": 32350,
+          "output": 11352,
+          "cacheRead": 581780,
+          "cacheWrite": 123644,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 2170,
+            "tools": 10066
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.3444,
+          "turns": 17,
+          "ms": 21056,
+          "input": 5387,
+          "output": 2445,
+          "cacheRead": 184142,
+          "cacheWrite": 76094,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 2213
+          }
+        }
+      ],
+      "cost": 9.3788,
+      "output": 121014,
+      "stages": {
+        "plan": 1.3274,
+        "implement": 1.6505,
+        "review": 6.0565,
+        "assess": 0.3444
+      },
+      "reviewers": {
+        "accessibility-web": 0.6927,
+        "correctness": 0.736,
+        "maintainability": 0.6764,
+        "security": 1.4959,
+        "spec": 0.8569,
+        "tests": 0.9392,
+        "ux-visual": 0.6594
+      },
+      "issue": 55,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-03T05:17:27Z",
+      "mergedAt": "2026-12-04T19:36:39Z"
+    },
+    {
+      "pr": 62,
+      "title": "Dane listy projektów z GitHuba",
+      "state": "scalony",
+      "rounds": 3,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 2,
+          "cost": 1.1006,
+          "turns": 45,
+          "ms": 130761,
+          "input": 11880,
+          "output": 15889,
+          "cacheRead": 602181,
+          "cacheWrite": 83814,
+          "chars": {
+            "thinking": 0,
+            "text": 152,
+            "tools": 18157
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 4,
+          "cost": 1.6129,
+          "turns": 131,
+          "ms": 1056959,
+          "input": 26309,
+          "output": 46439,
+          "cacheRead": 4219292,
+          "cacheWrite": 184482,
+          "chars": {
+            "thinking": 0,
+            "text": 1571,
+            "tools": 69071
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.493,
+          "turns": 16,
+          "ms": 24106,
+          "input": 17828,
+          "output": 2064,
+          "cacheRead": 154237,
+          "cacheWrite": 113957,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 579,
+            "tools": 1908
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5967,
+          "turns": 21,
+          "ms": 61453,
+          "input": 16936,
+          "output": 7154,
+          "cacheRead": 323490,
+          "cacheWrite": 122972,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 3610,
+            "tools": 4078
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5731,
+          "turns": 22,
+          "ms": 55536,
+          "input": 19130,
+          "output": 7736,
+          "cacheRead": 321682,
+          "cacheWrite": 118140,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 3903,
+            "tools": 5186
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 1.1419,
+          "turns": 22,
+          "ms": 35411,
+          "input": 17436,
+          "output": 3954,
+          "cacheRead": 320053,
+          "cacheWrite": 124908,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3668
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.7075,
+          "turns": 28,
+          "ms": 57570,
+          "input": 17308,
+          "output": 6721,
+          "cacheRead": 352766,
+          "cacheWrite": 151022,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 3442,
+            "tools": 4477
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.7488,
+          "turns": 24,
+          "ms": 72027,
+          "input": 18300,
+          "output": 9274,
+          "cacheRead": 356331,
+          "cacheWrite": 155342,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 5559,
+            "tools": 5998
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1872,
+          "turns": 7,
+          "ms": 10018,
+          "input": 2659,
+          "output": 1013,
+          "cacheRead": 105879,
+          "cacheWrite": 42009,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 759
+          }
+        }
+      ],
+      "cost": 7.1617,
+      "output": 100244,
+      "stages": {
+        "plan": 1.1006,
+        "implement": 1.6129,
+        "review": 4.261,
+        "assess": 0.1872
+      },
+      "reviewers": {
+        "accessibility-web": 0.493,
+        "correctness": 0.5967,
+        "maintainability": 0.5731,
+        "security": 1.1419,
+        "spec": 0.7075,
+        "tests": 0.7488
+      },
+      "issue": 54,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-03T05:17:26Z",
+      "mergedAt": "2026-12-04T04:14:59Z"
+    },
+    {
+      "pr": 57,
+      "title": "Stan karty projektu: Bramka 1, stan taśmy, liczniki i kolejność",
+      "state": "scalony",
+      "rounds": 4,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.887,
+          "turns": 27,
+          "ms": 78139,
+          "input": 5959,
+          "output": 8753,
+          "cacheRead": 821982,
+          "cacheWrite": 69018,
+          "chars": {
+            "thinking": 0,
+            "text": 281,
+            "tools": 9458
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 5,
+          "cost": 1.0447,
+          "turns": 71,
+          "ms": 1191887,
+          "input": 32828,
+          "output": 25441,
+          "cacheRead": 1725817,
+          "cacheWrite": 157957,
+          "chars": {
+            "thinking": 0,
+            "text": 416,
+            "tools": 40261
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.5599,
+          "turns": 28,
+          "ms": 63646,
+          "input": 21304,
+          "output": 6424,
+          "cacheRead": 450616,
+          "cacheWrite": 112357,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1568,
+            "tools": 4085
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.4478,
+          "turns": 33,
+          "ms": 48190,
+          "input": 24045,
+          "output": 6187,
+          "cacheRead": 486401,
+          "cacheWrite": 86931,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 506,
+            "tools": 4995
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.9565,
+          "turns": 21,
+          "ms": 31098,
+          "input": 21919,
+          "output": 3299,
+          "cacheRead": 219354,
+          "cacheWrite": 105910,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3131
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.657,
+          "turns": 36,
+          "ms": 70427,
+          "input": 21767,
+          "output": 8648,
+          "cacheRead": 450652,
+          "cacheWrite": 131068,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 4028,
+            "tools": 6592
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 0.7078,
+          "turns": 30,
+          "ms": 77441,
+          "input": 23003,
+          "output": 9414,
+          "cacheRead": 360189,
+          "cacheWrite": 144047,
+          "name": "tests",
+          "chars": {
+            "thinking": 204,
+            "text": 4109,
+            "tools": 5702
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.2862,
+          "turns": 13,
+          "ms": 15795,
+          "input": 5383,
+          "output": 1568,
+          "cacheRead": 110874,
+          "cacheWrite": 65354,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1601
+          }
+        }
+      ],
+      "cost": 5.5469,
+      "output": 69734,
+      "stages": {
+        "plan": 0.887,
+        "implement": 1.0447,
+        "review": 3.329,
+        "assess": 0.2862
+      },
+      "reviewers": {
+        "correctness": 0.5599,
+        "maintainability": 0.4478,
+        "security": 0.9565,
+        "spec": 0.657,
+        "tests": 0.7078
+      },
+      "issue": 53,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-03T05:17:24Z",
+      "mergedAt": "2026-12-03T18:52:05Z"
+    },
+    {
+      "pr": 51,
+      "title": "Testy e2e: odpowiedzi testowe przed sprawdzeniem logowania",
+      "state": "scalony",
+      "rounds": 2,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.7443,
+          "turns": 19,
+          "ms": 121284,
+          "input": 5253,
+          "output": 14011,
+          "cacheRead": 341440,
+          "cacheWrite": 58762,
+          "chars": {
+            "thinking": 0,
+            "text": 37,
+            "tools": 9250
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 3,
+          "cost": 0.5751,
+          "turns": 41,
+          "ms": 737571,
+          "input": 19071,
+          "output": 12133,
+          "cacheRead": 912313,
+          "cacheWrite": 93096,
+          "chars": {
+            "thinking": 0,
+            "text": 260,
+            "tools": 15939
+          }
+        },
+        {
+          "stage": "review",
+          "count": 3,
+          "cost": 0.3626,
+          "turns": 23,
+          "ms": 34934,
+          "input": 12538,
+          "output": 3450,
+          "cacheRead": 334654,
+          "cacheWrite": 73508,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 409,
+            "tools": 2953
+          }
+        },
+        {
+          "stage": "review",
+          "count": 3,
+          "cost": 0.2587,
+          "turns": 20,
+          "ms": 30913,
+          "input": 14179,
+          "output": 3946,
+          "cacheRead": 232343,
+          "cacheWrite": 49629,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 921,
+            "tools": 3642
+          }
+        },
+        {
+          "stage": "review",
+          "count": 3,
+          "cost": 0.5731,
+          "turns": 16,
+          "ms": 24364,
+          "input": 12911,
+          "output": 2505,
+          "cacheRead": 215532,
+          "cacheWrite": 60033,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 2466
+          }
+        },
+        {
+          "stage": "review",
+          "count": 3,
+          "cost": 0.3462,
+          "turns": 21,
+          "ms": 37926,
+          "input": 12811,
+          "output": 4411,
+          "cacheRead": 221207,
+          "cacheWrite": 69824,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 1989,
+            "tools": 3386
+          }
+        },
+        {
+          "stage": "review",
+          "count": 3,
+          "cost": 0.3243,
+          "turns": 18,
+          "ms": 34205,
+          "input": 13345,
+          "output": 3996,
+          "cacheRead": 216598,
+          "cacheWrite": 65465,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1522,
+            "tools": 3131
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1214,
+          "turns": 6,
+          "ms": 6931,
+          "input": 2657,
+          "output": 769,
+          "cacheRead": 50366,
+          "cacheWrite": 27513,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 676
+          }
+        }
+      ],
+      "cost": 3.3057,
+      "output": 45221,
+      "stages": {
+        "plan": 0.7443,
+        "implement": 0.5751,
+        "review": 1.8649,
+        "assess": 0.1214
+      },
+      "reviewers": {
+        "correctness": 0.3626,
+        "maintainability": 0.2587,
+        "security": 0.5731,
+        "spec": 0.3462,
+        "tests": 0.3243
+      },
+      "issue": 50,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "readyAt": "2026-12-02T14:56:21Z",
+      "mergedAt": "2026-12-03T05:16:56Z"
+    },
+    {
+      "pr": 52,
+      "title": "Przyciski ekranu logowania według Design Systemu",
+      "state": "scalony",
+      "rounds": 3,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.47,
+          "turns": 15,
+          "ms": 40784,
+          "input": 5239,
+          "output": 5018,
+          "cacheRead": 211747,
+          "cacheWrite": 41605,
+          "chars": {
+            "thinking": 0,
+            "text": 105,
+            "tools": 6699
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 4,
+          "cost": 0.7502,
+          "turns": 65,
+          "ms": 1042089,
+          "input": 25507,
+          "output": 17940,
+          "cacheRead": 1405022,
+          "cacheWrite": 110218,
+          "chars": {
+            "thinking": 0,
+            "text": 569,
+            "tools": 22474
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.3678,
+          "turns": 23,
+          "ms": 40181,
+          "input": 17620,
+          "output": 3759,
+          "cacheRead": 368392,
+          "cacheWrite": 73078,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 212,
+            "text": 452,
+            "tools": 3194
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4717,
+          "turns": 30,
+          "ms": 54461,
+          "input": 16722,
+          "output": 5292,
+          "cacheRead": 488381,
+          "cacheWrite": 92274,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1841,
+            "tools": 4155
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.3663,
+          "turns": 25,
+          "ms": 35889,
+          "input": 18904,
+          "output": 4450,
+          "cacheRead": 310919,
+          "cacheWrite": 74786,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 695,
+            "tools": 3323
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.6865,
+          "turns": 20,
+          "ms": 21416,
+          "input": 17208,
+          "output": 2474,
+          "cacheRead": 214343,
+          "cacheWrite": 74329,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 115,
+            "tools": 2640
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5014,
+          "turns": 33,
+          "ms": 49796,
+          "input": 17078,
+          "output": 5978,
+          "cacheRead": 299792,
+          "cacheWrite": 102663,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 807,
+            "tools": 5933
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4585,
+          "turns": 23,
+          "ms": 53641,
+          "input": 17792,
+          "output": 5620,
+          "cacheRead": 260657,
+          "cacheWrite": 93791,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 2319,
+            "tools": 3864
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5473,
+          "turns": 50,
+          "ms": 68167,
+          "input": 24554,
+          "output": 9757,
+          "cacheRead": 586189,
+          "cacheWrite": 99841,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 3285,
+            "tools": 7099
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1349,
+          "turns": 6,
+          "ms": 6360,
+          "input": 2657,
+          "output": 596,
+          "cacheRead": 52615,
+          "cacheWrite": 30887,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 653
+          }
+        }
+      ],
+      "cost": 4.7546,
+      "output": 60884,
+      "stages": {
+        "plan": 0.47,
+        "implement": 0.7502,
+        "review": 3.3995,
+        "assess": 0.1349
+      },
+      "reviewers": {
+        "accessibility-web": 0.3678,
+        "correctness": 0.4717,
+        "maintainability": 0.3663,
+        "security": 0.6865,
+        "spec": 0.5014,
+        "tests": 0.4585,
+        "ux-visual": 0.5473
+      },
+      "issue": 46,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-02T05:29:25Z",
+      "mergedAt": "2026-12-03T02:46:38Z"
+    },
+    {
+      "issue": 45,
+      "title": "Komendy taśmy z ekranu zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-02T05:29:24Z"
+    },
+    {
+      "issue": 44,
+      "title": "Ocena werdyktu z ekranu zadania",
+      "state": "bez PR (queued)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-12-02T05:29:23Z"
+    },
+    {
+      "issue": 43,
+      "title": "Ekran zadania do odczytu według makiet",
+      "state": "bez PR (split)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.8048,
+          "turns": 23,
+          "ms": 96654,
+          "input": 6685,
+          "output": 12167,
+          "cacheRead": 390773,
+          "cacheWrite": 61133,
+          "chars": {
+            "thinking": 0,
+            "text": 231,
+            "tools": 16609
+          }
+        }
+      ],
+      "cost": 0.8048,
+      "output": 12167,
+      "stages": {
+        "plan": 0.8048
+      },
+      "reviewers": {},
+      "readyAt": "2026-12-02T05:29:22Z"
+    },
+    {
+      "issue": 42,
+      "title": "Tablica zadań projektu według makiety",
+      "state": "bez PR (split)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.6829,
+          "turns": 15,
+          "ms": 66639,
+          "input": 5937,
+          "output": 8455,
+          "cacheRead": 249912,
+          "cacheWrite": 58440,
+          "chars": {
+            "thinking": 212,
+            "text": 0,
+            "tools": 12350
+          }
+        }
+      ],
+      "cost": 0.6829,
+      "output": 8455,
+      "stages": {
+        "plan": 0.6829
+      },
+      "reviewers": {},
+      "readyAt": "2026-12-02T05:29:21Z"
+    },
+    {
+      "issue": 41,
+      "title": "Lista projektów według makiety",
+      "state": "bez PR (split)",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.6814,
+          "turns": 21,
+          "ms": 68857,
+          "input": 5241,
+          "output": 8824,
+          "cacheRead": 282628,
+          "cacheWrite": 56691,
+          "chars": {
+            "thinking": 0,
+            "text": 77,
+            "tools": 11959
+          }
+        }
+      ],
+      "cost": 0.6814,
+      "output": 8824,
+      "stages": {
+        "plan": 0.6814
+      },
+      "reviewers": {},
+      "readyAt": "2026-12-02T05:29:20Z"
+    },
+    {
+      "pr": 49,
+      "title": "Szkielet ekranów po zalogowaniu według makiet",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.7062,
+          "turns": 27,
+          "ms": 89600,
+          "input": 5247,
+          "output": 10743,
+          "cacheRead": 473743,
+          "cacheWrite": 50220,
+          "chars": {
+            "thinking": 0,
+            "text": 92,
+            "tools": 11472
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 2,
+          "cost": 1.0505,
+          "turns": 101,
+          "ms": 960417,
+          "input": 12705,
+          "output": 26463,
+          "cacheRead": 3387957,
+          "cacheWrite": 113421,
+          "chars": {
+            "thinking": 173,
+            "text": 1013,
+            "tools": 35715
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2551,
+          "turns": 10,
+          "ms": 28355,
+          "input": 8810,
+          "output": 3145,
+          "cacheRead": 152559,
+          "cacheWrite": 51962,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 1426,
+            "tools": 1669
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3099,
+          "turns": 12,
+          "ms": 27570,
+          "input": 8356,
+          "output": 3139,
+          "cacheRead": 177232,
+          "cacheWrite": 65103,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1170,
+            "tools": 2215
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2726,
+          "turns": 12,
+          "ms": 31608,
+          "input": 9454,
+          "output": 4317,
+          "cacheRead": 154367,
+          "cacheWrite": 53382,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 3227,
+            "tools": 3460
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.6792,
+          "turns": 16,
+          "ms": 22100,
+          "input": 8610,
+          "output": 2485,
+          "cacheRead": 215766,
+          "cacheWrite": 73324,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 2324
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3177,
+          "turns": 14,
+          "ms": 22754,
+          "input": 8540,
+          "output": 2395,
+          "cacheRead": 170294,
+          "cacheWrite": 69063,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 492,
+            "tools": 1943
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3156,
+          "turns": 12,
+          "ms": 35044,
+          "input": 8898,
+          "output": 4165,
+          "cacheRead": 165035,
+          "cacheWrite": 64884,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1704,
+            "tools": 1991
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2225,
+          "turns": 21,
+          "ms": 22187,
+          "input": 11838,
+          "output": 3098,
+          "cacheRead": 210034,
+          "cacheWrite": 43233,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 958,
+            "tools": 2488
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1655,
+          "turns": 7,
+          "ms": 9764,
+          "input": 2657,
+          "output": 1248,
+          "cacheRead": 56311,
+          "cacheWrite": 37456,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 868
+          }
+        }
+      ],
+      "cost": 4.2948,
+      "output": 61198,
+      "stages": {
+        "plan": 0.7062,
+        "implement": 1.0505,
+        "review": 2.3726,
+        "assess": 0.1655
+      },
+      "reviewers": {
+        "accessibility-web": 0.2551,
+        "correctness": 0.3099,
+        "maintainability": 0.2726,
+        "security": 0.6792,
+        "spec": 0.3177,
+        "tests": 0.3156,
+        "ux-visual": 0.2225
+      },
+      "issue": 40,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-02T05:29:20Z",
+      "mergedAt": "2026-12-02T14:55:30Z"
+    },
+    {
+      "pr": 48,
+      "title": "Pytanie taśmy i werdykt „do podziału” w kolumnie „Twoja decyzja”",
+      "state": "scalony",
+      "rounds": 4,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.5687,
+          "turns": 18,
+          "ms": 53411,
+          "input": 5247,
+          "output": 6529,
+          "cacheRead": 369484,
+          "cacheWrite": 46162,
+          "chars": {
+            "thinking": 0,
+            "text": 112,
+            "tools": 7066
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 5,
+          "cost": 0.9136,
+          "turns": 74,
+          "ms": 1614517,
+          "input": 31935,
+          "output": 18010,
+          "cacheRead": 1560837,
+          "cacheWrite": 147170,
+          "chars": {
+            "thinking": 147,
+            "text": 741,
+            "tools": 21619
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.1407,
+          "turns": 9,
+          "ms": 13464,
+          "input": 8806,
+          "output": 1210,
+          "cacheRead": 116210,
+          "cacheWrite": 29124,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 610,
+            "tools": 1000
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.3873,
+          "turns": 29,
+          "ms": 49547,
+          "input": 16854,
+          "output": 5153,
+          "cacheRead": 533345,
+          "cacheWrite": 71165,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1050,
+            "tools": 4041
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.2994,
+          "turns": 24,
+          "ms": 32339,
+          "input": 19032,
+          "output": 4639,
+          "cacheRead": 300551,
+          "cacheWrite": 58253,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3709
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5878,
+          "turns": 16,
+          "ms": 18263,
+          "input": 17336,
+          "output": 2195,
+          "cacheRead": 158386,
+          "cacheWrite": 64100,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 39,
+            "tools": 2267
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4672,
+          "turns": 29,
+          "ms": 55433,
+          "input": 17210,
+          "output": 6446,
+          "cacheRead": 318101,
+          "cacheWrite": 92526,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 759,
+            "tools": 5894
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4588,
+          "turns": 24,
+          "ms": 44915,
+          "input": 17928,
+          "output": 5301,
+          "cacheRead": 297547,
+          "cacheWrite": 95212,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1889,
+            "tools": 2791
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.1945,
+          "turns": 19,
+          "ms": 26127,
+          "input": 11750,
+          "output": 3240,
+          "cacheRead": 248185,
+          "cacheWrite": 34132,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 861,
+            "tools": 3022
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.212,
+          "turns": 13,
+          "ms": 13488,
+          "input": 5383,
+          "output": 1816,
+          "cacheRead": 117922,
+          "cacheWrite": 46836,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1389
+          }
+        }
+      ],
+      "cost": 4.23,
+      "output": 54539,
+      "stages": {
+        "plan": 0.5687,
+        "implement": 0.9136,
+        "review": 2.5357,
+        "assess": 0.212
+      },
+      "reviewers": {
+        "accessibility-web": 0.1407,
+        "correctness": 0.3873,
+        "maintainability": 0.2994,
+        "security": 0.5878,
+        "spec": 0.4672,
+        "tests": 0.4588,
+        "ux-visual": 0.1945
+      },
+      "issue": 39,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-12-02T05:29:19Z",
+      "mergedAt": "2026-12-03T02:44:56Z"
+    },
+    {
+      "pr": 32,
+      "title": "Uruchamianie tylko workflowu taśmy z gałęzi main",
+      "state": "scalony",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.4653,
+          "turns": 10,
+          "ms": 35733,
+          "input": 4115,
+          "output": 3769,
+          "cacheRead": 163713,
+          "cacheWrite": 45496,
+          "chars": {
+            "thinking": 0,
+            "text": 119,
+            "tools": 4996
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 1,
+          "cost": 0.3014,
+          "turns": 22,
+          "ms": 309677,
+          "input": 5597,
+          "output": 5337,
+          "cacheRead": 306628,
+          "cacheWrite": 54238,
+          "chars": {
+            "thinking": 0,
+            "text": 120,
+            "tools": 8380
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0925,
+          "turns": 6,
+          "ms": 7550,
+          "input": 4170,
+          "output": 1303,
+          "cacheRead": 98368,
+          "cacheWrite": 18267,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 462,
+            "tools": 676
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0931,
+          "turns": 6,
+          "ms": 8652,
+          "input": 4717,
+          "output": 1309,
+          "cacheRead": 68873,
+          "cacheWrite": 18207,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 834,
+            "tools": 1025
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.3455,
+          "turns": 7,
+          "ms": 16680,
+          "input": 4295,
+          "output": 1080,
+          "cacheRead": 92622,
+          "cacheWrite": 38185,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1088
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0939,
+          "turns": 6,
+          "ms": 6647,
+          "input": 4259,
+          "output": 876,
+          "cacheRead": 69841,
+          "cacheWrite": 19472,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 863
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1634,
+          "turns": 6,
+          "ms": 8628,
+          "input": 4439,
+          "output": 1156,
+          "cacheRead": 60957,
+          "cacheWrite": 36360,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 556,
+            "tools": 794
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1291,
+          "turns": 6,
+          "ms": 6606,
+          "input": 2647,
+          "output": 984,
+          "cacheRead": 51296,
+          "cacheWrite": 28984,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 757
+          }
+        }
+      ],
+      "cost": 1.6842,
+      "output": 15814,
+      "stages": {
+        "plan": 0.4653,
+        "implement": 0.3014,
+        "review": 0.7884,
+        "assess": 0.1291
+      },
+      "reviewers": {
+        "correctness": 0.0925,
+        "maintainability": 0.0931,
+        "security": 0.3455,
+        "spec": 0.0939,
+        "tests": 0.1634
+      },
+      "issue": 28,
+      "level": "High",
+      "verdict": "poprawki bramek",
+      "rating": "up",
+      "readyAt": "2026-11-29T17:14:30Z",
+      "mergedAt": "2026-11-29T18:03:58Z"
+    },
+    {
+      "pr": 21,
+      "title": "Uprawnienia Androida sprawdzane w zbudowanym APK",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3202,
+          "turns": 12,
+          "ms": 47321,
+          "input": 4115,
+          "output": 5012,
+          "cacheRead": 170193,
+          "cacheWrite": 23897,
+          "chars": {
+            "thinking": 0,
+            "text": 38,
+            "tools": 5498
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 3,
+          "cost": 0.5715,
+          "turns": 56,
+          "ms": 604887,
+          "input": 16921,
+          "output": 13940,
+          "cacheRead": 1383089,
+          "cacheWrite": 74908,
+          "chars": {
+            "thinking": 0,
+            "text": 873,
+            "tools": 19750
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1739,
+          "turns": 7,
+          "ms": 12572,
+          "input": 4293,
+          "output": 1416,
+          "cacheRead": 97315,
+          "cacheWrite": 37460,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 604,
+            "tools": 925
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0916,
+          "turns": 6,
+          "ms": 9489,
+          "input": 4838,
+          "output": 995,
+          "cacheRead": 68750,
+          "cacheWrite": 18629,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1117
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.3544,
+          "turns": 8,
+          "ms": 16459,
+          "input": 4418,
+          "output": 1439,
+          "cacheRead": 86835,
+          "cacheWrite": 38558,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1183
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1158,
+          "turns": 7,
+          "ms": 7569,
+          "input": 4382,
+          "output": 831,
+          "cacheRead": 75534,
+          "cacheWrite": 24929,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 887
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.118,
+          "turns": 6,
+          "ms": 12895,
+          "input": 4560,
+          "output": 1769,
+          "cacheRead": 73897,
+          "cacheWrite": 23795,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1605
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1388,
+          "turns": 8,
+          "ms": 10938,
+          "input": 2525,
+          "output": 1095,
+          "cacheRead": 108288,
+          "cacheWrite": 29234,
+          "chars": {
+            "thinking": 0,
+            "text": 85,
+            "tools": 1063
+          }
+        }
+      ],
+      "cost": 1.8842,
+      "output": 26497,
+      "stages": {
+        "plan": 0.3202,
+        "implement": 0.5715,
+        "review": 0.8537,
+        "assess": 0.1388
+      },
+      "reviewers": {
+        "correctness": 0.1739,
+        "maintainability": 0.0916,
+        "security": 0.3544,
+        "spec": 0.1158,
+        "tests": 0.118
+      },
+      "issue": 20,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-22T15:50:42Z",
+      "mergedAt": "2026-11-23T12:51:56Z"
+    },
+    {
+      "issue": 19,
+      "title": "Przegląd architektury",
+      "state": "bez PR",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [],
+      "cost": 0,
+      "output": 0,
+      "stages": {},
+      "reviewers": {},
+      "readyAt": "2026-11-22T15:47:59Z"
+    },
+    {
+      "pr": 26,
+      "title": "Bloki fabryki tylko z komentarzy konta taśmy",
+      "state": "scalony",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 5,
+          "cost": 1.5633,
+          "turns": 63,
+          "ms": 180390,
+          "input": 20575,
+          "output": 20328,
+          "cacheRead": 840749,
+          "cacheWrite": 126959,
+          "chars": {
+            "thinking": 0,
+            "text": 208,
+            "tools": 27652
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 3,
+          "cost": 0.9613,
+          "turns": 59,
+          "ms": 529929,
+          "input": 16479,
+          "output": 34724,
+          "cacheRead": 1442712,
+          "cacheWrite": 120308,
+          "chars": {
+            "thinking": 194,
+            "text": 807,
+            "tools": 64956
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1271,
+          "turns": 7,
+          "ms": 18162,
+          "input": 4170,
+          "output": 1338,
+          "cacheRead": 112662,
+          "cacheWrite": 25556,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 518,
+            "tools": 820
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0973,
+          "turns": 5,
+          "ms": 10388,
+          "input": 4715,
+          "output": 1006,
+          "cacheRead": 70124,
+          "cacheWrite": 19993,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1215
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.2477,
+          "turns": 6,
+          "ms": 11640,
+          "input": 4293,
+          "output": 1238,
+          "cacheRead": 70354,
+          "cacheWrite": 26130,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 956
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1253,
+          "turns": 7,
+          "ms": 14103,
+          "input": 4261,
+          "output": 1361,
+          "cacheRead": 77051,
+          "cacheWrite": 26713,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 450,
+            "tools": 715
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1263,
+          "turns": 6,
+          "ms": 17822,
+          "input": 4439,
+          "output": 2013,
+          "cacheRead": 75113,
+          "cacheWrite": 25155,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 985,
+            "tools": 1170
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.094,
+          "turns": 6,
+          "ms": 8895,
+          "input": 2647,
+          "output": 1333,
+          "cacheRead": 66357,
+          "cacheWrite": 18922,
+          "chars": {
+            "thinking": 357,
+            "text": 0,
+            "tools": 825
+          }
+        }
+      ],
+      "cost": 3.3423,
+      "output": 63341,
+      "stages": {
+        "plan": 1.5633,
+        "implement": 0.9613,
+        "review": 0.7237,
+        "assess": 0.094
+      },
+      "reviewers": {
+        "correctness": 0.1271,
+        "maintainability": 0.0973,
+        "security": 0.2477,
+        "spec": 0.1253,
+        "tests": 0.1263
+      },
+      "issue": 16,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T17:08:38Z",
+      "mergedAt": "2026-11-24T14:21:57Z"
+    },
+    {
+      "pr": 36,
+      "title": "Ekran logowania według makiety",
+      "state": "scalony",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.6686,
+          "turns": 21,
+          "ms": 88919,
+          "input": 5241,
+          "output": 10192,
+          "cacheRead": 268675,
+          "cacheWrite": 51981,
+          "chars": {
+            "thinking": 0,
+            "text": 72,
+            "tools": 10272
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 1,
+          "cost": 0.7903,
+          "turns": 54,
+          "ms": 653077,
+          "input": 6251,
+          "output": 25192,
+          "cacheRead": 1842659,
+          "cacheWrite": 89439,
+          "chars": {
+            "thinking": 423,
+            "text": 687,
+            "tools": 41584
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1332,
+          "turns": 5,
+          "ms": 16524,
+          "input": 4313,
+          "output": 2202,
+          "cacheRead": 75623,
+          "cacheWrite": 25852,
+          "name": "accessibility-web",
+          "chars": {
+            "thinking": 0,
+            "text": 1595,
+            "tools": 1590
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1762,
+          "turns": 6,
+          "ms": 12595,
+          "input": 4086,
+          "output": 1302,
+          "cacheRead": 63389,
+          "cacheWrite": 39160,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 462,
+            "tools": 700
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1264,
+          "turns": 4,
+          "ms": 14465,
+          "input": 4551,
+          "output": 2224,
+          "cacheRead": 38366,
+          "cacheWrite": 25820,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 262,
+            "text": 0,
+            "tools": 1331
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.3417,
+          "turns": 6,
+          "ms": 7493,
+          "input": 4211,
+          "output": 866,
+          "cacheRead": 63777,
+          "cacheWrite": 38962,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 811
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1377,
+          "turns": 7,
+          "ms": 12061,
+          "input": 4179,
+          "output": 1325,
+          "cacheRead": 79311,
+          "cacheWrite": 29089,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 480,
+            "tools": 833
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1853,
+          "turns": 6,
+          "ms": 14943,
+          "input": 4357,
+          "output": 2146,
+          "cacheRead": 63931,
+          "cacheWrite": 39762,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1222,
+            "tools": 1358
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1129,
+          "turns": 11,
+          "ms": 12820,
+          "input": 5411,
+          "output": 1423,
+          "cacheRead": 132144,
+          "cacheWrite": 21287,
+          "name": "ux-visual",
+          "chars": {
+            "thinking": 0,
+            "text": 431,
+            "tools": 1082
+          }
+        }
+      ],
+      "cost": 2.6723,
+      "output": 46872,
+      "stages": {
+        "plan": 0.6686,
+        "implement": 0.7903,
+        "review": 1.2134
+      },
+      "reviewers": {
+        "accessibility-web": 0.1332,
+        "correctness": 0.1762,
+        "maintainability": 0.1264,
+        "security": 0.3417,
+        "spec": 0.1377,
+        "tests": 0.1853,
+        "ux-visual": 0.1129
+      },
+      "issue": 13,
+      "readyAt": "2026-11-29T17:23:08Z",
+      "mergedAt": "2026-12-02T05:28:28Z"
+    },
+    {
+      "pr": 35,
+      "title": "Logowanie do GitHuba kodem urządzenia i token w pęku kluczy",
+      "state": "scalony",
+      "rounds": 4,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 6,
+          "cost": 3.0015,
+          "turns": 103,
+          "ms": 515447,
+          "input": 29231,
+          "output": 54745,
+          "cacheRead": 1285719,
+          "cacheWrite": 210365,
+          "chars": {
+            "thinking": 0,
+            "text": 406,
+            "tools": 64595
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 7,
+          "cost": 2.6723,
+          "turns": 182,
+          "ms": 2137528,
+          "input": 43827,
+          "output": 71601,
+          "cacheRead": 5275416,
+          "cacheWrite": 359375,
+          "chars": {
+            "thinking": 237,
+            "text": 2071,
+            "tools": 115310
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.1933,
+          "turns": 31,
+          "ms": 98592,
+          "input": 21560,
+          "output": 11217,
+          "cacheRead": 681192,
+          "cacheWrite": 253966,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 4570,
+            "tools": 5747
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.0165,
+          "turns": 29,
+          "ms": 79336,
+          "input": 24299,
+          "output": 10161,
+          "cacheRead": 570804,
+          "cacheWrite": 215841,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 6020,
+            "tools": 6676
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 2.6199,
+          "turns": 43,
+          "ms": 81137,
+          "input": 22187,
+          "output": 8880,
+          "cacheRead": 784422,
+          "cacheWrite": 285747,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 7183
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.2296,
+          "turns": 39,
+          "ms": 68156,
+          "input": 22019,
+          "output": 8780,
+          "cacheRead": 689918,
+          "cacheWrite": 269107,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 3177,
+            "tools": 5822
+          }
+        },
+        {
+          "stage": "review",
+          "count": 5,
+          "cost": 1.1824,
+          "turns": 32,
+          "ms": 93168,
+          "input": 22909,
+          "output": 11841,
+          "cacheRead": 616425,
+          "cacheWrite": 250247,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 6457,
+            "tools": 7340
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.3426,
+          "turns": 11,
+          "ms": 16567,
+          "input": 5450,
+          "output": 1752,
+          "cacheRead": 93691,
+          "cacheWrite": 79992,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1190
+          }
+        }
+      ],
+      "cost": 13.2581,
+      "output": 178977,
+      "stages": {
+        "plan": 3.0015,
+        "implement": 2.6723,
+        "review": 7.2417,
+        "assess": 0.3426
+      },
+      "reviewers": {
+        "correctness": 1.1933,
+        "maintainability": 1.0165,
+        "security": 2.6199,
+        "spec": 1.2296,
+        "tests": 1.1824
+      },
+      "issue": 12,
+      "level": "High",
+      "verdict": "do podziału",
+      "rating": "down",
+      "readyAt": "2026-11-29T17:23:06Z",
+      "mergedAt": "2026-12-01T17:36:36Z"
+    },
+    {
+      "pr": 27,
+      "title": "Cache ETag dla odczytów z GitHuba",
+      "state": "scalony",
+      "rounds": 2,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3036,
+          "turns": 11,
+          "ms": 31178,
+          "input": 4115,
+          "output": 3855,
+          "cacheRead": 169988,
+          "cacheWrite": 24644,
+          "chars": {
+            "thinking": 0,
+            "text": 63,
+            "tools": 4730
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 3,
+          "cost": 0.6048,
+          "turns": 49,
+          "ms": 319912,
+          "input": 17227,
+          "output": 18385,
+          "cacheRead": 838355,
+          "cacheWrite": 87182,
+          "chars": {
+            "thinking": 0,
+            "text": 100,
+            "tools": 32000
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2376,
+          "turns": 12,
+          "ms": 34153,
+          "input": 8336,
+          "output": 2339,
+          "cacheRead": 149814,
+          "cacheWrite": 49715,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 829,
+            "tools": 1289
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.1908,
+          "turns": 12,
+          "ms": 22800,
+          "input": 9434,
+          "output": 1965,
+          "cacheRead": 140771,
+          "cacheWrite": 39163,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 896,
+            "tools": 1321
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.509,
+          "turns": 15,
+          "ms": 30597,
+          "input": 8592,
+          "output": 3260,
+          "cacheRead": 249121,
+          "cacheWrite": 49274,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 3055
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2508,
+          "turns": 14,
+          "ms": 21863,
+          "input": 8522,
+          "output": 2159,
+          "cacheRead": 154034,
+          "cacheWrite": 53352,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 904,
+            "tools": 1560
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2305,
+          "turns": 10,
+          "ms": 34956,
+          "input": 8872,
+          "output": 2173,
+          "cacheRead": 107988,
+          "cacheWrite": 49358,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1992
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.0958,
+          "turns": 6,
+          "ms": 15328,
+          "input": 2647,
+          "output": 1240,
+          "cacheRead": 65858,
+          "cacheWrite": 19673,
+          "chars": {
+            "thinking": 219,
+            "text": 0,
+            "tools": 777
+          }
+        }
+      ],
+      "cost": 2.4229,
+      "output": 35376,
+      "stages": {
+        "plan": 0.3036,
+        "implement": 0.6048,
+        "review": 1.4187,
+        "assess": 0.0958
+      },
+      "reviewers": {
+        "correctness": 0.2376,
+        "maintainability": 0.1908,
+        "security": 0.509,
+        "spec": 0.2508,
+        "tests": 0.2305
+      },
+      "issue": 11,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:40Z",
+      "mergedAt": "2026-11-24T14:24:23Z"
+    },
+    {
+      "pr": 23,
+      "title": "Kolumny tablicy zadań i dostępność komend",
+      "state": "scalony",
+      "rounds": 3,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 5,
+          "cost": 1.5577,
+          "turns": 59,
+          "ms": 231744,
+          "input": 20583,
+          "output": 25349,
+          "cacheRead": 977747,
+          "cacheWrite": 110922,
+          "chars": {
+            "thinking": 0,
+            "text": 259,
+            "tools": 31284
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 5,
+          "cost": 1.0336,
+          "turns": 85,
+          "ms": 865884,
+          "input": 28508,
+          "output": 31825,
+          "cacheRead": 2044292,
+          "cacheWrite": 130790,
+          "chars": {
+            "thinking": 0,
+            "text": 611,
+            "tools": 50279
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.4598,
+          "turns": 22,
+          "ms": 47537,
+          "input": 16672,
+          "output": 4427,
+          "cacheRead": 271497,
+          "cacheWrite": 96893,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1874,
+            "tools": 2630
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.381,
+          "turns": 26,
+          "ms": 47246,
+          "input": 18870,
+          "output": 4081,
+          "cacheRead": 340325,
+          "cacheWrite": 76283,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 195,
+            "text": 1710,
+            "tools": 3326
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.7956,
+          "turns": 20,
+          "ms": 21594,
+          "input": 17166,
+          "output": 2509,
+          "cacheRead": 170713,
+          "cacheWrite": 88982,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 132,
+            "tools": 2882
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5262,
+          "turns": 28,
+          "ms": 62634,
+          "input": 17044,
+          "output": 7055,
+          "cacheRead": 305239,
+          "cacheWrite": 106060,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 3364,
+            "tools": 4449
+          }
+        },
+        {
+          "stage": "review",
+          "count": 4,
+          "cost": 0.5395,
+          "turns": 24,
+          "ms": 74344,
+          "input": 17754,
+          "output": 8184,
+          "cacheRead": 282953,
+          "cacheWrite": 109163,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 3879,
+            "tools": 5766
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.0838,
+          "turns": 6,
+          "ms": 10018,
+          "input": 2647,
+          "output": 896,
+          "cacheRead": 65460,
+          "cacheWrite": 17557,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 668
+          }
+        }
+      ],
+      "cost": 5.3772,
+      "output": 84326,
+      "stages": {
+        "plan": 1.5577,
+        "implement": 1.0336,
+        "review": 2.7021,
+        "assess": 0.0838
+      },
+      "reviewers": {
+        "correctness": 0.4598,
+        "maintainability": 0.381,
+        "security": 0.7956,
+        "spec": 0.5262,
+        "tests": 0.5395
+      },
+      "issue": 10,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:38Z",
+      "mergedAt": "2026-11-24T14:23:32Z"
+    },
+    {
+      "pr": 17,
+      "title": "Projekt Androida i APK debug w CI",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3715,
+          "turns": 14,
+          "ms": 67413,
+          "input": 4117,
+          "output": 7047,
+          "cacheRead": 206721,
+          "cacheWrite": 24517,
+          "chars": {
+            "thinking": 0,
+            "text": 135,
+            "tools": 5299
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 2,
+          "cost": 0.3399,
+          "turns": 25,
+          "ms": 202210,
+          "input": 11075,
+          "output": 7147,
+          "cacheRead": 461072,
+          "cacheWrite": 56121,
+          "chars": {
+            "thinking": 0,
+            "text": 321,
+            "tools": 10696
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1133,
+          "turns": 6,
+          "ms": 13992,
+          "input": 4090,
+          "output": 1884,
+          "cacheRead": 71410,
+          "cacheWrite": 21784,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1223,
+            "tools": 1358
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0763,
+          "turns": 5,
+          "ms": 7351,
+          "input": 4635,
+          "output": 958,
+          "cacheRead": 38261,
+          "cacheWrite": 15675,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 189,
+            "text": 0,
+            "tools": 671
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1416,
+          "turns": 5,
+          "ms": 10408,
+          "input": 4213,
+          "output": 662,
+          "cacheRead": 37987,
+          "cacheWrite": 15120,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 719
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1111,
+          "turns": 7,
+          "ms": 9994,
+          "input": 4183,
+          "output": 1172,
+          "cacheRead": 73135,
+          "cacheWrite": 22959,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 468,
+            "tools": 796
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0978,
+          "turns": 5,
+          "ms": 8631,
+          "input": 4357,
+          "output": 951,
+          "cacheRead": 37983,
+          "cacheWrite": 21057,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 937
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.0734,
+          "turns": 6,
+          "ms": 8067,
+          "input": 2521,
+          "output": 829,
+          "cacheRead": 61871,
+          "cacheWrite": 14706,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 713
+          }
+        }
+      ],
+      "cost": 1.3249,
+      "output": 20650,
+      "stages": {
+        "plan": 0.3715,
+        "implement": 0.3399,
+        "review": 0.5401,
+        "assess": 0.0734
+      },
+      "reviewers": {
+        "correctness": 0.1133,
+        "maintainability": 0.0763,
+        "security": 0.1416,
+        "spec": 0.1111,
+        "tests": 0.0978
+      },
+      "issue": 9,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:34Z",
+      "mergedAt": "2026-11-22T15:46:19Z"
+    },
+    {
+      "pr": 14,
+      "title": "Ścisłe CSP i uprawnienia aplikacji",
+      "state": "scalony",
+      "rounds": 2,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.4317,
+          "turns": 13,
+          "ms": 55110,
+          "input": 4113,
+          "output": 6213,
+          "cacheRead": 119755,
+          "cacheWrite": 36284,
+          "chars": {
+            "thinking": 0,
+            "text": 32,
+            "tools": 5989
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 3,
+          "cost": 0.4965,
+          "turns": 40,
+          "ms": 302544,
+          "input": 16984,
+          "output": 10946,
+          "cacheRead": 755023,
+          "cacheWrite": 80495,
+          "chars": {
+            "thinking": 0,
+            "text": 241,
+            "tools": 15402
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.1767,
+          "turns": 10,
+          "ms": 18607,
+          "input": 8178,
+          "output": 2406,
+          "cacheRead": 134503,
+          "cacheWrite": 34701,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 590,
+            "tools": 1508
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.1833,
+          "turns": 11,
+          "ms": 21008,
+          "input": 9274,
+          "output": 3061,
+          "cacheRead": 106657,
+          "cacheWrite": 35406,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 351,
+            "text": 686,
+            "tools": 2331
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.4786,
+          "turns": 15,
+          "ms": 42037,
+          "input": 8430,
+          "output": 2952,
+          "cacheRead": 135713,
+          "cacheWrite": 49099,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 2364
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2523,
+          "turns": 14,
+          "ms": 22166,
+          "input": 8366,
+          "output": 3269,
+          "cacheRead": 150736,
+          "cacheWrite": 51002,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 1771,
+            "tools": 2271
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2206,
+          "turns": 12,
+          "ms": 26869,
+          "input": 8722,
+          "output": 3432,
+          "cacheRead": 171872,
+          "cacheWrite": 42154,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 943,
+            "tools": 2643
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 2,
+          "cost": 0.1739,
+          "turns": 13,
+          "ms": 14640,
+          "input": 5046,
+          "output": 1837,
+          "cacheRead": 155720,
+          "cacheWrite": 34958,
+          "chars": {
+            "thinking": 0,
+            "text": 532,
+            "tools": 1711
+          }
+        }
+      ],
+      "cost": 2.4136,
+      "output": 34116,
+      "stages": {
+        "plan": 0.4317,
+        "implement": 0.4965,
+        "review": 1.3115,
+        "assess": 0.1739
+      },
+      "reviewers": {
+        "correctness": 0.1767,
+        "maintainability": 0.1833,
+        "security": 0.4786,
+        "spec": 0.2523,
+        "tests": 0.2206
+      },
+      "issue": 8,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:32Z",
+      "mergedAt": "2026-11-21T16:59:07Z"
+    },
+    {
+      "pr": 24,
+      "title": "Komenda zapytań do GitHuba z listą dozwolonych operacji",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3102,
+          "turns": 10,
+          "ms": 62191,
+          "input": 4111,
+          "output": 6554,
+          "cacheRead": 99828,
+          "cacheWrite": 20644,
+          "chars": {
+            "thinking": 0,
+            "text": 33,
+            "tools": 6979
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 2,
+          "cost": 0.7287,
+          "turns": 40,
+          "ms": 629026,
+          "input": 11435,
+          "output": 25434,
+          "cacheRead": 1138891,
+          "cacheWrite": 90805,
+          "chars": {
+            "thinking": 0,
+            "text": 294,
+            "tools": 46542
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3107,
+          "turns": 12,
+          "ms": 36246,
+          "input": 8336,
+          "output": 3461,
+          "cacheRead": 163927,
+          "cacheWrite": 64810,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 1061,
+            "tools": 1534
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.2509,
+          "turns": 11,
+          "ms": 30363,
+          "input": 9430,
+          "output": 3086,
+          "cacheRead": 115379,
+          "cacheWrite": 53030,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 198,
+            "text": 825,
+            "tools": 1677
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.6619,
+          "turns": 13,
+          "ms": 44372,
+          "input": 8586,
+          "output": 4715,
+          "cacheRead": 153105,
+          "cacheWrite": 67157,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 2787
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3302,
+          "turns": 14,
+          "ms": 29230,
+          "input": 8522,
+          "output": 3557,
+          "cacheRead": 169020,
+          "cacheWrite": 69320,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 1821,
+            "tools": 2368
+          }
+        },
+        {
+          "stage": "review",
+          "count": 2,
+          "cost": 0.3075,
+          "turns": 11,
+          "ms": 38466,
+          "input": 8874,
+          "output": 3765,
+          "cacheRead": 120183,
+          "cacheWrite": 64330,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1512,
+            "tools": 2630
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1729,
+          "turns": 7,
+          "ms": 10586,
+          "input": 2523,
+          "output": 744,
+          "cacheRead": 98202,
+          "cacheWrite": 38879,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 866
+          }
+        }
+      ],
+      "cost": 3.073,
+      "output": 51316,
+      "stages": {
+        "plan": 0.3102,
+        "implement": 0.7287,
+        "review": 1.8612,
+        "assess": 0.1729
+      },
+      "reviewers": {
+        "correctness": 0.3107,
+        "maintainability": 0.2509,
+        "security": 0.6619,
+        "spec": 0.3302,
+        "tests": 0.3075
+      },
+      "issue": 7,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:31Z",
+      "mergedAt": "2026-11-23T13:44:48Z"
+    },
+    {
+      "pr": 18,
+      "title": "Odczyt dziennika taśmy z journal.json",
+      "state": "scalony",
+      "rounds": 0,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 2,
+          "cost": 0.9273,
+          "turns": 33,
+          "ms": 96329,
+          "input": 8242,
+          "output": 9917,
+          "cacheRead": 517354,
+          "cacheWrite": 79675,
+          "chars": {
+            "thinking": 0,
+            "text": 47,
+            "tools": 12433
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 1,
+          "cost": 0.3051,
+          "turns": 16,
+          "ms": 367991,
+          "input": 5431,
+          "output": 9808,
+          "cacheRead": 298842,
+          "cacheWrite": 45003,
+          "chars": {
+            "thinking": 0,
+            "text": 98,
+            "tools": 20742
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1598,
+          "turns": 6,
+          "ms": 9600,
+          "input": 4090,
+          "output": 1451,
+          "cacheRead": 59913,
+          "cacheWrite": 35649,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 449,
+            "tools": 688
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0961,
+          "turns": 7,
+          "ms": 9402,
+          "input": 4639,
+          "output": 958,
+          "cacheRead": 101075,
+          "cacheWrite": 19049,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1011
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.2531,
+          "turns": 4,
+          "ms": 7202,
+          "input": 4213,
+          "output": 585,
+          "cacheRead": 25003,
+          "cacheWrite": 29558,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 584
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1244,
+          "turns": 7,
+          "ms": 11624,
+          "input": 4183,
+          "output": 1500,
+          "cacheRead": 75398,
+          "cacheWrite": 25410,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 850,
+            "tools": 1125
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1481,
+          "turns": 5,
+          "ms": 12790,
+          "input": 4361,
+          "output": 1940,
+          "cacheRead": 55764,
+          "cacheWrite": 31538,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1180,
+            "tools": 1225
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1277,
+          "turns": 6,
+          "ms": 6888,
+          "input": 2521,
+          "output": 564,
+          "cacheRead": 51819,
+          "cacheWrite": 29207,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 607
+          }
+        }
+      ],
+      "cost": 2.1416,
+      "output": 26723,
+      "stages": {
+        "plan": 0.9273,
+        "implement": 0.3051,
+        "review": 0.7815,
+        "assess": 0.1277
+      },
+      "reviewers": {
+        "correctness": 0.1598,
+        "maintainability": 0.0961,
+        "security": 0.2531,
+        "spec": 0.1244,
+        "tests": 0.1481
+      },
+      "issue": 6,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:37Z",
+      "mergedAt": "2026-11-22T15:45:46Z"
+    },
+    {
+      "pr": 15,
+      "title": "Odczyt werdyktu trybu cienia, oceny i kosztów z komentarzy",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3898,
+          "turns": 11,
+          "ms": 43310,
+          "input": 4117,
+          "output": 4562,
+          "cacheRead": 184067,
+          "cacheWrite": 33342,
+          "chars": {
+            "thinking": 0,
+            "text": 90,
+            "tools": 6411
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 2,
+          "cost": 0.6247,
+          "turns": 56,
+          "ms": 781143,
+          "input": 11117,
+          "output": 19811,
+          "cacheRead": 1288749,
+          "cacheWrite": 76155,
+          "chars": {
+            "thinking": 0,
+            "text": 439,
+            "tools": 32188
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1191,
+          "turns": 6,
+          "ms": 9874,
+          "input": 4090,
+          "output": 1767,
+          "cacheRead": 74375,
+          "cacheWrite": 24481,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 524,
+            "tools": 763
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.0971,
+          "turns": 6,
+          "ms": 7125,
+          "input": 4637,
+          "output": 906,
+          "cacheRead": 71081,
+          "cacheWrite": 20183,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 992
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.3204,
+          "turns": 6,
+          "ms": 15751,
+          "input": 4215,
+          "output": 1397,
+          "cacheRead": 55874,
+          "cacheWrite": 35175,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 1664
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1315,
+          "turns": 8,
+          "ms": 8949,
+          "input": 4185,
+          "output": 1068,
+          "cacheRead": 117121,
+          "cacheWrite": 27224,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 398,
+            "tools": 742
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1757,
+          "turns": 6,
+          "ms": 14216,
+          "input": 4361,
+          "output": 1994,
+          "cacheRead": 62005,
+          "cacheWrite": 37945,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 882,
+            "tools": 1068
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1503,
+          "turns": 8,
+          "ms": 10901,
+          "input": 2527,
+          "output": 1068,
+          "cacheRead": 115795,
+          "cacheWrite": 31985,
+          "chars": {
+            "thinking": 0,
+            "text": 405,
+            "tools": 858
+          }
+        }
+      ],
+      "cost": 2.0086,
+      "output": 32573,
+      "stages": {
+        "plan": 0.3898,
+        "implement": 0.6247,
+        "review": 0.8438,
+        "assess": 0.1503
+      },
+      "reviewers": {
+        "correctness": 0.1191,
+        "maintainability": 0.0971,
+        "security": 0.3204,
+        "spec": 0.1315,
+        "tests": 0.1757
+      },
+      "issue": 5,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-21T04:58:35Z",
+      "mergedAt": "2026-11-21T17:01:41Z"
+    },
+    {
+      "pr": 4,
+      "title": "Odczyt zadań, projektu fabryki i zatrzymania taśmy z danych GitHuba",
+      "state": "scalony",
+      "rounds": 1,
+      "reverted": false,
+      "usage": [
+        {
+          "stage": "plan",
+          "count": 1,
+          "cost": 0.3686,
+          "turns": 8,
+          "ms": 32317,
+          "input": 4068,
+          "output": 4054,
+          "cacheRead": 122390,
+          "cacheWrite": 33596,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 5599
+          }
+        },
+        {
+          "stage": "implement",
+          "count": 2,
+          "cost": 0.4631,
+          "turns": 36,
+          "ms": 406626,
+          "input": 11093,
+          "output": 12738,
+          "cacheRead": 843824,
+          "cacheWrite": 64005,
+          "chars": {
+            "thinking": 0,
+            "text": 300,
+            "tools": 21061
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1754,
+          "turns": 6,
+          "ms": 13008,
+          "input": 4090,
+          "output": 1882,
+          "cacheRead": 61247,
+          "cacheWrite": 37568,
+          "name": "correctness",
+          "chars": {
+            "thinking": 0,
+            "text": 872,
+            "tools": 1058
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1013,
+          "turns": 6,
+          "ms": 9294,
+          "input": 4639,
+          "output": 1285,
+          "cacheRead": 70862,
+          "cacheWrite": 20274,
+          "name": "maintainability",
+          "chars": {
+            "thinking": 0,
+            "text": 766,
+            "tools": 958
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.2957,
+          "turns": 6,
+          "ms": 9187,
+          "input": 4215,
+          "output": 771,
+          "cacheRead": 57121,
+          "cacheWrite": 33616,
+          "name": "security",
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 782
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1266,
+          "turns": 7,
+          "ms": 11148,
+          "input": 4183,
+          "output": 1530,
+          "cacheRead": 75774,
+          "cacheWrite": 25870,
+          "name": "spec",
+          "chars": {
+            "thinking": 0,
+            "text": 628,
+            "tools": 938
+          }
+        },
+        {
+          "stage": "review",
+          "count": 1,
+          "cost": 0.1097,
+          "turns": 5,
+          "ms": 14112,
+          "input": 4361,
+          "output": 2424,
+          "cacheRead": 70046,
+          "cacheWrite": 20329,
+          "name": "tests",
+          "chars": {
+            "thinking": 0,
+            "text": 1567,
+            "tools": 1562
+          }
+        },
+        {
+          "stage": "assess",
+          "count": 1,
+          "cost": 0.1331,
+          "turns": 6,
+          "ms": 5239,
+          "input": 2521,
+          "output": 563,
+          "cacheRead": 53189,
+          "cacheWrite": 30509,
+          "chars": {
+            "thinking": 0,
+            "text": 0,
+            "tools": 597
+          }
+        }
+      ],
+      "cost": 1.7735,
+      "output": 25247,
+      "stages": {
+        "plan": 0.3686,
+        "implement": 0.4631,
+        "review": 0.8087,
+        "assess": 0.1331
+      },
+      "reviewers": {
+        "correctness": 0.1754,
+        "maintainability": 0.1013,
+        "security": 0.2957,
+        "spec": 0.1266,
+        "tests": 0.1097
+      },
+      "issue": 3,
+      "level": "High",
+      "verdict": "do Ciebie",
+      "rating": "up",
+      "readyAt": "2026-11-17T11:37:07Z",
+      "mergedAt": "2026-11-21T15:58:59Z"
+    }
+  ],
+  "lineProblems": [
+    {
+      "stage": "implement",
+      "problem": "Sandbox taśmy blokuje `rm` i `base64` na plikach w katalogu projektu bez zatwierdzenia, więc nie da się usunąć pliku tymczasowego ani policzyć base64 do fikstur.",
+      "at": "2026-12-03T19:04:11.258Z",
+      "issue": 54,
+      "pr": 62
+    },
+    {
+      "stage": "implement",
+      "problem": "Sesja nie pozwala na `rm`, więc e2e/tmp-debug.spec.ts (plik debugowy) zostaje jako pusty plik z komentarzem `export {}`; trzeba go usunąć przez `git rm`.",
+      "at": "2026-12-02T05:45:28.607Z",
+      "issue": 40,
+      "pr": 49
+    },
+    {
+      "stage": "implement",
+      "problem": "`npm test` kończy się kodem 101: `apple-native-keyring-store` 1.0.3 (dodany do `src-tauri/Cargo.toml` przez workflow bez `features`) nie kompiluje się na macOS; cargo wymaga cechy `keychain` albo `protected`.",
+      "at": "2026-11-29T18:34:47.129Z",
+      "issue": 12
+    },
+    {
+      "stage": "plan",
+      "problem": "Kontrakt komend nie ma osobnej komendy dla testów Rusta. Plan zakłada, że `npm test` albo `npm run lint` uruchamia `cargo test --locked` i `clippy`; jeśli nie, dowody z `tests.rs` nie wykonają się w taśmie.",
+      "at": "2026-11-29T18:25:49.667Z",
+      "issue": 12
+    },
+    {
+      "stage": "plan",
+      "problem": "Schemat `dependencies` i komenda `cargo add` z `factory.yml` nie przyjmują docelowej platformy (`--target 'cfg(...)'`). Dlatego zależności tylko dla macOS albo Androida implementer musi ręcznie przenieść do sekcji `[target.…]` w `Cargo.toml`.",
+      "at": "2026-11-29T18:05:00.133Z",
+      "issue": 12
+    },
+    {
+      "stage": "plan",
+      "problem": "W `commands` z `factory.yml` nie ma osobnej komendy testów Rusta (np. `cargo test --manifest-path src-tauri/Cargo.toml --locked`). Jeśli `npm test` jej nie wywołuje, implementer nie może sam uruchomić testów Rusta jako dowodu.",
+      "at": "2026-11-23T13:47:02.873Z",
+      "issue": 11
+    },
+    {
+      "stage": "implement",
+      "problem": "Nie dotyczy: `npm run lint` pada na formatowaniu moich plików, a nie na problemie taśmy.",
+      "at": "2026-11-22T15:53:54.438Z",
+      "issue": 10
+    },
+    {
+      "stage": "implement",
+      "problem": "`npm run lint` kończy się kodem 1: `prettier --check .` zgłasza pliki .factory/work/config.json, issue.md i prompt.md (poza zakresem zadania), więc kroki cargo fmt i clippy się nie wykonują.",
+      "at": "2026-11-17T11:45:49.474Z",
+      "issue": 3,
+      "pr": 4
+    }
+  ]
+}
