@@ -159,6 +159,41 @@ describe('projectBoard', () => {
     expect(model.done.total).toBe(7)
   })
 
+  it('done tasks take details from the journal', () => {
+    const row = (issueNumber: number, extra = {}) => ({
+      issue: issueNumber,
+      title: 'T',
+      state: 'scalony',
+      rounds: 1,
+      stages: { planner: 0.5, implementer: 0.46 },
+      ...extra,
+    })
+    const model = board({
+      closedIssues: [
+        closed(1, '2026-12-03T00:00:00Z'),
+        closed(2, '2026-12-02T00:00:00Z'),
+        closed(3, '2026-12-01T00:00:00Z'),
+      ],
+      journal: {
+        status: 'present',
+        line: { stopped: false },
+        lineProblems: [],
+        tasks: [
+          row(1, { level: 'Low', verdict: 'merge', rating: 'up' }),
+          row(2, { level: 'High', verdict: 'escalate', rating: 'down' }),
+        ],
+      },
+    })
+    expect(model.done.tasks[0]).toMatchObject({ level: 'Low', verdict: 'scaliłaby', rating: 'agree', cost: 0.96 })
+    expect(model.done.tasks[1]).toMatchObject({ level: 'High', verdict: 'do Ciebie', rating: 'disagree' })
+    expect(model.done.tasks[2]).toEqual({ number: 3, title: 'Task 3', url: 'https://github.com/owner/repo/issues/3' })
+  })
+
+  it('done tasks have no details without a journal', () => {
+    const model = board({ closedIssues: [closed(1, '2026-12-01T00:00:00Z')], journal: { status: 'missing' } })
+    expect(Object.keys(model.done.tasks[0] ?? {}).sort()).toEqual(['number', 'title', 'url'])
+  })
+
   it('line status from lineStatus', () => {
     const stopped = issue(30, ['factory:stopped'], { title: 'Stop: przegląd' })
     expect(board({ openIssues: [stopped] }).line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd' })

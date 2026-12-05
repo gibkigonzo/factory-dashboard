@@ -102,6 +102,21 @@ describe('BoardPage', () => {
     ])
   })
 
+  it('done column links to all closed issues', async () => {
+    renderBoard()
+    await screen.findByRole('button', { name: /Kolumna:/ })
+    const link = within(sectionOf('Zrobione')).getByRole('link', { name: /Pokaż wszystkie \(1\)/ })
+    expect(link.getAttribute('href')).toBe('https://github.com/wlasciciel/alpha/issues?q=is%3Aissue+is%3Aclosed')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(within(sectionOf('Nowe')).queryByText(/Pokaż wszystkie/)).toBeNull()
+  })
+
+  it('done column without closed tasks has no link', async () => {
+    renderBoard('beta')
+    await screen.findByText('Zatrzymana')
+    expect(screen.queryByText(/Pokaż wszystkie/)).toBeNull()
+  })
+
   it('header', async () => {
     renderBoard()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('alpha')

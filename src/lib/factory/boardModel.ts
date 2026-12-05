@@ -1,6 +1,7 @@
 import { BOARD_COLUMNS, boardColumn, type BoardColumnId } from './board'
 import { lineStatus, type LineIssue, type LineStatus } from './card'
 import { parseUsage } from './costs'
+import type { Journal } from './journal'
 import { parseTasks, taskNumberFromBranch } from './tasks'
 import { currentVerdict, type PrComment, type Rating } from './verdicts'
 
@@ -12,6 +13,13 @@ export const VERDICT_TEXTS: Record<string, string> = {
   merge: 'scaliłaby',
   escalate: 'do Ciebie',
   split: 'do podziału',
+}
+
+/** Journal verdicts: the action or the factory's own wording of it. */
+const JOURNAL_VERDICTS: Record<string, string> = {
+  ...VERDICT_TEXTS,
+  scaliłaby: 'scaliłaby',
+  eskalowałaby: 'do Ciebie',
 }
 
 export interface BoardIssue extends LineIssue {
@@ -37,6 +45,8 @@ export interface ProjectBoardInput {
   closedIssues: BoardIssue[]
   /** Open pull requests. */
   prs: BoardPr[]
+  /** Journal of the project; gives the details of closed tasks. */
+  journal?: Journal
 }
 
 export interface BoardTask {
@@ -84,6 +94,21 @@ function prDetails(repo: string, pr: BoardPr): Partial<BoardTask> {
   return details
 }
 
+function journalDetails(journal: Journal | undefined, issue: number): Partial<BoardTask> {
+  if (journal?.status !== 'present') return {}
+  const row = journal.tasks.find((t) => t.issue === issue)
+  if (!row) return {}
+  const details: Partial<BoardTask> = {}
+  if (row.level !== undefined) details.level = row.level
+  const verdict = row.verdict === undefined ? undefined : JOURNAL_VERDICTS[row.verdict]
+  if (verdict !== undefined) details.verdict = verdict
+  if (row.rating === 'up') details.rating = 'agree'
+  if (row.rating === 'down') details.rating = 'disagree'
+  const costs = Object.values(row.stages)
+  if (costs.length > 0) details.cost = costs.reduce((sum, cost) => sum + cost, 0)
+  return details
+}
+
 function closedTime(issue: BoardIssue): number {
   const time = new Date(issue.closedAt ?? '').getTime()
   return Number.isNaN(time) ? 0 : time
@@ -116,9 +141,12 @@ export function projectBoard(input: ProjectBoardInput): ProjectBoard {
   const closed = input.closedIssues
     .filter((issue) => closedNumbers.has(issue.number))
     .sort((a, b) => closedTime(b) - closedTime(a))
-  const doneTasks: BoardTask[] = closed
-    .slice(0, DONE_LIMIT)
-    .map((issue) => ({ number: issue.number, title: issue.title, url: taskUrl(repo, issue.number) }))
+  const doneTasks: BoardTask[] = closed.slice(0, DONE_LIMIT).map((issue) => ({
+    number: issue.number,
+    title: issue.title,
+    url: taskUrl(repo, issue.number),
+    ...journalDetails(input.journal, issue.number),
+  }))
   byColumn.get('done')?.push(...doneTasks)
 
   return {

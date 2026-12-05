@@ -20,6 +20,34 @@ describe('TaskCard', () => {
     expect(link.getAttribute('rel')).toBe('noreferrer')
   })
 
+  it('shows level, verdict, rating, round and cost', () => {
+    render(<TaskCard task={{ ...task, level: 'Low', verdict: 'scaliłaby', rating: 'agree', round: 1, cost: 1.08 }} />)
+    expect(screen.getByText('Low')).toBeTruthy()
+    expect(screen.getByText('scaliłaby')).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Twoja ocena: zgoda' })).toBeTruthy()
+    expect(screen.getByText('runda 1 z 3')).toBeTruthy()
+    expect(screen.getByText('$1,08')).toBeTruthy()
+  })
+
+  it('High with escalate verdict and no rating, split verdict, disagree rating', () => {
+    render(<TaskCard task={{ ...task, level: 'High', verdict: 'do Ciebie' }} />)
+    expect(screen.getByText('High')).toBeTruthy()
+    expect(screen.getByText('do Ciebie')).toBeTruthy()
+    expect(screen.queryByRole('img')).toBeNull()
+    cleanup()
+    render(<TaskCard task={{ ...task, verdict: 'do podziału', rating: 'disagree' }} />)
+    expect(screen.getByText('do podziału')).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Twoja ocena: brak zgody' })).toBeTruthy()
+  })
+
+  it('card without details shows only number and title', () => {
+    const { container } = render(<TaskCard task={task} />)
+    expect(container.querySelectorAll('[data-slot="badge"]')).toHaveLength(0)
+    expect(screen.queryByText(/runda/)).toBeNull()
+    expect(screen.queryByText(/\$/)).toBeNull()
+    expect(container.querySelectorAll('div')).toHaveLength(1)
+  })
+
   it('done task has number and link too', () => {
     render(<TaskCard task={{ number: 8, title: 'Zrobione', url: 'https://github.com/wlasciciel/alpha/issues/8' }} />)
     expect(screen.getByRole('link', { name: '#8 Zrobione' }).getAttribute('href')).toBe(

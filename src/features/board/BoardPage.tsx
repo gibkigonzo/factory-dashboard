@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { ExternalLink } from 'lucide-react'
+import { ChevronRight, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { LineBadge } from '@/components/LineBadge'
@@ -83,13 +83,26 @@ export function BoardPage() {
                   <span className="font-medium" id={`column-${column.id}`}>
                     {column.title}
                   </span>
-                  <span className="text-muted-foreground tabular-nums">{column.tasks.length}</span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {column.id === 'done' ? data.done.total : column.tasks.length}
+                  </span>
                 </h2>
                 <ul className="flex flex-col gap-2">
                   {column.tasks.map((task) => (
                     <TaskCard key={task.number} task={task} />
                   ))}
                 </ul>
+                {column.id === 'done' && data.done.total > 0 && (
+                  <a
+                    href={data.done.closedUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-1 rounded-sm font-medium text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 lg:min-h-8"
+                  >
+                    Pokaż wszystkie ({data.done.total})
+                    <ChevronRight aria-hidden="true" className="size-4" />
+                  </a>
+                )}
               </section>
             ))}
           </div>

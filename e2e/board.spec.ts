@@ -74,4 +74,24 @@ test.describe('desktop', () => {
     await expect(link).toHaveAttribute('href', 'https://github.com/wlasciciel/alpha/issues/12')
     await expect(link).toHaveAttribute('target', '_blank')
   })
+
+  test('card shows task details', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    const card = page.getByRole('listitem').filter({ hasText: 'Zmiana waluty w ustawieniach' })
+    await expect(card.getByText('Low')).toBeVisible()
+    await expect(card.getByText('scaliłaby')).toBeVisible()
+    await expect(card.getByRole('img', { name: 'Twoja ocena: zgoda' })).toBeVisible()
+    await expect(card.getByText('runda 1 z 3')).toBeVisible()
+    await expect(card.getByText('$1,08')).toBeVisible()
+  })
+
+  test('done column links to closed issues', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    const done = page.getByRole('region', { name: 'Zrobione', exact: true })
+    await expect(done.getByRole('listitem')).toHaveCount(5)
+    await expect(done.getByRole('link', { name: 'Pokaż wszystkie (14)' })).toHaveAttribute(
+      'href',
+      'https://github.com/wlasciciel/aplikacja-budzet/issues?q=is%3Aissue+is%3Aclosed',
+    )
+  })
 })

@@ -1,7 +1,30 @@
+import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
+import { costText, roundText } from './format'
+
+function Rating({ rating }: { rating: BoardTask['rating'] }) {
+  if (rating === 'agree') {
+    return (
+      <span role="img" aria-label="Twoja ocena: zgoda" className="inline-flex items-center text-muted-foreground">
+        <ThumbsUp aria-hidden="true" className="size-4" />
+      </span>
+    )
+  }
+  if (rating === 'disagree') {
+    return (
+      <span role="img" aria-label="Twoja ocena: brak zgody" className="inline-flex items-center text-muted-foreground">
+        <ThumbsDown aria-hidden="true" className="size-4" />
+      </span>
+    )
+  }
+  return null
+}
 
 export function TaskCard({ task }: { task: BoardTask }) {
+  const hasMeta = task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
+  const hasFoot = task.round !== undefined || task.cost !== undefined
   return (
     <li>
       <Card size="sm" className="relative">
@@ -15,6 +38,21 @@ export function TaskCard({ task }: { task: BoardTask }) {
             <span className="text-muted-foreground tabular-nums">#{task.number}</span> {task.title}
           </a>
         </h3>
+        {hasMeta && (
+          <div className="flex flex-wrap items-center gap-1.5 px-(--card-spacing)">
+            {task.level !== undefined && (
+              <Badge variant={task.level === 'High' ? 'default' : 'secondary'}>{task.level}</Badge>
+            )}
+            {task.verdict !== undefined && <Badge variant="outline">{task.verdict}</Badge>}
+            <Rating rating={task.rating} />
+          </div>
+        )}
+        {hasFoot && (
+          <div className="flex items-center justify-between gap-2 px-(--card-spacing) text-xs/4 text-muted-foreground">
+            <span>{task.round !== undefined && roundText(task.round)}</span>
+            {task.cost !== undefined && <span className="tabular-nums">{costText(task.cost)}</span>}
+          </div>
+        )}
       </Card>
     </li>
   )

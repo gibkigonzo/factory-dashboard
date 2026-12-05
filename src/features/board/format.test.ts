@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { ProjectBoard } from '@/lib/factory/boardModel'
-import { openTasksCount, openTasksText } from './format'
+import { costText, openTasksCount, openTasksText, roundText } from './format'
+
+describe('costText and roundText', () => {
+  it('format as in the mockup', () => {
+    expect(costText(1.94)).toBe('$1,94')
+    expect(costText(0.5)).toBe('$0,50')
+    expect(roundText(3)).toBe('runda 3 z 3')
+  })
+})
 
 const task = (number: number) => ({ number, title: `T${number}`, url: `https://github.com/o/r/issues/${number}` })
 

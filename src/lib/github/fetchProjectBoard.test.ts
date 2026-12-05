@@ -132,12 +132,46 @@ describe('fetchProjectBoard', () => {
         const page = Number(q.find(([k]) => k === 'page')?.[1] ?? '1')
         return { status: 200, body: state === 'closed' ? all.slice((page - 1) * 100, page * 100) : [] }
       }
+      if (request.path.includes('/contents/'))
+        return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
       return { status: 200, body: [] }
     })
     const board = await fetchProjectBoard(repo)
     expect(board.done.total).toBe(total)
     const closedCalls = calls.filter((c) => c.query.some(([k, v]) => k === 'state' && v === 'closed'))
     expect(closedCalls).toHaveLength(13)
+  })
+
+  it('reads the journal from the factory-journal branch for details of closed tasks', async () => {
+    const journal = JSON.stringify({
+      stopped: null,
+      rows: [
+        {
+          issue: 1,
+          title: 'T',
+          state: 'scalony',
+          level: 'Low',
+          verdict: 'merge',
+          rating: 'up',
+          rounds: 1,
+          stages: { a: 0.5, b: 0.25 },
+        },
+      ],
+    })
+    mockGithub({
+      'issues:closed': [issueItem(1, ['planned'], 'closed')],
+      [`/repos/${repo}/contents/journal.json`]: { content: btoa(journal), encoding: 'base64' },
+    })
+    const board = await fetchProjectBoard(repo)
+    const call = calls.find((c) => c.path === `/repos/${repo}/contents/journal.json`)
+    expect(call?.query).toEqual([['ref', 'factory-journal']])
+    expect(board.done.tasks[0]).toMatchObject({ level: 'Low', verdict: 'scaliłaby', rating: 'agree', cost: 0.75 })
+  })
+
+  it('a missing journal means closed tasks without details', async () => {
+    mockGithub({ 'issues:closed': [issueItem(1, ['planned'], 'closed')] })
+    const board = await fetchProjectBoard(repo)
+    expect(board.done.tasks[0]).toEqual({ number: 1, title: 'Task 1', url: `https://github.com/${repo}/issues/1` })
   })
 
   it('other HTTP error rejects the whole call', async () => {
