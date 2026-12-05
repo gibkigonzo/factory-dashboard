@@ -40,6 +40,31 @@
       "labels": [{ "name": "blocked" }]
     },
     {
+      "number": 10,
+      "state": "open",
+      "title": "Nowy pomysł",
+      "body": null,
+      "updated_at": "2026-11-27T08:00:00Z",
+      "labels": [{ "name": "idea" }]
+    },
+    {
+      "number": 11,
+      "state": "open",
+      "title": "Gotowe do planu",
+      "body": null,
+      "updated_at": "2026-11-26T08:00:00Z",
+      "labels": [{ "name": "ready" }]
+    },
+    {
+      "number": 8,
+      "state": "closed",
+      "title": "Zrobione zadanie",
+      "body": null,
+      "updated_at": "2026-11-25T08:00:00Z",
+      "closed_at": "2026-11-25T08:00:00Z",
+      "labels": [{ "name": "planned" }]
+    },
+    {
       "number": 22,
       "state": "open",
       "title": "PR do 12",
@@ -50,8 +75,20 @@
     }
   ],
   "/repos/wlasciciel/alpha/pulls": [
-    { "number": 22, "updated_at": "2026-12-02T08:00:00Z", "head": { "ref": "factory/12-decyzja" } },
-    { "number": 23, "updated_at": "2026-11-30T08:00:00Z", "head": { "ref": "factory/13-w-toku" } }
+    {
+      "number": 22,
+      "updated_at": "2026-12-02T08:00:00Z",
+      "body": null,
+      "user": { "login": "github-actions[bot]" },
+      "head": { "ref": "factory/12-decyzja" }
+    },
+    {
+      "number": 23,
+      "updated_at": "2026-11-30T08:00:00Z",
+      "body": null,
+      "user": { "login": "github-actions[bot]" },
+      "head": { "ref": "factory/13-w-toku" }
+    }
   ],
   "/repos/wlasciciel/alpha/issues/22/comments": [
     {
@@ -92,7 +129,13 @@
     }
   ],
   "/repos/wlasciciel/gamma/pulls": [
-    { "number": 30, "updated_at": "2026-11-01T08:00:00Z", "head": { "ref": "dependabot/npm_and_yarn/vite-7" } }
+    {
+      "number": 30,
+      "updated_at": "2026-11-01T08:00:00Z",
+      "body": null,
+      "user": { "login": "dependabot[bot]" },
+      "head": { "ref": "dependabot/npm_and_yarn/vite-7" }
+    }
   ],
   "/repos/wlasciciel/delta/contents/.github/workflows": [{ "path": ".github/workflows/ci.yml", "type": "file" }],
   "/repos/wlasciciel/delta/contents/.github/workflows/ci.yml": {

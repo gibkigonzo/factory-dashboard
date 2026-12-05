@@ -5,6 +5,10 @@ import { requireAuth } from '@/features/auth/requireAuth'
 // Ekrany za logowaniem: loader przekierowuje na /login, gdy właściciel nie jest zalogowany.
 const protectedScreens: RouteObject[] = [
   { index: true, lazy: async () => ({ Component: (await import('@/features/projects/ProjectsPage')).ProjectsPage }) },
+  {
+    path: 'projects/:owner/:repo',
+    lazy: async () => ({ Component: (await import('@/features/board/BoardPage')).BoardPage }),
+  },
 ]
 
 const screens: RouteObject[] = [

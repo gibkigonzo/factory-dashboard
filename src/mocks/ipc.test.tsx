@@ -1,3 +1,4 @@
+import { invoke } from '@tauri-apps/api/core'
 import { clearMocks } from '@tauri-apps/api/mocks'
 import { waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -22,6 +23,15 @@ describe('IPC mock project list', () => {
     expect(cards.length).toBeGreaterThanOrEqual(3)
     expect(new Set(cards.map((c) => c.line.kind))).toEqual(new Set(['running', 'stopped', 'limit']))
     expect(cards.some((c) => c.journal === 'missing')).toBe(true)
+  })
+
+  it('issues list answers only the requested state', async () => {
+    const request = (state: string) =>
+      invoke<{ body: { number: number }[] }>('github_request', {
+        request: { method: 'GET', path: '/repos/wlasciciel/alpha/issues', query: [['state', state]] },
+      })
+    expect((await request('closed')).body.map((i) => i.number)).toEqual([8])
+    expect((await request('open')).body.map((i) => i.number)).not.toContain(8)
   })
 
   it('scenario empty gives an empty list', async () => {

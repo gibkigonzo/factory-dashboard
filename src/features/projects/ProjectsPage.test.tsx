@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { projectResponses } from '../../mocks/fixtures'
 import { ProjectsPage } from './ProjectsPage'
@@ -28,7 +29,9 @@ function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(
     <QueryClientProvider client={client}>
-      <ProjectsPage />
+      <MemoryRouter>
+        <ProjectsPage />
+      </MemoryRouter>
     </QueryClientProvider>,
   )
   return client

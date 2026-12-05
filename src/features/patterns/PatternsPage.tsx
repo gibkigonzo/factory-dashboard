@@ -1,4 +1,5 @@
 import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
+import { LineBadge } from '@/components/LineBadge'
 import { PageHeader } from '@/components/PageHeader'
 import { StateCard } from '@/components/StateCard'
 import { Badge } from '@/components/ui/badge'
@@ -55,6 +56,20 @@ export function PatternsPage() {
             back={{ to: '/', label: 'Projekty' }}
           />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="line-badge">
+        <h2 className="text-lg font-medium">LineBadge</h2>
+        <div className="flex flex-wrap gap-2">
+          <LineBadge line={{ kind: 'running' }} />
+          <LineBadge line={{ kind: 'limit', until: '14:30' }} />
+          <LineBadge line={{ kind: 'stopped', reason: 'przegląd kosztów' }} />
+        </div>
+        <PageHeader
+          title="Z stanem taśmy"
+          description="Stan stoi pod opisem."
+          status={<LineBadge line={{ kind: 'running' }} />}
+        />
       </section>
 
       <section className="flex flex-col gap-3" data-pattern="state-card">
