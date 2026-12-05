@@ -9,6 +9,10 @@ const protectedScreens: RouteObject[] = [
     path: 'projects/:owner/:repo',
     lazy: async () => ({ Component: (await import('@/features/board/BoardPage')).BoardPage }),
   },
+  {
+    path: 'projects/:owner/:repo/tasks/:number',
+    lazy: async () => ({ Component: (await import('@/features/task/TaskPage')).TaskPage }),
+  },
 ]
 
 const screens: RouteObject[] = [

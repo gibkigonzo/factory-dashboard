@@ -1,0 +1,68 @@
+import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
+import { afterEach, describe, expect, it } from 'vitest'
+import { fetchTask } from './fetchTask'
+
+const REPO = 'wlasciciel/app'
+const bot = (id: number, body: string) => ({ id, body, user: { login: 'github-actions[bot]' } })
+
+function mockGithub(routes: Record<string, unknown>) {
+  mockIPC((_command, args) => {
+    const { path } = (args as { request: { path: string } }).request
+    const route = routes[path]
+    if (route === undefined) return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
+    if (route instanceof Error) return Promise.reject({ kind: 'network', message: 'Brak sieci' })
+    return { status: 200, body: route }
+  })
+}
+
+const issue = { number: 5, state: 'open', title: 'Tytuł', body: '## Cel\nCel zadania', labels: [] }
+
+describe('fetchTask', () => {
+  afterEach(() => clearMocks())
+
+  it('builds the task from the issue, the factory PR and comments', async () => {
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [
+        { number: 20, head: { ref: 'feature/x' } },
+        { number: 21, head: { ref: 'factory/5-tytul' } },
+      ],
+      [`/repos/${REPO}/issues/5/comments`]: [],
+      [`/repos/${REPO}/issues/21/comments`]: [
+        bot(8, '<!-- factory:screenshots -->'),
+        bot(9, `https://github.com/${REPO}/actions/runs/77`),
+      ],
+    })
+    expect(await fetchTask(REPO, 5)).toEqual({
+      number: 5,
+      title: 'Tytuł',
+      issueUrl: `https://github.com/${REPO}/issues/5`,
+      spec: { goal: 'Cel zadania', criteria: [] },
+      pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
+      screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
+      runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
+    })
+  })
+
+  it('has no PR and no links without a factory branch', async () => {
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [],
+      [`/repos/${REPO}/issues/5/comments`]: [],
+    })
+    const task = await fetchTask(REPO, 5)
+    expect(task).toMatchObject({ pr: null, screenshotsUrl: null, runLogUrl: null })
+  })
+
+  it('returns null for a missing issue and for a pull request', async () => {
+    mockGithub({ [`/repos/${REPO}/pulls`]: [] })
+    expect(await fetchTask(REPO, 5)).toBeNull()
+    mockGithub({ [`/repos/${REPO}/issues/5`]: { ...issue, pull_request: {} }, [`/repos/${REPO}/pulls`]: [] })
+    expect(await fetchTask(REPO, 5)).toBeNull()
+  })
+
+  it('rejects on a network error', async () => {
+    mockGithub({ [`/repos/${REPO}/issues/5`]: new Error('x'), [`/repos/${REPO}/pulls`]: [] })
+    await expect(fetchTask(REPO, 5)).rejects.toMatchObject({ kind: 'network' })
+  })
+})
