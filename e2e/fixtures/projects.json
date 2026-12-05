@@ -107,6 +107,7 @@
       "state": "open",
       "title": "Powiadomienie o przekroczonym budżecie",
       "body": null,
+      "created_at": "2026-12-01T08:00:00Z",
       "updated_at": "2026-12-01T08:00:00Z",
       "labels": [{ "name": "idea" }]
     },
@@ -115,8 +116,9 @@
       "state": "open",
       "title": "Eksport wydatków do CSV",
       "body": null,
-      "updated_at": "2026-12-01T07:00:00Z",
-      "labels": [{ "name": "idea" }]
+      "created_at": "2026-12-04T07:00:00Z",
+      "updated_at": "2026-12-04T07:00:00Z",
+      "labels": [{ "name": "planned" }]
     },
     {
       "number": 43,
