@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
@@ -48,7 +49,7 @@ export function BoardPage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Repo na GitHubie"
-            className={buttonVariants({ variant: 'outline', size: 'icon-label' })}
+            className={cn(buttonVariants({ variant: 'outline', size: 'icon-label' }))}
           >
             <ExternalLink aria-hidden="true" />
             <span className="hidden lg:inline">Repo na GitHubie</span>
