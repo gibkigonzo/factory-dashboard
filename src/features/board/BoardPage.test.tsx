@@ -111,6 +111,14 @@ describe('BoardPage', () => {
     expect(within(sectionOf('Nowe')).queryByText(/Pokaż wszystkie/)).toBeNull()
   })
 
+  it('done column header counts all closed tasks, not the cards', async () => {
+    renderBoard('aplikacja-budzet')
+    await screen.findByRole('button', { name: /Kolumna:/ })
+    const done = sectionOf('Zrobione')
+    expect(within(done).getAllByRole('listitem')).toHaveLength(5)
+    expect(done.querySelector('h2')?.querySelectorAll('span')[1]?.textContent).toBe('14')
+  })
+
   it('done column without closed tasks has no link', async () => {
     renderBoard('beta')
     await screen.findByText('Zatrzymana')

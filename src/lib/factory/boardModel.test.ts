@@ -86,8 +86,8 @@ describe('projectBoard', () => {
   })
 
   it('task details: task without a PR has number, title and url only', () => {
-    const model = board({ openIssues: [issue(12, ['ready'])] })
-    expect(model.columns[1]?.tasks).toEqual([
+    const model = board({ openIssues: [issue(12, ['queued'])] })
+    expect(model.columns[3]?.tasks).toEqual([
       { number: 12, title: 'Task 12', url: 'https://github.com/owner/repo/issues/12' },
     ])
   })
@@ -187,6 +187,56 @@ describe('projectBoard', () => {
     expect(model.done.tasks[0]).toMatchObject({ level: 'Low', verdict: 'scaliłaby', rating: 'agree', cost: 0.96 })
     expect(model.done.tasks[1]).toMatchObject({ level: 'High', verdict: 'do Ciebie', rating: 'disagree' })
     expect(model.done.tasks[2]).toEqual({ number: 3, title: 'Task 3', url: 'https://github.com/owner/repo/issues/3' })
+  })
+
+  it('done tasks map the journal verdict wording and split', () => {
+    const row = (issueNumber: number, verdict: string) => ({
+      issue: issueNumber,
+      title: 'T',
+      state: 'scalony',
+      rounds: 1,
+      stages: {},
+      verdict,
+    })
+    const model = board({
+      closedIssues: [
+        closed(1, '2026-12-04T00:00:00Z'),
+        closed(2, '2026-12-03T00:00:00Z'),
+        closed(3, '2026-12-02T00:00:00Z'),
+        closed(4, '2026-12-01T00:00:00Z'),
+      ],
+      journal: {
+        status: 'present',
+        line: { stopped: false },
+        lineProblems: [],
+        tasks: [row(1, 'scaliłaby'), row(2, 'eskalowałaby'), row(3, 'split'), row(4, 'unknown')],
+      },
+    })
+    expect(model.done.tasks.map((t) => t.verdict)).toEqual(['scaliłaby', 'do Ciebie', 'do podziału', undefined])
+  })
+
+  it('open tasks get a badge and a status from labels and column', () => {
+    const model = board({
+      openIssues: [
+        issue(1, ['idea']),
+        issue(2, ['planned']),
+        issue(3, ['ready']),
+        issue(4, ['needs-approval']),
+        issue(5, ['blocked', 'question']),
+        issue(6, ['ready', 'factory:paused']),
+        issue(7, ['queued']),
+      ],
+    })
+    const tasks = new Map(model.columns.flatMap((c) => c.tasks).map((t) => [t.number, t]))
+    expect(tasks.get(1)).toMatchObject({ badge: 'notatka' })
+    expect(tasks.get(1)).not.toHaveProperty('status')
+    expect(tasks.get(2)).toMatchObject({ badge: 'spec' })
+    expect(tasks.get(3)).toMatchObject({ status: 'czeka na plan' })
+    expect(tasks.get(3)).not.toHaveProperty('badge')
+    expect(tasks.get(4)).toMatchObject({ status: 'czeka na Twoją zgodę' })
+    expect(tasks.get(5)).toMatchObject({ badge: 'Pytanie do Ciebie', status: 'plan czeka na odpowiedź' })
+    expect(tasks.get(6)).toMatchObject({ status: 'czeka na wznowienie taśmy' })
+    expect(tasks.get(7)).not.toHaveProperty('status')
   })
 
   it('done tasks have no details without a journal', () => {

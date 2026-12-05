@@ -23,8 +23,9 @@ function Rating({ rating }: { rating: BoardTask['rating'] }) {
 }
 
 export function TaskCard({ task }: { task: BoardTask }) {
-  const hasMeta = task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
-  const hasFoot = task.round !== undefined || task.cost !== undefined
+  const hasMeta =
+    task.badge !== undefined || task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
+  const hasFoot = task.status !== undefined || task.round !== undefined || task.cost !== undefined
   return (
     <li>
       <Card size="sm" className="relative">
@@ -40,6 +41,7 @@ export function TaskCard({ task }: { task: BoardTask }) {
         </h3>
         {hasMeta && (
           <div className="flex flex-wrap items-center gap-1.5 px-(--card-spacing)">
+            {task.badge !== undefined && <Badge variant="outline">{task.badge}</Badge>}
             {task.level !== undefined && (
               <Badge variant={task.level === 'High' ? 'default' : 'secondary'}>{task.level}</Badge>
             )}
@@ -49,7 +51,11 @@ export function TaskCard({ task }: { task: BoardTask }) {
         )}
         {hasFoot && (
           <div className="flex items-center justify-between gap-2 px-(--card-spacing) text-xs/4 text-muted-foreground">
-            <span>{task.round !== undefined && roundText(task.round)}</span>
+            <span>
+              {task.status}
+              {task.status !== undefined && task.round !== undefined && ' · '}
+              {task.round !== undefined && roundText(task.round)}
+            </span>
             {task.cost !== undefined && <span className="tabular-nums">{costText(task.cost)}</span>}
           </div>
         )}

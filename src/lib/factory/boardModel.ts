@@ -1,4 +1,4 @@
-import { BOARD_COLUMNS, boardColumn, type BoardColumnId } from './board'
+import { BOARD_COLUMNS, boardColumn, pausedMarker, questionMarker, type BoardColumnId } from './board'
 import { lineStatus, type LineIssue, type LineStatus } from './card'
 import { parseUsage } from './costs'
 import type { Journal } from './journal'
@@ -53,6 +53,10 @@ export interface BoardTask {
   number: number
   title: string
   url: string
+  /** Kind of an open task: "notatka", "spec" or the question marker. */
+  badge?: string
+  /** What the task waits for, e.g. "czeka na plan". */
+  status?: string
   level?: string
   verdict?: string
   rating?: Rating
@@ -76,6 +80,21 @@ export interface ProjectBoard {
 
 function taskUrl(repo: string, number: number): string {
   return `https://github.com/${repo}/issues/${number}`
+}
+
+const COLUMN_STATUS: Partial<Record<BoardColumnId, string>> = {
+  ready: 'czeka na plan',
+  'needs-approval': 'czeka na Twoją zgodę',
+}
+
+function openDetails(labels: string[], column: BoardColumnId): Partial<BoardTask> {
+  const details: Partial<BoardTask> = {}
+  const question = questionMarker(labels)
+  if (question !== null) details.badge = question
+  else if (column === 'new') details.badge = labels.includes('idea') ? 'notatka' : 'spec'
+  const status = question !== null ? 'plan czeka na odpowiedź' : (pausedMarker(labels) ?? COLUMN_STATUS[column])
+  if (status !== undefined) details.status = status
+  return details
 }
 
 function prDetails(repo: string, pr: BoardPr): Partial<BoardTask> {
@@ -133,6 +152,7 @@ export function projectBoard(input: ProjectBoardInput): ProjectBoard {
       number: issue.number,
       title: issue.title,
       url: taskUrl(repo, issue.number),
+      ...openDetails(task.labels, column),
       ...(pr ? prDetails(repo, pr) : {}),
     })
   }

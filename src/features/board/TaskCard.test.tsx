@@ -45,7 +45,17 @@ describe('TaskCard', () => {
     expect(container.querySelectorAll('[data-slot="badge"]')).toHaveLength(0)
     expect(screen.queryByText(/runda/)).toBeNull()
     expect(screen.queryByText(/\$/)).toBeNull()
-    expect(container.querySelectorAll('div')).toHaveLength(1)
+    expect(screen.queryByRole('img')).toBeNull()
+    expect(screen.getAllByRole('link')).toHaveLength(1)
+  })
+
+  it('shows badge and status with the round', () => {
+    render(<TaskCard task={{ ...task, badge: 'notatka', status: 'czeka na plan' }} />)
+    expect(screen.getByText('notatka')).toBeTruthy()
+    expect(screen.getByText('czeka na plan')).toBeTruthy()
+    cleanup()
+    render(<TaskCard task={{ ...task, status: 'czeka na plan', round: 2 }} />)
+    expect(screen.getByText('czeka na plan · runda 2 z 3')).toBeTruthy()
   })
 
   it('done task has number and link too', () => {
