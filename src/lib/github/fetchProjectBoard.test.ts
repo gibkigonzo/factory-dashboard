@@ -53,6 +53,19 @@ describe('fetchProjectBoard', () => {
     expect(calls.some((c) => c.path === `/repos/${repo}/pulls`)).toBe(true)
   })
 
+  it('asks for closed issues newest-updated first', async () => {
+    mockGithub({})
+    await fetchProjectBoard(repo)
+    const issueCalls = calls.filter((c) => c.path === `/repos/${repo}/issues`)
+    const closed = issueCalls.find((c) => c.query.some(([k, v]) => k === 'state' && v === 'closed'))
+    expect(closed?.query).toEqual(
+      expect.arrayContaining([
+        ['sort', 'updated'],
+        ['direction', 'desc'],
+      ]),
+    )
+  })
+
   it('PR from a factory branch gives its task a verdict', async () => {
     mockGithub({
       'issues:open': [issueItem(12, ['planned'])],
