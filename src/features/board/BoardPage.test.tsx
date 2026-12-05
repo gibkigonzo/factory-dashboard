@@ -107,7 +107,7 @@ describe('BoardPage', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('alpha')
     expect(screen.getByRole('link', { name: 'Projekty' }).getAttribute('href')).toBe('/')
     expect(await screen.findByText('Taśma działa')).toBeTruthy()
-    expect(screen.getByText(/otwartych zadań · odświeżono/)).toBeTruthy()
+    expect(screen.getByText(/^5 otwartych zadań · odświeżono/)).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Repo na GitHubie' }).getAttribute('href')).toBe(
       'https://github.com/wlasciciel/alpha',
     )

@@ -54,6 +54,20 @@ test.describe('desktop', () => {
     expect(tops[4]).toBeGreaterThan(tops[0] ?? 0)
   })
 
+  test('layout stays eight columns in 4x2 at the 1024 px breakpoint', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 900 })
+    await page.goto('/projects/wlasciciel/alpha')
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(8)
+    const tops: number[] = []
+    for (const title of [...TOP_ROW, ...BOTTOM_ROW]) {
+      const box = await page.getByRole('region', { name: title, exact: true }).boundingBox()
+      tops.push(Math.round(box?.y ?? -1))
+    }
+    expect(new Set(tops.slice(0, 4)).size).toBe(1)
+    expect(new Set(tops.slice(4)).size).toBe(1)
+    expect(tops[4]).toBeGreaterThan(tops[0] ?? 0)
+  })
+
   test('task title links to the issue', async ({ page }) => {
     await page.goto('/projects/wlasciciel/alpha')
     const link = page.getByRole('link', { name: '#12 Gotowe do decyzji' })

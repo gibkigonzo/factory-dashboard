@@ -1,17 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { ProjectBoard } from '@/lib/factory/boardModel'
-import { openTasksCount, openTasksText, tasksCount } from './format'
+import { openTasksCount, openTasksText } from './format'
 
 const task = (number: number) => ({ number, title: `T${number}`, url: `https://github.com/o/r/issues/${number}` })
-
-describe('tasksCount', () => {
-  it('inflects zadanie, zadania, zadań', () => {
-    expect(tasksCount(1)).toBe('1 zadanie')
-    expect(tasksCount(3)).toBe('3 zadania')
-    expect(tasksCount(5)).toBe('5 zadań')
-    expect(tasksCount(0)).toBe('0 zadań')
-  })
-})
 
 describe('openTasksText', () => {
   it('inflects otwarte zadanie, zadania, zadań', () => {
