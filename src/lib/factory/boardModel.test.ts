@@ -1,0 +1,167 @@
+import { describe, expect, it } from 'vitest'
+import { BOARD_COLUMNS } from './board'
+import { projectBoard, type BoardIssue, type BoardPr, type ProjectBoardInput } from './boardModel'
+
+const repo = 'owner/repo'
+const bot = { login: 'github-actions[bot]' }
+
+function issue(number: number, labels: string[], extra: Partial<BoardIssue> = {}): BoardIssue {
+  return {
+    number,
+    state: 'open',
+    title: `Task ${number}`,
+    body: null,
+    labels: labels.map((name) => ({ name })),
+    ...extra,
+  }
+}
+
+function closed(number: number, closedAt: string): BoardIssue {
+  return issue(number, ['planned'], { state: 'closed', closedAt })
+}
+
+function verdictComment(action: string, round = 1, reactions: { user: { login: string }; content: string }[] = []) {
+  return {
+    id: round,
+    body: `<!-- factory:shadow -->\n<!-- factory:shadow-data {"round":${round},"level":"Low","action":"${action}"} -->`,
+    user: bot,
+    reactions,
+  }
+}
+
+function pr(number: number, task: number, extra: Partial<BoardPr> = {}): BoardPr {
+  return { number, branch: `factory/${task}-x`, body: null, author: bot.login, comments: [], ...extra }
+}
+
+function board(input: Partial<ProjectBoardInput> = {}) {
+  return projectBoard({ repo, openIssues: [], closedIssues: [], prs: [], ...input })
+}
+
+function column(model: ReturnType<typeof board>, id: string) {
+  return model.columns.find((c) => c.id === id)?.tasks.map((t) => t.number)
+}
+
+describe('projectBoard', () => {
+  it('assigns tasks to columns with boardColumn in board order', () => {
+    const model = board({
+      openIssues: [
+        issue(1, ['ready']),
+        issue(2, ['queued']),
+        issue(3, ['needs-approval']),
+        issue(4, ['blocked', 'question']),
+        issue(5, ['blocked']),
+        issue(6, ['planned']),
+        issue(7, ['planned']),
+        issue(8, ['planned']),
+        issue(9, []),
+      ],
+      prs: [pr(70, 7), pr(80, 8, { comments: [verdictComment('merge')] })],
+    })
+    expect(model.columns.map((c) => c.title)).toEqual(BOARD_COLUMNS.map((c) => c.title))
+    expect(column(model, 'ready')).toEqual([1])
+    expect(column(model, 'queued')).toEqual([2])
+    expect(column(model, 'needs-approval')).toEqual([3])
+    expect(column(model, 'your-decision')).toEqual([4, 8])
+    expect(column(model, 'blocked')).toEqual([5])
+    expect(column(model, 'in-progress')).toEqual([7])
+    expect(column(model, 'new')).toEqual([6])
+    const all = model.columns.flatMap((c) => c.tasks.map((t) => t.number))
+    expect(all).not.toContain(9)
+    expect(new Set(all).size).toBe(all.length)
+  })
+
+  it('returns eight empty columns for a board without tasks', () => {
+    const model = board()
+    expect(model.columns.map((c) => c.title)).toEqual([
+      'Nowe',
+      'Gotowe',
+      'Czeka na zgodę',
+      'W kolejce',
+      'W toku',
+      'Twoja decyzja',
+      'Zablokowane',
+      'Zrobione',
+    ])
+    expect(model.columns.every((c) => c.tasks.length === 0)).toBe(true)
+  })
+
+  it('task details: task without a PR has number, title and url only', () => {
+    const model = board({ openIssues: [issue(12, ['ready'])] })
+    expect(model.columns[1]?.tasks).toEqual([
+      { number: 12, title: 'Task 12', url: 'https://github.com/owner/repo/issues/12' },
+    ])
+  })
+
+  it('task details: PR with a verdict gives level, verdict text, rating and round', () => {
+    const model = board({
+      openIssues: [issue(12, ['planned'])],
+      prs: [pr(20, 12, { comments: [verdictComment('merge', 2, [{ user: { login: 'owner' }, content: '+1' }])] })],
+    })
+    expect(model.columns.find((c) => c.id === 'your-decision')?.tasks[0]).toMatchObject({
+      number: 12,
+      level: 'Low',
+      verdict: 'scaliłaby',
+      rating: 'agree',
+      round: 2,
+    })
+  })
+
+  it('task details: escalate and split have texts, unknown action has none', () => {
+    const verdictOf = (action: string) => {
+      const model = board({
+        openIssues: [issue(1, ['planned'])],
+        prs: [pr(2, 1, { comments: [verdictComment(action)] })],
+      })
+      return model.columns.flatMap((c) => c.tasks)[0]?.verdict
+    }
+    expect(verdictOf('escalate')).toBe('do Ciebie')
+    expect(verdictOf('split')).toBe('do podziału')
+    expect(verdictOf('other')).toBeUndefined()
+  })
+
+  it('task details: cost sums usage blocks from the PR body and comments', () => {
+    const usage = (cost: number) => `<!-- factory:usage [{"stage":"s","cost_usd":${cost}}] -->`
+    const withCost = board({
+      openIssues: [issue(1, ['planned'])],
+      prs: [pr(2, 1, { body: usage(0.5), comments: [{ id: 5, body: usage(1.25), user: bot }] })],
+    })
+    expect(withCost.columns.flatMap((c) => c.tasks)[0]?.cost).toBe(1.75)
+    const without = board({ openIssues: [issue(1, ['planned'])], prs: [pr(2, 1)] })
+    expect(without.columns.flatMap((c) => c.tasks)[0]).not.toHaveProperty('cost')
+  })
+
+  it('done column: no closed tasks gives an empty list, zero and the closed issues url', () => {
+    const model = board()
+    expect(model.done).toEqual({
+      tasks: [],
+      total: 0,
+      closedUrl: 'https://github.com/owner/repo/issues?q=is%3Aissue+is%3Aclosed',
+    })
+  })
+
+  it('done column: three closed tasks, latest closed first', () => {
+    const model = board({
+      closedIssues: [
+        closed(1, '2026-12-01T00:00:00Z'),
+        closed(2, '2026-12-03T00:00:00Z'),
+        closed(3, '2026-12-02T00:00:00Z'),
+      ],
+    })
+    expect(model.done.tasks.map((t) => t.number)).toEqual([2, 3, 1])
+    expect(model.done.total).toBe(3)
+    expect(column(model, 'done')).toEqual([2, 3, 1])
+  })
+
+  it('done column: seven closed tasks give the 5 latest and total 7', () => {
+    const closedIssues = Array.from({ length: 7 }, (_, i) => closed(i + 1, `2026-12-0${i + 1}T00:00:00Z`))
+    const model = board({ closedIssues })
+    expect(model.done.tasks.map((t) => t.number)).toEqual([7, 6, 5, 4, 3])
+    expect(model.done.total).toBe(7)
+  })
+
+  it('line status from lineStatus', () => {
+    const stopped = issue(30, ['factory:stopped'], { title: 'Stop: przegląd' })
+    expect(board({ openIssues: [stopped] }).line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd' })
+    expect(board({ openIssues: [issue(1, ['ready'])] }).line).toEqual({ kind: 'running' })
+  })
+})
