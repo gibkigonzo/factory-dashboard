@@ -10,7 +10,7 @@ const SCREENS: { name: string; path: string; click?: string; scenario?: string; 
   { name: 'projects-empty', path: '/', scenario: 'empty' },
   { name: 'projects-loading', path: '/', scenario: 'loading', wait: 'busy' },
   { name: 'projects-error', path: '/', scenario: 'network-error', wait: 'alert' },
-  { name: 'board', path: '/projects/wlasciciel/alpha' },
+  { name: 'board', path: '/projects/wlasciciel/aplikacja-budzet' },
   { name: 'login', path: '/login' },
   // Stan z kodem powstaje po kliknięciu w ekranie startowym.
   { name: 'login-code', path: '/login', click: 'Zaloguj się przez GitHuba' },
@@ -25,6 +25,8 @@ for (const screen of SCREENS) {
   for (const width of WIDTHS) {
     test(`${screen.name}@${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
+      // Wiek zadań („od 3 dni”) liczy się od teraz: stały czas daje powtarzalny zrzut.
+      if (screen.name === 'board') await page.clock.setFixedTime(new Date('2026-12-04T10:00:00Z'))
       if (screen.scenario) {
         const scenario = screen.scenario
         await page.addInitScript((value) => localStorage.setItem('mock:projects', value), scenario)

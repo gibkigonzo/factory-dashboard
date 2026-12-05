@@ -35,6 +35,8 @@ describe('useProjectBoard', () => {
       if (request.path === '/repos/owner/repo/issues') {
         return { status: 200, body: state === 'closed' ? [closedIssue(1), closedIssue(2)] : [] }
       }
+      if (request.path.includes('/contents/'))
+        return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
       return { status: 200, body: [] }
     })
     const { result } = render('owner/repo')

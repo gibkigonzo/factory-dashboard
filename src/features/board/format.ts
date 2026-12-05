@@ -2,6 +2,18 @@ import type { ProjectBoard } from '@/lib/factory/boardModel'
 
 const plurals = new Intl.PluralRules('pl')
 
+const costFormat = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** "$1,94": the dollar prefix is the mockup's. */
+export function costText(usd: number): string {
+  return `$${costFormat.format(usd)}`
+}
+
+/** The fixed 3 is the factory default of max_review_rounds; the app does not read factory.yml. */
+export function roundText(round: number): string {
+  return `runda ${round} z 3`
+}
+
 /** Number of tasks in all columns except "Zrobione". */
 export function openTasksCount(board: ProjectBoard): number {
   return board.columns.filter((c) => c.id !== 'done').reduce((sum, c) => sum + c.tasks.length, 0)

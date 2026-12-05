@@ -1,7 +1,33 @@
+import { Clock, MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { QUESTION_MARKER } from '@/lib/factory/board'
+import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
+import { costText, roundText } from './format'
+
+function Rating({ rating }: { rating: BoardTask['rating'] }) {
+  if (rating === 'agree') {
+    return (
+      <span role="img" aria-label="Twoja ocena: zgoda" className="inline-flex items-center text-muted-foreground">
+        <ThumbsUp aria-hidden="true" className="size-4" />
+      </span>
+    )
+  }
+  if (rating === 'disagree') {
+    return (
+      <span role="img" aria-label="Twoja ocena: brak zgody" className="inline-flex items-center text-muted-foreground">
+        <ThumbsDown aria-hidden="true" className="size-4" />
+      </span>
+    )
+  }
+  return null
+}
 
 export function TaskCard({ task }: { task: BoardTask }) {
+  const hasMeta =
+    task.badge !== undefined || task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
+  const hasFoot =
+    task.status !== undefined || task.waitsFor !== undefined || task.round !== undefined || task.cost !== undefined
   return (
     <li>
       <Card size="sm" className="relative">
@@ -15,6 +41,35 @@ export function TaskCard({ task }: { task: BoardTask }) {
             <span className="text-muted-foreground tabular-nums">#{task.number}</span> {task.title}
           </a>
         </h3>
+        {hasMeta && (
+          <div className="flex flex-wrap items-center gap-1.5 px-(--card-spacing)">
+            {task.badge !== undefined && (
+              <Badge variant="outline">
+                {task.badge === QUESTION_MARKER && (
+                  <MessageCircleQuestionMark aria-hidden="true" data-testid="question-icon" />
+                )}
+                {task.badge}
+              </Badge>
+            )}
+            {task.level !== undefined && (
+              <Badge variant={task.level === 'High' ? 'default' : 'secondary'}>{task.level}</Badge>
+            )}
+            {task.verdict !== undefined && <Badge variant="outline">{task.verdict}</Badge>}
+            <Rating rating={task.rating} />
+          </div>
+        )}
+        {hasFoot && (
+          <div className="flex items-center justify-between gap-2 px-(--card-spacing) text-xs/4 text-muted-foreground">
+            <span className={task.waitsFor === undefined ? undefined : 'inline-flex items-center gap-1'}>
+              {task.waitsFor !== undefined && <Clock aria-hidden="true" className="size-3" />}
+              {task.waitsFor !== undefined && `czeka na #${task.waitsFor}`}
+              {task.status}
+              {task.status !== undefined && task.round !== undefined && ' · '}
+              {task.round !== undefined && roundText(task.round)}
+            </span>
+            {task.cost !== undefined && <span className="tabular-nums">{costText(task.cost)}</span>}
+          </div>
+        )}
       </Card>
     </li>
   )
