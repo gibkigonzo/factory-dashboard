@@ -108,6 +108,38 @@ describe('fetchProjectBoard', () => {
     expect(board.done.total).toBe(1)
   })
 
+  it('maps closed_at of closed issues so the latest closed come first', async () => {
+    mockGithub({
+      'issues:closed': [
+        issueItem(1, ['planned'], 'closed', { closed_at: '2026-11-01T00:00:00Z' }),
+        issueItem(2, ['planned'], 'closed', { closed_at: '2026-11-05T00:00:00Z' }),
+      ],
+    })
+    const board = await fetchProjectBoard(repo)
+    expect(board.done.tasks.map((t) => t.number)).toEqual([2, 1])
+  })
+
+  it('reads every page of closed issues, so the total counts all of them', async () => {
+    const total = 1250
+    const all = Array.from({ length: total }, (_, i) => issueItem(i + 1, ['planned'], 'closed'))
+    calls = []
+    mockIPC((_command, args) => {
+      const request = (args as { request: { path: string; query?: [string, string][] } }).request
+      const q = request.query ?? []
+      calls.push({ path: request.path, query: q })
+      if (request.path === `/repos/${repo}/issues`) {
+        const state = q.find(([k]) => k === 'state')?.[1]
+        const page = Number(q.find(([k]) => k === 'page')?.[1] ?? '1')
+        return { status: 200, body: state === 'closed' ? all.slice((page - 1) * 100, page * 100) : [] }
+      }
+      return { status: 200, body: [] }
+    })
+    const board = await fetchProjectBoard(repo)
+    expect(board.done.total).toBe(total)
+    const closedCalls = calls.filter((c) => c.query.some(([k, v]) => k === 'state' && v === 'closed'))
+    expect(closedCalls).toHaveLength(13)
+  })
+
   it('other HTTP error rejects the whole call', async () => {
     mockIPC(() => Promise.reject({ kind: 'http', message: 'Błąd GitHuba', status: 500 }))
     await expect(fetchProjectBoard(repo)).rejects.toMatchObject({ status: 500 })

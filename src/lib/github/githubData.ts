@@ -42,9 +42,9 @@ export function decode(file: ContentsFile): string {
 }
 
 /**
- * Issues and PRs of a repo in the given state, up to MAX_ISSUE_PAGES pages (the endpoint returns PRs too).
- * Closed ones come newest-updated first, so the most recently closed are within the fetched pages
- * even in a repo with more closed issues than the cap.
+ * Issues and PRs of a repo in the given state (the endpoint returns PRs too).
+ * Open ones are capped at MAX_ISSUE_PAGES pages. Closed ones are read to the last page,
+ * because their count is shown as the total of closed tasks.
  */
 export async function fetchIssues(repo: string, state: 'open' | 'closed'): Promise<IssueItem[]> {
   const all: IssueItem[] = []
@@ -55,7 +55,8 @@ export async function fetchIssues(repo: string, state: 'open' | 'closed'): Promi
           ['direction', 'desc'],
         ]
       : []
-  for (let page = 1; page <= MAX_ISSUE_PAGES; page++) {
+  const maxPages = state === 'closed' ? Infinity : MAX_ISSUE_PAGES
+  for (let page = 1; page <= maxPages; page++) {
     const items = await githubRequest<IssueItem[]>({
       method: 'GET',
       path: `/repos/${repo}/issues`,
