@@ -34,6 +34,7 @@ zones:
     - 'src/components/**' # wspólne elementy: shadcn/ui w ui/ i własne aplikacji
     - 'src/styles/**' # motyw: jedyne źródło tokenów wyglądu
     - 'design/**' # makiety: wzorzec wyglądu i decyzja właściciela
+    - 'docs/**' # wytyczne: sterują agentami taśmy
   code:
     - 'src/features/**' # ekrany i komponenty funkcji
 
@@ -44,6 +45,18 @@ zone_tests:
 # Zrzuty ekranów i makiet z design/ w tej samej przeglądarce: <ekran>@<szerokość>.png i .ref.png.
 evidence:
   screenshots: npm run screenshots
+
+# Wytyczne: taśma podaje plik planerowi i implementerowi zawsze, a recenzentom, gdy PR zmienia któryś z plików ze ścieżek.
+guidelines:
+  - path: design/guidelines.md
+    paths: ['src/components/**', 'src/features/**/*.tsx', 'src/router/**', 'src/styles/**', 'design/**']
+    about: wygląd i UI, tokeny, wspólne elementy, układ, semantyka, cele dotyku i wymiary komponentów
+  - path: docs/testing.md
+    paths: ['src/**', 'src-tauri/**', 'e2e/**']
+    about: testy TypeScriptu, e2e, Rusta i zrzuty ekranu
+  - path: docs/releases.md
+    paths: ['.github/workflows/release.yml', 'package.json', 'src-tauri/tauri.conf.json']
+    about: wersje, tagi i workflow wydania
 
 reviewers:
   extra: [accessibility-web, ux-visual]
