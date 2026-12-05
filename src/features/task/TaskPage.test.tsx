@@ -1,0 +1,135 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
+import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { afterEach, describe, expect, it } from 'vitest'
+import { TaskPage } from './TaskPage'
+
+const REPO = 'wlasciciel/app'
+const BODY = '## Cel\nCel zadania\n\n## Kryteria akceptacji\n- [ ] Pierwsze\n- [ ] Drugie\n\n## Poza zakresem\n- Nie to'
+const bot = (id: number, body: string) => ({ id, body, user: { login: 'github-actions[bot]' } })
+
+interface Scenario {
+  issue?: unknown
+  pulls?: unknown[]
+  comments?: Record<string, unknown[]>
+  failFirst?: boolean
+  pending?: boolean
+}
+
+function mockGithub({ issue, pulls = [], comments = {}, failFirst = false, pending = false }: Scenario) {
+  let failed = false
+  mockIPC((_command, args) => {
+    const { path } = (args as { request: { path: string } }).request
+    if (pending) return new Promise(() => undefined)
+    if (failFirst && !failed) {
+      failed = true
+      return Promise.reject({ kind: 'network', message: 'Brak sieci' })
+    }
+    if (path === `/repos/${REPO}/issues/5` && issue !== undefined) return { status: 200, body: issue }
+    if (path === `/repos/${REPO}/pulls`) return { status: 200, body: pulls }
+    const list = comments[path.split('/').at(-2) ?? '']
+    if (path.endsWith('/comments')) return { status: 200, body: list ?? [] }
+    return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
+  })
+}
+
+function renderTask() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter initialEntries={['/projects/wlasciciel/app/tasks/5']}>
+        <Routes>
+          <Route path="/projects/:owner/:repo" element={<p>Tablica</p>} />
+          <Route path="/projects/:owner/:repo/tasks/:number" element={<TaskPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
+
+const issue = { number: 5, state: 'open', title: 'Tytuł zadania', body: BODY, labels: [] }
+const pull = { number: 21, head: { ref: 'factory/5-tytul' } }
+
+describe('TaskPage', () => {
+  afterEach(() => {
+    cleanup()
+    clearMocks()
+  })
+
+  it('shows the title and the back link', async () => {
+    mockGithub({ issue })
+    renderTask()
+    expect(await screen.findByRole('heading', { level: 1, name: '#5 Tytuł zadania' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'app' }).getAttribute('href')).toBe('/projects/wlasciciel/app')
+  })
+
+  it('shows a loading status first', () => {
+    mockGithub({ pending: true })
+    renderTask()
+    expect(screen.getByRole('status').textContent).toBe('Wczytuję zadanie…')
+    expect(screen.queryByRole('heading', { name: 'Spec' })).toBeNull()
+  })
+
+  it('shows the spec card', async () => {
+    mockGithub({ issue })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Spec' })
+    expect(screen.getByText('Cel zadania')).toBeTruthy()
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Pierwsze', 'Drugie'])
+    expect(screen.queryByText('Nie to')).toBeNull()
+  })
+
+  it('links the PR, screenshots and run log', async () => {
+    mockGithub({
+      issue,
+      pulls: [pull],
+      comments: {
+        '21': [bot(8, '<!-- factory:screenshots -->'), bot(9, `https://github.com/${REPO}/actions/runs/77`)],
+      },
+    })
+    renderTask()
+    expect((await screen.findByRole('link', { name: '#21' })).getAttribute('href')).toBe(
+      `https://github.com/${REPO}/pull/21`,
+    )
+    expect(screen.queryByRole('link', { name: 'Issue na GitHubie' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Zrzuty ekranu' }).getAttribute('href')).toBe(
+      `https://github.com/${REPO}/pull/21#issuecomment-8`,
+    )
+    expect(screen.getByRole('link', { name: 'Log przebiegu' }).getAttribute('href')).toBe(
+      `https://github.com/${REPO}/actions/runs/77`,
+    )
+  })
+
+  it('links the issue when there is no PR', async () => {
+    mockGithub({ issue })
+    renderTask()
+    expect((await screen.findByRole('link', { name: 'Issue na GitHubie' })).getAttribute('href')).toBe(
+      `https://github.com/${REPO}/issues/5`,
+    )
+    expect(screen.queryByText('PR')).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Zrzuty ekranu' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
+  })
+
+  it('missing data and network error', async () => {
+    mockGithub({ issue: { ...issue, body: 'Bez sekcji' } })
+    renderTask()
+    expect(await screen.findByText('Issue nie ma celu ani kryteriów akceptacji.')).toBeTruthy()
+    cleanup()
+
+    mockGithub({})
+    renderTask()
+    expect(await screen.findByRole('heading', { name: 'Nie ma takiego zadania' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Spec' })).toBeNull()
+    cleanup()
+
+    mockGithub({ issue, failFirst: true })
+    renderTask()
+    const alert = await screen.findByRole('alert')
+    expect(alert).toBeTruthy()
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Spróbuj ponownie' }))
+    expect(await screen.findByRole('heading', { level: 1, name: '#5 Tytuł zadania' })).toBeTruthy()
+  })
+})
