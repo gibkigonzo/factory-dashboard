@@ -37,6 +37,7 @@ zones:
     - 'docs/**' # wytyczne: sterują agentami taśmy
   code:
     - 'src/features/**' # ekrany i komponenty funkcji
+    - 'src/lib/**' # logika i dane: odczyt formatów fabryki i klient GitHuba nad komendą Rusta, z testami
 
 # E2E sprawdza ekrany funkcji, choć leży poza ich katalogami.
 zone_tests:
