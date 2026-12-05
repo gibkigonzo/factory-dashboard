@@ -2,7 +2,7 @@ import { BOARD_COLUMNS, boardColumn, type BoardColumnId } from './board'
 import { lineStatus, type LineIssue, type LineStatus } from './card'
 import { parseUsage } from './costs'
 import { parseTasks, taskNumberFromBranch } from './tasks'
-import { parseVerdicts, type PrComment, type Rating } from './verdicts'
+import { currentVerdict, type PrComment, type Rating } from './verdicts'
 
 /** How many most recently closed tasks the "Zrobione" column shows. */
 export const DONE_LIMIT = 5
@@ -69,9 +69,8 @@ function taskUrl(repo: string, number: number): string {
 }
 
 function prDetails(repo: string, pr: BoardPr): Partial<BoardTask> {
-  const owner = repo.split('/')[0] ?? ''
   const ref = { repo, number: pr.number }
-  const current = parseVerdicts(ref, owner, pr.comments).value.current
+  const current = currentVerdict(repo, pr.number, pr.comments)
   const usage = parseUsage(ref, { body: pr.body ?? '', user: { login: pr.author } }, pr.comments).value
   const details: Partial<BoardTask> = {}
   if (current) {
@@ -100,11 +99,10 @@ export function projectBoard(input: ProjectBoardInput): ProjectBoard {
     const issue = open.get(task.number)
     if (!issue) continue
     const pr = input.prs.find((p) => taskNumberFromBranch(p.branch) === task.number)
-    const verdict = pr ? parseVerdicts({ repo, number: pr.number }, repo.split('/')[0] ?? '', pr.comments) : null
     const column = boardColumn({
       state: issue.state,
       labels: task.labels,
-      pr: pr ? { open: true, verdict: verdict?.value.current?.action ?? null } : null,
+      pr: pr ? { open: true, verdict: currentVerdict(repo, pr.number, pr.comments)?.action ?? null } : null,
     })
     byColumn.get(column)?.push({
       number: issue.number,

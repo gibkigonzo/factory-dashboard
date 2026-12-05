@@ -9,6 +9,7 @@ import {
   fetchIssues,
   fetchPrComments,
   getOrNull,
+  withoutPulls,
   type ContentsFile,
 } from './githubData'
 
@@ -56,16 +57,14 @@ async function fetchCard(repo: RepoItem, version: string | null): Promise<Projec
     getOrNull<ContentsFile>(`/repos/${name}/contents/journal.json`, [['ref', 'factory-journal']]),
   ])
   const prs = await Promise.all(pulls.map((pr) => fetchPr(name, pr)))
-  const cardIssues: CardIssue[] = issues
-    .filter((i) => i.pull_request === undefined)
-    .map((i) => ({
-      number: i.number,
-      state: i.state,
-      labels: i.labels,
-      title: i.title,
-      body: i.body,
-      updatedAt: i.updated_at,
-    }))
+  const cardIssues: CardIssue[] = withoutPulls(issues).map((i) => ({
+    number: i.number,
+    state: i.state,
+    labels: i.labels,
+    title: i.title,
+    body: i.body,
+    updatedAt: i.updated_at,
+  }))
   const journal = parseJournal(name, journalFile ? decode(journalFile) : null).value
   return projectCard({ repo: name, version, pushedAt: repo.pushed_at, issues: cardIssues, prs, journal })
 }

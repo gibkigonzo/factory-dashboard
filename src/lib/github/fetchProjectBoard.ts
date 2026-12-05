@@ -1,6 +1,6 @@
 import { taskNumberFromBranch } from '../factory/tasks'
 import { projectBoard, type BoardIssue, type BoardPr, type ProjectBoard } from '../factory/boardModel'
-import { PER_PAGE, fetchIssues, fetchPrComments, type IssueItem } from './githubData'
+import { PER_PAGE, fetchIssues, fetchPrComments, withoutPulls, type IssueItem } from './githubData'
 import { githubRequest } from './request'
 
 interface PullItem {
@@ -11,16 +11,14 @@ interface PullItem {
 }
 
 function toBoardIssues(items: IssueItem[]): BoardIssue[] {
-  return items
-    .filter((i) => i.pull_request === undefined)
-    .map((i) => ({
-      number: i.number,
-      state: i.state,
-      labels: i.labels,
-      title: i.title,
-      body: i.body,
-      closedAt: i.closed_at ?? null,
-    }))
+  return withoutPulls(items).map((i) => ({
+    number: i.number,
+    state: i.state,
+    labels: i.labels,
+    title: i.title,
+    body: i.body,
+    closedAt: i.closed_at ?? null,
+  }))
 }
 
 async function fetchBoardPr(repo: string, pr: PullItem): Promise<BoardPr> {

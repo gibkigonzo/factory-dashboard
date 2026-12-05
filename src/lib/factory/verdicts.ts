@@ -36,6 +36,11 @@ function rate(comment: PrComment, owner: string, pr: PrRef, problems: Problem[])
   return 'none'
 }
 
+/** Current shadow verdict of a PR; the repo owner is the one whose reactions rate it. */
+export function currentVerdict(repo: string, number: number, comments: PrComment[]): ShadowVerdict | null {
+  return parseVerdicts({ repo, number }, repo.split('/')[0] ?? '', comments).value.current
+}
+
 export function parseVerdicts(
   pr: PrRef,
   owner: string,
