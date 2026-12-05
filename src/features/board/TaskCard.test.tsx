@@ -58,6 +58,14 @@ describe('TaskCard', () => {
     expect(screen.getByText('czeka na plan · runda 2 z 3')).toBeTruthy()
   })
 
+  it('question badge has an icon, other badges do not', () => {
+    render(<TaskCard task={{ ...task, badge: 'Pytanie do Ciebie' }} />)
+    expect(screen.getByTestId('question-icon')).toBeTruthy()
+    cleanup()
+    render(<TaskCard task={{ ...task, badge: 'spec' }} />)
+    expect(screen.queryByTestId('question-icon')).toBeNull()
+  })
+
   it('done task has number and link too', () => {
     render(<TaskCard task={{ number: 8, title: 'Zrobione', url: 'https://github.com/wlasciciel/alpha/issues/8' }} />)
     expect(screen.getByRole('link', { name: '#8 Zrobione' }).getAttribute('href')).toBe(

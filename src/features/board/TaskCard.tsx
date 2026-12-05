@@ -1,4 +1,5 @@
-import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { QUESTION_MARKER } from '@/lib/factory/board'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
@@ -41,7 +42,14 @@ export function TaskCard({ task }: { task: BoardTask }) {
         </h3>
         {hasMeta && (
           <div className="flex flex-wrap items-center gap-1.5 px-(--card-spacing)">
-            {task.badge !== undefined && <Badge variant="outline">{task.badge}</Badge>}
+            {task.badge !== undefined && (
+              <Badge variant="outline">
+                {task.badge === QUESTION_MARKER && (
+                  <MessageCircleQuestionMark aria-hidden="true" data-testid="question-icon" />
+                )}
+                {task.badge}
+              </Badge>
+            )}
             {task.level !== undefined && (
               <Badge variant={task.level === 'High' ? 'default' : 'secondary'}>{task.level}</Badge>
             )}
