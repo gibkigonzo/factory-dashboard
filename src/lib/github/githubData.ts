@@ -12,6 +12,7 @@ export interface IssueItem {
   title: string
   body: string | null
   updated_at: string
+  created_at?: string
   closed_at?: string | null
   labels: { name: string }[]
   pull_request?: unknown

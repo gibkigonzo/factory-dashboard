@@ -24,6 +24,8 @@ const JOURNAL_VERDICTS: Record<string, string> = {
 
 export interface BoardIssue extends LineIssue {
   title: string
+  /** When the issue was created; `null` or missing when unknown. */
+  createdAt?: string | null
   /** When the issue was closed; `null` or missing for open ones. */
   closedAt?: string | null
 }
@@ -47,6 +49,8 @@ export interface ProjectBoardInput {
   prs: BoardPr[]
   /** Journal of the project; gives the details of closed tasks. */
   journal?: Journal
+  /** Current time, for the age of new tasks; defaults to now. */
+  now?: Date
 }
 
 export interface BoardTask {
@@ -57,6 +61,8 @@ export interface BoardTask {
   badge?: string
   /** What the task waits for, e.g. "czeka na plan". */
   status?: string
+  /** Number of the open task this one waits for (queued tasks). */
+  waitsFor?: number
   level?: string
   verdict?: string
   rating?: Rating
@@ -85,6 +91,23 @@ function taskUrl(repo: string, number: number): string {
 const COLUMN_STATUS: Partial<Record<BoardColumnId, string>> = {
   ready: 'czeka na plan',
   'needs-approval': 'czeka na Twoją zgodę',
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** "od 3 dni" for a task created at least a day ago; `undefined` otherwise. */
+export function ageText(createdAt: string | null | undefined, now: Date): string | undefined {
+  const created = new Date(createdAt ?? '').getTime()
+  if (Number.isNaN(created)) return undefined
+  const days = Math.floor((now.getTime() - created) / DAY_MS)
+  if (days < 1) return undefined
+  return days === 1 ? 'od 1 dnia' : `od ${days} dni`
+}
+
+/** Number from the "Zależy od: #N" line of a spec; `null` when there is none. */
+export function dependencyNumber(body: string | null): number | null {
+  const match = body === null ? null : /^(?:#{1,6}\s*)?Zależy od:?\s*#(\d+)/im.exec(body)
+  return match ? Number(match[1]) : null
 }
 
 function openDetails(labels: string[], column: BoardColumnId): Partial<BoardTask> {
@@ -136,6 +159,7 @@ function closedTime(issue: BoardIssue): number {
 /** Builds the board of one project from already fetched data; no requests here. */
 export function projectBoard(input: ProjectBoardInput): ProjectBoard {
   const { repo } = input
+  const now = input.now ?? new Date()
   const byColumn = new Map<BoardColumnId, BoardTask[]>(BOARD_COLUMNS.map((c) => [c.id, []]))
 
   const open = new Map(input.openIssues.map((issue) => [issue.number, issue]))
@@ -148,11 +172,15 @@ export function projectBoard(input: ProjectBoardInput): ProjectBoard {
       labels: task.labels,
       pr: pr ? { open: true, verdict: currentVerdict(repo, pr.number, pr.comments)?.action ?? null } : null,
     })
+    const dependency = column === 'queued' ? dependencyNumber(issue.body) : null
+    const age = column === 'new' ? ageText(issue.createdAt, now) : undefined
     byColumn.get(column)?.push({
       number: issue.number,
       title: issue.title,
       url: taskUrl(repo, issue.number),
+      ...(age !== undefined ? { status: age } : {}),
       ...openDetails(task.labels, column),
+      ...(dependency !== null && open.has(dependency) ? { waitsFor: dependency } : {}),
       ...(pr ? prDetails(repo, pr) : {}),
     })
   }

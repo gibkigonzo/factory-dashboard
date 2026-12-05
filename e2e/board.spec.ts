@@ -85,6 +85,12 @@ test.describe('desktop', () => {
     await expect(card.getByText('$1,08')).toBeVisible()
   })
 
+  test('queued card shows the task it waits for', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    const card = page.getByRole('listitem').filter({ hasText: 'Wykres wydatków w roku' })
+    await expect(card.getByText('czeka na #38')).toBeVisible()
+  })
+
   test('done column links to closed issues', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet')
     const done = page.getByRole('region', { name: 'Zrobione', exact: true })

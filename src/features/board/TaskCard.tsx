@@ -1,4 +1,4 @@
-import { MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Clock, MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { QUESTION_MARKER } from '@/lib/factory/board'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -26,7 +26,8 @@ function Rating({ rating }: { rating: BoardTask['rating'] }) {
 export function TaskCard({ task }: { task: BoardTask }) {
   const hasMeta =
     task.badge !== undefined || task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
-  const hasFoot = task.status !== undefined || task.round !== undefined || task.cost !== undefined
+  const hasFoot =
+    task.status !== undefined || task.waitsFor !== undefined || task.round !== undefined || task.cost !== undefined
   return (
     <li>
       <Card size="sm" className="relative">
@@ -59,7 +60,9 @@ export function TaskCard({ task }: { task: BoardTask }) {
         )}
         {hasFoot && (
           <div className="flex items-center justify-between gap-2 px-(--card-spacing) text-xs/4 text-muted-foreground">
-            <span>
+            <span className={task.waitsFor === undefined ? undefined : 'inline-flex items-center gap-1'}>
+              {task.waitsFor !== undefined && <Clock aria-hidden="true" className="size-3" />}
+              {task.waitsFor !== undefined && `czeka na #${task.waitsFor}`}
               {task.status}
               {task.status !== undefined && task.round !== undefined && ' · '}
               {task.round !== undefined && roundText(task.round)}

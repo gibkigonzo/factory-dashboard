@@ -66,6 +66,11 @@ describe('TaskCard', () => {
     expect(screen.queryByTestId('question-icon')).toBeNull()
   })
 
+  it('queued task shows what it waits for', () => {
+    render(<TaskCard task={{ ...task, waitsFor: 38 }} />)
+    expect(screen.getByText('czeka na #38')).toBeTruthy()
+  })
+
   it('done task has number and link too', () => {
     render(<TaskCard task={{ number: 8, title: 'Zrobione', url: 'https://github.com/wlasciciel/alpha/issues/8' }} />)
     expect(screen.getByRole('link', { name: '#8 Zrobione' }).getAttribute('href')).toBe(

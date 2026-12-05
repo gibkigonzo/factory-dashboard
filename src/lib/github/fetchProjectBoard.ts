@@ -27,6 +27,7 @@ function toBoardIssues(items: IssueItem[]): BoardIssue[] {
     labels: i.labels,
     title: i.title,
     body: i.body,
+    createdAt: i.created_at ?? null,
     closedAt: i.closed_at ?? null,
   }))
 }

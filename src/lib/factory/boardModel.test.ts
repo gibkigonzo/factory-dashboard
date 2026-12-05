@@ -244,6 +244,35 @@ describe('projectBoard', () => {
     expect(Object.keys(model.done.tasks[0] ?? {}).sort()).toEqual(['number', 'title', 'url'])
   })
 
+  it('new task shows its age in days from created_at', () => {
+    const now = new Date('2026-12-05T12:00:00Z')
+    const model = board({
+      now,
+      openIssues: [
+        issue(1, ['idea'], { createdAt: '2026-12-02T08:00:00Z' }),
+        issue(2, ['idea'], { createdAt: '2026-12-04T08:00:00Z' }),
+        issue(3, ['idea'], { createdAt: '2026-12-05T08:00:00Z' }),
+        issue(4, ['idea']),
+      ],
+    })
+    expect(model.columns.find((c) => c.id === 'new')?.tasks.map((t) => t.status)).toEqual([
+      'od 3 dni',
+      'od 1 dnia',
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('queued task waits for an open task from "Zależy od"', () => {
+    const body = '## Projekt: a/b\n\n## Zależy od: #38\n'
+    const model = board({
+      openIssues: [issue(42, ['queued'], { body }), issue(38, ['queued', 'planned'])],
+    })
+    expect(model.columns.find((c) => c.id === 'queued')?.tasks.find((t) => t.number === 42)?.waitsFor).toBe(38)
+    const done = board({ openIssues: [issue(42, ['queued'], { body })] })
+    expect(done.columns.find((c) => c.id === 'queued')?.tasks[0]?.waitsFor).toBeUndefined()
+  })
+
   it('line status from lineStatus', () => {
     const stopped = issue(30, ['factory:stopped'], { title: 'Stop: przegląd' })
     expect(board({ openIssues: [stopped] }).line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd' })
