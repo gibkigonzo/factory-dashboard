@@ -63,7 +63,7 @@
   font-weight: 500;
 }
 
-/* Karta zadania (Card sm): numer i tytuł, plakietki ryzyka i werdyktu, runda albo powód oraz koszt. */
+/* Karta zadania (Card sm): numer i tytuł, plakietka poziomu ryzyka, runda albo powód oraz koszt. */
 .task-title {
   font-weight: 500;
 }
@@ -78,12 +78,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.375rem;
-}
-
-.rating {
-  display: inline-flex;
-  align-items: center;
-  color: var(--muted-foreground);
 }
 
 .task-foot {
