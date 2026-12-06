@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { StateCard } from '@/components/StateCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Card, CardHeader, CardTitle } from '@/components/ui/card'
 
 /** Przykład każdego wspólnego elementu z wariantami. Nowy element albo wariant dopisujesz tutaj. */
 export function PatternsPage() {
@@ -88,6 +89,27 @@ export function PatternsPage() {
           <StateCard icon={TriangleAlert} tone="destructive" title="Stan błędu" description="Opis błędu pod tytułem.">
             <Button type="button">Spróbuj ponownie</Button>
           </StateCard>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="card">
+        <h2 className="text-lg font-medium">Card</h2>
+        <div className="flex flex-col gap-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Domyślna</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card tone="emphasis">
+            <CardHeader>
+              <CardTitle>Obrys wyróżniony (tone=emphasis)</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card tone="destructive">
+            <CardHeader>
+              <CardTitle>Obrys błędu (tone=destructive)</CardTitle>
+            </CardHeader>
+          </Card>
         </div>
       </section>
 

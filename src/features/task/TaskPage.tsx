@@ -4,7 +4,10 @@ import { PageHeader } from '@/components/PageHeader'
 import { StateCard } from '@/components/StateCard'
 import { Button } from '@/components/ui/button'
 import { useTask } from '@/lib/github/useTask'
+import { AttentionBadge } from './AttentionBadge'
+import { BlockedCard } from './BlockedCard'
 import { PlanCard } from './PlanCard'
+import { QuestionCard } from './QuestionCard'
 import { RiskCard } from './RiskCard'
 import { SpecCard } from './SpecCard'
 import { TaskFactsCard } from './TaskFactsCard'
@@ -58,12 +61,17 @@ export function TaskPage() {
   }
   return (
     <>
-      <PageHeader title={`#${data.number} ${data.title}`} back={back} />
+      <PageHeader title={`#${data.number} ${data.title}`} back={back} status={<AttentionBadge task={data} />} />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
-        <aside aria-label="Zadanie" className="flex flex-col gap-4 lg:sticky lg:top-8 lg:order-1">
+        <aside
+          aria-label="Zadanie"
+          className={`flex flex-col gap-4 lg:sticky lg:top-8 lg:order-1${data.attention?.kind === 'question' ? ' order-2' : ''}`}
+        >
           <TaskFactsCard task={data} />
         </aside>
         <div className="flex flex-col gap-4">
+          {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}
+          {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
           <RiskCard risk={data.risk} />
           <PlanCard plan={data.plan} />
           <SpecCard spec={data.spec} />

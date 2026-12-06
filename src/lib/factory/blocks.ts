@@ -1,4 +1,5 @@
 import type { Parsed, Problem } from './problems'
+import type { PrComment } from './verdicts'
 
 export interface PrRef {
   repo: string
@@ -14,6 +15,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export const TRUSTED_AUTHORS: readonly string[] = ['github-actions[bot]']
+
+/** Comments written by a trusted author, newest first. */
+export function trustedComments(comments: PrComment[]): PrComment[] {
+  return comments.filter((c) => TRUSTED_AUTHORS.includes(c.user.login)).sort((a, b) => b.id - a.id)
+}
 
 /**
  * Reads all `<!-- factory:<name> <JSON> -->` blocks from a text.

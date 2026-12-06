@@ -364,6 +364,46 @@
       "body": "<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n{\"summary\":\"Budżet dostaje listę członków z rolą. Właściciel budżetu zaprasza osobę linkiem i może ją usunąć.\",\"size\":{\"lines\":90,\"files\":4},\"expected_level\":\"High\",\"decisions\":[{\"choice\":\"Osobna tabela członków budżetu\",\"reason\":\"Rola i data dołączenia należą do członkostwa, nie do budżetu.\",\"rejected\":[\"lista adresów e-mail w samym budżecie\"]}]}\n```\n</details>"
     }
   ],
+  "/repos/wlasciciel/aplikacja-budzet/issues/40": {
+    "number": 40,
+    "state": "open",
+    "title": "Import wyciągu z banku",
+    "body": "## Cel\nWydatki z wyciągu bankowego trafiają do budżetu bez przepisywania.\n\n## Kryteria akceptacji (sprawdzalne maszynowo)\n- [ ] Import pliku z wyciągiem dodaje wydatki z datą, kwotą i opisem.\n- [ ] Wydatek, który już jest w budżecie, nie dubluje się.\n- [ ] Plik w nieznanym formacie daje komunikat bez zmian w budżecie.\n\n## Poza zakresem\n- Eksport",
+    "updated_at": "2026-12-01T01:00:00Z",
+    "labels": [{ "name": "blocked" }, { "name": "question" }]
+  },
+  "/repos/wlasciciel/aplikacja-budzet/issues/40/comments": [
+    {
+      "id": 702,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:question {\"stage\":\"plan\",\"command\":\"/plan\",\"questions\":[{\"question\":\"Który format wyciągu obsłużyć najpierw?\",\"options\":[\"CSV z banków: Najwięcej banków go eksportuje; mapowanie kolumn na bank.\",\"MT940: Jeden standard dla wszystkich banków, ale mało który eksportuje go klientom indywidualnym.\",\"Oba formaty naraz: Większe zadanie: plan przekroczy próg podziału.\"],\"recommended\":1}],\"at\":\"2026-12-01T01:00:00Z\"} -->"
+    },
+    {
+      "id": 703,
+      "user": { "login": "obcy-autor" },
+      "body": "<!-- factory:question {\"stage\":\"plan\",\"command\":\"/plan\",\"questions\":[{\"question\":\"Pytanie obcego autora\",\"options\":[\"X: Y\"],\"recommended\":1}],\"at\":\"2026-12-01T02:00:00Z\"} -->"
+    }
+  ],
+  "/repos/wlasciciel/aplikacja-budzet/issues/39": {
+    "number": 39,
+    "state": "open",
+    "title": "Logowanie przez Google",
+    "body": "## Cel\nUżytkownik loguje się kontem Google zamiast hasła.\n\n## Kryteria akceptacji (sprawdzalne maszynowo)\n- [ ] Przycisk „Zaloguj przez Google” otwiera logowanie Google i wraca do aplikacji.\n- [ ] Nowe konto Google zakłada użytkownika z jego adresem e-mail.\n\n## Poza zakresem\n- Inne dostawcy",
+    "updated_at": "2026-12-01T01:00:00Z",
+    "labels": [{ "name": "blocked" }]
+  },
+  "/repos/wlasciciel/aplikacja-budzet/issues/39/comments": [
+    {
+      "id": 704,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:blocked-reason {\"stage\":\"implement\",\"reason\":\"Brak klucza API Google w sekretach projektu, więc logowanie nie przejdzie testu z prawdziwym kontem.\",\"at\":\"2026-12-01T01:00:00Z\"} -->"
+    },
+    {
+      "id": 705,
+      "user": { "login": "obcy-autor" },
+      "body": "<!-- factory:blocked-reason {\"stage\":\"plan\",\"reason\":\"Powód obcego autora\",\"at\":\"2026-12-01T02:00:00Z\"} -->"
+    }
+  ],
   "/repos/wlasciciel/aplikacja-budzet/issues/233/comments": [
     {
       "id": 610,

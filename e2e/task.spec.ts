@@ -35,6 +35,26 @@ test.describe('task screen', () => {
     await expect(page.getByText('Tekst obcego autora')).toHaveCount(0)
   })
 
+  test('task with a question', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/40')
+    await expect(page.getByText('Pytanie do Ciebie')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Który format wyciągu obsłużyć najpierw?' })).toBeVisible()
+    await expect(page.getByText('MT940', { exact: true })).toBeVisible()
+    await expect(page.getByText('Najwięcej banków go eksportuje; mapowanie kolumn na bank.')).toBeVisible()
+    await expect(page.getByText('rekomendacja')).toHaveCount(1)
+    await expect(page.getByRole('button', { name: /Wybierz|Inna odpowiedź/ })).toHaveCount(0)
+    await expect(page.getByText('Pytanie obcego autora')).toHaveCount(0)
+  })
+
+  test('blocked task', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/39')
+    await expect(page.getByText('Zablokowane', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Implementer nie dokończył zadania' })).toBeVisible()
+    await expect(page.getByText('Brak klucza API Google w sekretach projektu', { exact: false })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Wznów zadanie|Odrzuć/ })).toHaveCount(0)
+    await expect(page.getByText('Powód obcego autora')).toHaveCount(0)
+  })
+
   test('shows the PR link', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
     await expect(page.getByRole('link', { name: '#233' })).toHaveAttribute(
