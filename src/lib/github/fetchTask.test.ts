@@ -38,6 +38,7 @@ describe('fetchTask', () => {
       title: 'Tytuł',
       issueUrl: `https://github.com/${REPO}/issues/5`,
       spec: { goal: 'Cel zadania', criteria: [] },
+      plan: null,
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
       runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
@@ -59,6 +60,23 @@ describe('fetchTask', () => {
     expect(await fetchTask(REPO, 5)).toBeNull()
     mockGithub({ [`/repos/${REPO}/issues/5`]: { ...issue, pull_request: {} }, [`/repos/${REPO}/pulls`]: [] })
     expect(await fetchTask(REPO, 5)).toBeNull()
+  })
+
+  it('reads the plan from issue comments', async () => {
+    const plan = { summary: 'Plan', size: { lines: 10, files: 2 }, expected_level: 'Low', decisions: [] }
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [],
+      [`/repos/${REPO}/issues/5/comments`]: [
+        bot(3, '<!-- factory:plan -->\n```json\n' + JSON.stringify(plan) + '\n```'),
+      ],
+    })
+    expect((await fetchTask(REPO, 5))?.plan).toEqual({
+      summary: 'Plan',
+      size: { lines: 10, files: 2 },
+      level: 'Low',
+      decisions: [],
+    })
   })
 
   it('rejects on a network error', async () => {

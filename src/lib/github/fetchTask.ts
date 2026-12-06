@@ -1,3 +1,4 @@
+import { parsePlan, type Plan } from '../factory/plan'
 import { taskNumberFromBranch } from '../factory/tasks'
 import { parseSpec, runLogUrl, screenshotsUrl, type Spec } from '../factory/taskDetails'
 import { PER_PAGE, fetchPrComments, getOrNull, type IssueItem } from './githubData'
@@ -13,6 +14,7 @@ export interface TaskDetails {
   title: string
   issueUrl: string
   spec: Spec
+  plan: Plan | null
   pr: { number: number; url: string } | null
   screenshotsUrl: string | null
   runLogUrl: string | null
@@ -39,6 +41,7 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     title: issue.title,
     issueUrl: `https://github.com/${repo}/issues/${number}`,
     spec: parseSpec(issue.body),
+    plan: parsePlan(issueComments),
     pr: pull ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}` } : null,
     screenshotsUrl: pull ? screenshotsUrl(repo, pull.number, prComments) : null,
     runLogUrl: runLogUrl(repo, [...issueComments, ...prComments]),

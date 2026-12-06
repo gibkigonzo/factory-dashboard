@@ -52,6 +52,22 @@ function renderTask() {
 const issue = { number: 5, state: 'open', title: 'Tytuł zadania', body: BODY, labels: [] }
 const pull = { number: 21, head: { ref: 'factory/5-tytul' } }
 
+const planDecisions = [{ choice: 'Wybór A', reason: 'Powód A', rejected: ['Opcja B', 'Opcja C'] }]
+
+const planComment = (id: number, login = 'github-actions[bot]', decisions: unknown[] = planDecisions) => ({
+  id,
+  user: { login },
+  body:
+    '<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n' +
+    JSON.stringify({
+      summary: 'Podsumowanie planu',
+      size: { lines: 90, files: 4 },
+      expected_level: 'High',
+      decisions,
+    }) +
+    '\n```\n</details>',
+})
+
 describe('TaskPage', () => {
   afterEach(() => {
     cleanup()
@@ -111,6 +127,39 @@ describe('TaskPage', () => {
     expect(screen.queryByText('PR')).toBeNull()
     expect(screen.queryByRole('link', { name: 'Zrzuty ekranu' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
+  })
+
+  it('shows the plan card', async () => {
+    mockGithub({ issue, comments: { '5': [planComment(4)] } })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Plan' })
+    expect(screen.getByText('Podsumowanie planu')).toBeTruthy()
+    expect(screen.getByText('Szacunek: 90 linii, 4 pliki · prognoza High')).toBeTruthy()
+    expect(screen.getByText('Decyzje')).toBeTruthy()
+    expect(screen.getByText('Wybór A')).toBeTruthy()
+    expect(screen.getByText('Powód A')).toBeTruthy()
+    expect(screen.getByText('Odrzucone: Opcja B; Opcja C')).toBeTruthy()
+  })
+
+  it('hides the decisions section when the plan has none', async () => {
+    mockGithub({ issue, comments: { '5': [planComment(4, 'github-actions[bot]', [])] } })
+    renderTask()
+    expect(await screen.findByText('Podsumowanie planu')).toBeTruthy()
+    expect(screen.queryByText('Decyzje')).toBeNull()
+    expect(screen.queryByText(/Odrzucone/)).toBeNull()
+  })
+
+  it('shows the no-plan message', async () => {
+    mockGithub({ issue })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Plan' })
+    expect(screen.getByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
+    expect(screen.queryByText('Decyzje')).toBeNull()
+    cleanup()
+
+    mockGithub({ issue, comments: { '5': [planComment(4, 'obcy')] } })
+    renderTask()
+    expect(await screen.findByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
   })
 
   it('missing data and network error', async () => {

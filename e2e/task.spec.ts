@@ -15,6 +15,13 @@ test.describe('task screen', () => {
     await expect(page.getByText('Członek widzi i dodaje wydatki wspólnego budżetu.')).toBeVisible()
   })
 
+  test('plan card', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
+    await expect(page.getByRole('heading', { name: 'Plan' })).toBeVisible()
+    await expect(page.getByText('Szacunek: 90 linii, 4 pliki · prognoza High')).toBeVisible()
+    await expect(page.getByText('Odrzucone: lista adresów e-mail w samym budżecie')).toBeVisible()
+  })
+
   test('shows the PR link', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
     await expect(page.getByRole('link', { name: '#233' })).toHaveAttribute(
