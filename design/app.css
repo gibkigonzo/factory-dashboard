@@ -239,7 +239,7 @@ svg {
   background: color-mix(in oklch, var(--muted) 50%, transparent);
 }
 
-/* Badge: 20 px, `caption-medium`. Domyślny (primary) dla High, drugorzędny dla Low, obrys dla stanów i werdyktów,
+/* Badge: 20 px, `caption-medium`. Domyślny (primary) dla High, drugorzędny dla Low, obrys dla Medium i stanów,
    destructive tylko dla zatrzymanej taśmy i błędów: tekst na 10% własnego koloru, zawsze ze słowem. */
 .badge {
   display: inline-flex;

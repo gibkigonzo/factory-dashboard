@@ -1,4 +1,4 @@
-/* Wspólny układ makiet ekranu zadania: task.html (PR z werdyktem), task-question.html (pytanie taśmy) i
+/* Wspólny układ makiet ekranu zadania: task.html (PR czeka na decyzję), task-question.html (pytanie taśmy) i
    task-blocked.html (zadanie zablokowane). */
 
 .task-badges {
@@ -31,17 +31,7 @@
   color: var(--muted-foreground);
 }
 
-/* Decyzja właściciela: ocena werdyktu (Zgoda, Niezgoda) i akcje. */
-.verdict-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.verdict-buttons .button {
-  height: 2.75rem;
-}
-
+/* Decyzja właściciela: akcje przy PR. */
 .actions {
   display: flex;
   flex-direction: column;
@@ -208,7 +198,4 @@
     order: 1;
   }
 
-  .verdict-buttons .button {
-    height: 2rem;
-  }
 }

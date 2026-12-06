@@ -67,17 +67,6 @@
   color: var(--foreground);
 }
 
-.gate-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-weight: 500;
-}
-
-.gate-head .muted {
-  font-weight: 400;
-}
-
 /* Stan pusty i błąd: wyśrodkowana karta z ikoną, opisem i akcją. */
 .state {
   align-items: center;
