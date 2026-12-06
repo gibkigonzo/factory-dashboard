@@ -244,6 +244,24 @@ describe('TaskPage', () => {
     expect(rows[3]!.querySelectorAll('p')).toHaveLength(0)
   })
 
+  it('header shows the risk badge only when the task has an assessment', async () => {
+    mockGithub({ issue, pulls: [pull], comments: { '21': [riskComment(7)] } })
+    renderTask()
+    const title = await screen.findByRole('heading', { level: 1 })
+    await screen.findByText('Najważniejszy powód: Strefa security')
+    const header = title.closest('header') as HTMLElement
+    expect(within(header).getByText('High').getAttribute('data-variant')).toBe('default')
+    cleanup()
+
+    mockGithub({ issue })
+    renderTask()
+    const plainTitle = await screen.findByRole('heading', { level: 1 })
+    await screen.findByText('Zadanie nie ma jeszcze oceny ryzyka.')
+    const plainHeader = plainTitle.closest('header') as HTMLElement
+    expect(within(plainHeader).queryByText('High')).toBeNull()
+    expect(within(plainHeader).queryByText('Low')).toBeNull()
+  })
+
   it('risk card without assessment shows a message', async () => {
     mockGithub({ issue })
     renderTask()

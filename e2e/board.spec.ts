@@ -96,6 +96,15 @@ test.describe('desktop', () => {
     await expect(page.getByText('Najważniejszy powód: zmiana dostępu do budżetu w strefie security.')).toBeVisible()
   })
 
+  test('back link returns from the task screen to the board', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    await page.getByRole('link', { name: /#33 / }).click()
+    await expect(page).toHaveURL(/\/tasks\/33$/)
+    await page.getByRole('link', { name: 'aplikacja-budzet', exact: true }).click()
+    await expect(page).toHaveURL(/\/projects\/wlasciciel\/aplikacja-budzet$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('aplikacja-budzet')
+  })
+
   test('card shows task details', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet')
     const card = page.getByRole('listitem').filter({ hasText: 'Zmiana waluty w ustawieniach' })
