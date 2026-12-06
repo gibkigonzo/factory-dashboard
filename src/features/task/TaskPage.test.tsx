@@ -52,7 +52,9 @@ function renderTask() {
 const issue = { number: 5, state: 'open', title: 'Tytuł zadania', body: BODY, labels: [] }
 const pull = { number: 21, head: { ref: 'factory/5-tytul' } }
 
-const planComment = (id: number, login = 'github-actions[bot]') => ({
+const planDecisions = [{ choice: 'Wybór A', reason: 'Powód A', rejected: ['Opcja B', 'Opcja C'] }]
+
+const planComment = (id: number, login = 'github-actions[bot]', decisions: unknown[] = planDecisions) => ({
   id,
   user: { login },
   body:
@@ -61,7 +63,7 @@ const planComment = (id: number, login = 'github-actions[bot]') => ({
       summary: 'Podsumowanie planu',
       size: { lines: 90, files: 4 },
       expected_level: 'High',
-      decisions: [{ choice: 'Wybór A', reason: 'Powód A', rejected: ['Opcja B', 'Opcja C'] }],
+      decisions,
     }) +
     '\n```\n</details>',
 })
@@ -137,6 +139,14 @@ describe('TaskPage', () => {
     expect(screen.getByText('Wybór A')).toBeTruthy()
     expect(screen.getByText('Powód A')).toBeTruthy()
     expect(screen.getByText('Odrzucone: Opcja B; Opcja C')).toBeTruthy()
+  })
+
+  it('hides the decisions section when the plan has none', async () => {
+    mockGithub({ issue, comments: { '5': [planComment(4, 'github-actions[bot]', [])] } })
+    renderTask()
+    expect(await screen.findByText('Podsumowanie planu')).toBeTruthy()
+    expect(screen.queryByText('Decyzje')).toBeNull()
+    expect(screen.queryByText(/Odrzucone/)).toBeNull()
   })
 
   it('shows the no-plan message', async () => {
