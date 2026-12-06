@@ -27,6 +27,7 @@ Zasady wyglądu i interfejsu dla ekranów, wspólnych elementów i makiet. Wymia
 - Przejście to `<a>` albo `Link` z React Routera, także gdy na razie nic nie robi.
 - `span` ani `div` nie udają przycisku ani linku.
 - Na desktopie wszystko działa z klawiatury, z widocznym fokusem.
+- Kolejność elementów w kodzie to kolejność czytania: od najważniejszego, czyli najpierw decyzja, potem szczegóły. CSS (`order`, `grid-area`) może przestawić tylko całe kolumny albo sekcje układu, np. boczną kartę decyzji na desktopie. Wewnątrz jednej sekcji kolejność wizualna jest taka jak w kodzie, bo klawiatura i czytnik ekranu idą za kodem.
 
 ## Cele dotyku
 
