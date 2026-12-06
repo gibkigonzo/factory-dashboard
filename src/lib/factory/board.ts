@@ -1,3 +1,5 @@
+export const BLOCKED_TITLE = 'Zablokowane'
+
 export const BOARD_COLUMNS = [
   { id: 'new', title: 'Nowe' },
   { id: 'ready', title: 'Gotowe' },
@@ -5,7 +7,7 @@ export const BOARD_COLUMNS = [
   { id: 'queued', title: 'W kolejce' },
   { id: 'in-progress', title: 'W toku' },
   { id: 'your-decision', title: 'Twoja decyzja' },
-  { id: 'blocked', title: 'Zablokowane' },
+  { id: 'blocked', title: BLOCKED_TITLE },
   { id: 'done', title: 'Zrobione' },
 ] as const
 

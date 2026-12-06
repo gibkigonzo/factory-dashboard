@@ -1,34 +1,12 @@
-import { Badge } from '@/components/ui/badge'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import type { Question, TaskQuestion } from '@/lib/factory/blocked'
+import type { TaskQuestion } from '@/lib/factory/blocked'
+import { QuestionOptions } from './QuestionOptions'
 
 function describe(question: TaskQuestion): string {
   const who =
     question.stage === 'plan' ? 'Planer potrzebuje decyzji, zanim powstanie plan.' : 'Taśma potrzebuje decyzji.'
   const target = question.stage === 'implement' ? 'do PR' : 'do issue'
   return question.command === '' ? who : `${who} Odpowiedź trafi ${target} jako ${question.command}.`
-}
-
-function QuestionOptions({ question }: { question: Question }) {
-  return (
-    <ul className="flex flex-col gap-2 px-(--card-spacing)">
-      {question.options.map((option, index) => (
-        <li key={option.letter} className="flex flex-col gap-2 rounded-lg p-3 text-sm ring-1 ring-foreground/10">
-          <div className="flex items-center gap-2 font-medium">
-            <span
-              aria-hidden="true"
-              className="flex size-6 flex-none items-center justify-center rounded-md bg-muted text-xs font-medium"
-            >
-              {option.letter}
-            </span>
-            <span>{option.name}</span>
-            {question.recommended === index && <Badge variant="secondary">rekomendacja</Badge>}
-          </div>
-          {option.description !== '' && <p className="text-muted-foreground">{option.description}</p>}
-        </li>
-      ))}
-    </ul>
-  )
 }
 
 /** Karta pytania taśmy do właściciela: pytanie i opcje z literą, nazwą i opisem; bez przycisków odpowiedzi. */

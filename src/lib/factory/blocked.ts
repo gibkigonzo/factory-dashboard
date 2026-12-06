@@ -1,4 +1,4 @@
-import { TRUSTED_AUTHORS, extractBlocks, isRecord } from './blocks'
+import { extractBlocks, isRecord, trustedComments } from './blocks'
 import type { PrComment } from './verdicts'
 
 export interface QuestionOption {
@@ -73,8 +73,7 @@ function parseBlockedBlock(value: unknown): TaskBlock | null {
 }
 
 function newest<T>(comments: PrComment[], name: string, parse: (value: unknown) => T | null): T | null {
-  const trusted = comments.filter((c) => TRUSTED_AUTHORS.includes(c.user.login)).sort((a, b) => b.id - a.id)
-  for (const comment of trusted) {
+  for (const comment of trustedComments(comments)) {
     for (const value of extractBlocks(comment.body, name, NO_REF).value.reverse()) {
       const parsed = parse(value)
       if (parsed !== null) return parsed

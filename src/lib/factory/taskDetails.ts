@@ -1,4 +1,4 @@
-import { TRUSTED_AUTHORS } from './blocks'
+import { trustedComments } from './blocks'
 import type { PrComment } from './verdicts'
 
 export interface Spec {
@@ -32,13 +32,9 @@ export function parseSpec(body: string | null): Spec {
   return { goal, criteria }
 }
 
-function trusted(comments: PrComment[]): PrComment[] {
-  return comments.filter((c) => TRUSTED_AUTHORS.includes(c.user.login)).sort((a, b) => b.id - a.id)
-}
-
 /** Link to the newest screenshots comment of the PR, `null` when there is none. */
 export function screenshotsUrl(repo: string, pr: number, comments: PrComment[]): string | null {
-  const comment = trusted(comments).find((c) => c.body.includes(SCREENSHOTS_MARKER))
+  const comment = trustedComments(comments).find((c) => c.body.includes(SCREENSHOTS_MARKER))
   return comment ? `https://github.com/${repo}/pull/${pr}#issuecomment-${comment.id}` : null
 }
 
@@ -46,7 +42,7 @@ export function screenshotsUrl(repo: string, pr: number, comments: PrComment[]):
 export function runLogUrl(repo: string, comments: PrComment[]): string | null {
   const escaped = repo.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&')
   const pattern = new RegExp(`https://github\\.com/${escaped}/actions/runs/\\d+(?![\\d/])`, 'g')
-  for (const comment of trusted(comments)) {
+  for (const comment of trustedComments(comments)) {
     const found = comment.body.match(pattern)
     if (found) return found[found.length - 1] ?? null
   }
