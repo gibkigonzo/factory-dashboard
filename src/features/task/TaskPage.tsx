@@ -82,8 +82,8 @@ export function TaskPage() {
         <div className="flex flex-col gap-4">
           {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
-          <RiskCard risk={data.risk} />
-          <PlanCard plan={data.plan} />
+          {!(data.attention?.kind === 'blocked' && data.risk === null) && <RiskCard risk={data.risk} />}
+          {!(data.attention?.kind === 'blocked' && data.plan === null) && <PlanCard plan={data.plan} />}
           <SpecCard spec={data.spec} />
         </div>
       </div>
