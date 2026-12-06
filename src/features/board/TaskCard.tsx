@@ -1,5 +1,6 @@
 import { Clock, MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { QUESTION_MARKER } from '@/lib/factory/board'
+import { RiskBadge } from '@/components/RiskBadge'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
@@ -51,9 +52,7 @@ export function TaskCard({ task }: { task: BoardTask }) {
                 {task.badge}
               </Badge>
             )}
-            {task.level !== undefined && (
-              <Badge variant={task.level === 'High' ? 'default' : 'secondary'}>{task.level}</Badge>
-            )}
+            {task.level !== undefined && <RiskBadge level={task.level} />}
             {task.verdict !== undefined && <Badge variant="outline">{task.verdict}</Badge>}
             <Rating rating={task.rating} />
           </div>

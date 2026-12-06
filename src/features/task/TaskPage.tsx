@@ -5,6 +5,7 @@ import { StateCard } from '@/components/StateCard'
 import { Button } from '@/components/ui/button'
 import { useTask } from '@/lib/github/useTask'
 import { PlanCard } from './PlanCard'
+import { RiskCard } from './RiskCard'
 import { SpecCard } from './SpecCard'
 import { TaskFactsCard } from './TaskFactsCard'
 
@@ -63,6 +64,7 @@ export function TaskPage() {
           <TaskFactsCard task={data} />
         </aside>
         <div className="flex flex-col gap-4">
+          <RiskCard risk={data.risk} />
           <PlanCard plan={data.plan} />
           <SpecCard spec={data.spec} />
         </div>

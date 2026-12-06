@@ -1,5 +1,6 @@
 import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
 import { LineBadge } from '@/components/LineBadge'
+import { RiskBadge } from '@/components/RiskBadge'
 import { PageHeader } from '@/components/PageHeader'
 import { StateCard } from '@/components/StateCard'
 import { Badge } from '@/components/ui/badge'
@@ -70,6 +71,14 @@ export function PatternsPage() {
           description="Stan stoi pod opisem."
           status={<LineBadge line={{ kind: 'running' }} />}
         />
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="risk-badge">
+        <h2 className="text-lg font-medium">RiskBadge</h2>
+        <div className="flex flex-wrap gap-2">
+          <RiskBadge level="High" />
+          <RiskBadge level="Low" />
+        </div>
       </section>
 
       <section className="flex flex-col gap-3" data-pattern="state-card">
