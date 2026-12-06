@@ -36,11 +36,14 @@ function parseAssessment(value: unknown): RiskAssessment | null {
   return { level: value.level, split: value.split === true, gates: strings(value.gates), rules, top: value.top }
 }
 
-/** Risk assessment from the newest trusted `factory:report` comment; `null` when it is missing or unusable. */
+/** Risk assessment from the newest trusted `factory:report` comment with a usable `risk-data` block; `null` when none. */
 export function parseRiskAssessment(comments: PrComment[], pr: PrRef): RiskAssessment | null {
-  const newest = comments
+  const reports = comments
     .filter((c) => TRUSTED_AUTHORS.includes(c.user.login) && c.body.includes(REPORT_MARKER))
-    .sort((a, b) => b.id - a.id)[0]
-  if (!newest) return null
-  return parseAssessment(authoredBlocks(newest.body, newest.user.login, 'risk-data', pr).value[0])
+    .sort((a, b) => b.id - a.id)
+  for (const report of reports) {
+    const assessment = parseAssessment(authoredBlocks(report.body, report.user.login, 'risk-data', pr).value[0])
+    if (assessment) return assessment
+  }
+  return null
 }

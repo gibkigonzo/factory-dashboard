@@ -31,6 +31,14 @@ describe('parseRiskAssessment', () => {
     expect(risk?.top).toBe('bot')
   })
 
+  it('falls back to an older report when the newest has no risk-data block', () => {
+    const risk = parseRiskAssessment(
+      [comment(1, report('stary')), comment(2, '<!-- factory:report -->\nbez oceny')],
+      PR,
+    )
+    expect(risk?.top).toBe('stary')
+  })
+
   it('returns null without a report, with broken JSON or missing fields', () => {
     expect(parseRiskAssessment([], PR)).toBeNull()
     expect(parseRiskAssessment([comment(1, 'zwykły komentarz')], PR)).toBeNull()
