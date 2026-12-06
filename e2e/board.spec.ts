@@ -21,6 +21,16 @@ test.describe('phone', () => {
     await expect(page.getByRole('link', { name: /Gotowe do decyzji/ })).toBeHidden()
   })
 
+  test('from board to task screen at 390 px', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    await expect(page.getByRole('button', { name: /Kolumna: Twoja decyzja/ })).toBeVisible()
+    await page.getByRole('link', { name: /#33 / }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('#33 Budżet domowy dla kilku osób')
+    await expect(page.getByRole('heading', { name: 'Ryzyko' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Plan' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Spec' })).toBeVisible()
+  })
+
   test('from list to board and back', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: 'alpha' }).click()
@@ -68,11 +78,22 @@ test.describe('desktop', () => {
     expect(tops[4]).toBeGreaterThan(tops[0] ?? 0)
   })
 
-  test('task title links to the issue', async ({ page }) => {
+  test('task title links to the task screen', async ({ page }) => {
     await page.goto('/projects/wlasciciel/alpha')
     const link = page.getByRole('link', { name: '#12 Gotowe do decyzji' })
-    await expect(link).toHaveAttribute('href', 'https://github.com/wlasciciel/alpha/issues/12')
-    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('href', '/projects/wlasciciel/alpha/tasks/12')
+    await expect(link).not.toHaveAttribute('target', '_blank')
+  })
+
+  test('from board to task screen', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet')
+    await page.getByRole('link', { name: /#33 / }).click()
+    await expect(page).toHaveURL(/\/projects\/wlasciciel\/aplikacja-budzet\/tasks\/33$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('#33 Budżet domowy dla kilku osób')
+    await expect(page.getByRole('heading', { name: 'Ryzyko' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Plan' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Spec' })).toBeVisible()
+    await expect(page.getByText('Najważniejszy powód: zmiana dostępu do budżetu w strefie security.')).toBeVisible()
   })
 
   test('card shows task details', async ({ page }) => {

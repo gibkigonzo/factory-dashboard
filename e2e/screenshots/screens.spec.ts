@@ -11,6 +11,7 @@ const SCREENS: { name: string; path: string; click?: string; scenario?: string; 
   { name: 'projects-loading', path: '/', scenario: 'loading', wait: 'busy' },
   { name: 'projects-error', path: '/', scenario: 'network-error', wait: 'alert' },
   { name: 'board', path: '/projects/wlasciciel/aplikacja-budzet' },
+  { name: 'task', path: '/projects/wlasciciel/aplikacja-budzet/tasks/33' },
   { name: 'task-question', path: '/projects/wlasciciel/aplikacja-budzet/tasks/40' },
   { name: 'task-blocked', path: '/projects/wlasciciel/aplikacja-budzet/tasks/39' },
   { name: 'login', path: '/login' },

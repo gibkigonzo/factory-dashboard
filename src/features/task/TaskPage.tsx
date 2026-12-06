@@ -1,6 +1,7 @@
 import { SearchX, TriangleAlert } from 'lucide-react'
 import { useParams } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
+import { RiskBadge } from '@/components/RiskBadge'
 import { StateCard } from '@/components/StateCard'
 import { Button } from '@/components/ui/button'
 import { useTask } from '@/lib/github/useTask'
@@ -61,7 +62,16 @@ export function TaskPage() {
   }
   return (
     <>
-      <PageHeader title={`#${data.number} ${data.title}`} back={back} status={<AttentionBadge task={data} />} />
+      <PageHeader
+        title={`#${data.number} ${data.title}`}
+        back={back}
+        status={
+          <>
+            <AttentionBadge task={data} />
+            {data.risk !== null && <RiskBadge level={data.risk.level} />}
+          </>
+        }
+      />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
         <aside
           aria-label="Zadanie"
