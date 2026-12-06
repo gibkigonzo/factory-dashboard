@@ -13,7 +13,7 @@ function describe(question: TaskQuestion): string {
 export function QuestionCard({ question }: { question: TaskQuestion | null }) {
   if (question === null) {
     return (
-      <Card tone="emphasis" className="text-base">
+      <Card tone="emphasis">
         <CardHeader>
           <CardTitle>
             <h2>Pytanie do Ciebie</h2>
@@ -28,7 +28,7 @@ export function QuestionCard({ question }: { question: TaskQuestion | null }) {
   return (
     <>
       {question.questions.map((item) => (
-        <Card key={item.text} tone="emphasis" className="text-base">
+        <Card key={item.text} tone="emphasis">
           <CardHeader>
             <CardTitle>
               <h2>{item.text}</h2>

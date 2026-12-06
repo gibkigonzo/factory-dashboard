@@ -22,7 +22,7 @@ function ExternalAction({ href, icon, children }: { href: string; icon: ReactNod
 /** Karta „Zadanie”: PR i linki na GitHuba (issue, zrzuty ekranu, log przebiegu). */
 export function TaskFactsCard({ task }: { task: TaskDetails }) {
   return (
-    <Card className="text-base">
+    <Card>
       <CardHeader>
         <CardTitle>
           <h2>Zadanie</h2>

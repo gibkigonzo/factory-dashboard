@@ -11,7 +11,7 @@ function titleFor(stage: string): string {
 /** Karta z powodem blokady zadania; bez przycisków wznowienia i odrzucenia. */
 export function BlockedCard({ block }: { block: TaskBlock | null }) {
   return (
-    <Card tone="destructive" className="text-base">
+    <Card tone="destructive">
       <CardHeader>
         <CardTitle>
           <h2>{block === null ? 'Zadanie jest zablokowane' : titleFor(block.stage)}</h2>
