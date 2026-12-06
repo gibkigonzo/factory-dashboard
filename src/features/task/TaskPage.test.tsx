@@ -162,6 +162,55 @@ describe('TaskPage', () => {
     expect(await screen.findByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
   })
 
+  const riskComment = (id: number, login = 'github-actions[bot]') => ({
+    id,
+    user: { login },
+    body:
+      '<!-- factory:report -->\n<!-- factory:risk-data ' +
+      JSON.stringify({
+        level: 'High',
+        split: false,
+        gates: [],
+        top: 'Strefa security',
+        rules: [
+          { rule: 'zones', name: 'Strefy', level: 'High', reasons: ['Powód 1', 'Powód 2'] },
+          { rule: 'size', name: 'Rozmiar', level: 'Low', reasons: [] },
+        ],
+      }) +
+      ' -->',
+  })
+
+  it('risk card shows the top reason and five rules', async () => {
+    mockGithub({ issue, pulls: [pull], comments: { '21': [riskComment(7)] } })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Ryzyko' })
+    expect(screen.getByText('Najważniejszy powód: Strefa security')).toBeTruthy()
+    expect(screen.getByText('Strefy')).toBeTruthy()
+    expect(screen.getByText('Powód 1')).toBeTruthy()
+    expect(screen.getByText('Powód 2')).toBeTruthy()
+    expect(screen.getByText('Rozmiar')).toBeTruthy()
+    expect(screen.getByText('High').getAttribute('data-variant')).toBe('default')
+    expect(screen.getByText('Low').getAttribute('data-variant')).toBe('secondary')
+  })
+
+  it('risk card without assessment shows a message', async () => {
+    mockGithub({ issue })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Ryzyko' })
+    expect(screen.getByText('Zadanie nie ma jeszcze oceny ryzyka.')).toBeTruthy()
+    cleanup()
+
+    mockGithub({ issue, pulls: [pull] })
+    renderTask()
+    expect(await screen.findByText('Zadanie nie ma jeszcze oceny ryzyka.')).toBeTruthy()
+    cleanup()
+
+    mockGithub({ issue, pulls: [pull], comments: { '21': [riskComment(7, 'obcy')] } })
+    renderTask()
+    expect(await screen.findByText('Zadanie nie ma jeszcze oceny ryzyka.')).toBeTruthy()
+    expect(screen.queryByText(/Najważniejszy powód/)).toBeNull()
+  })
+
   it('missing data and network error', async () => {
     mockGithub({ issue: { ...issue, body: 'Bez sekcji' } })
     renderTask()

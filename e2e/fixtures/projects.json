@@ -366,6 +366,16 @@
   ],
   "/repos/wlasciciel/aplikacja-budzet/issues/233/comments": [
     {
+      "id": 610,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:report -->\nOcena ryzyka\n<!-- factory:risk-data {\"level\":\"High\",\"split\":false,\"gates\":[],\"top\":\"zmiana dostępu do budżetu w strefie security.\",\"rules\":[{\"rule\":\"zones\",\"name\":\"Strefy\",\"level\":\"High\",\"reasons\":[\"src/lib/budget/members.ts: strefa security\"]},{\"rule\":\"behavior\",\"name\":\"Zachowanie i odwracalność\",\"level\":\"High\",\"reasons\":[\"Zmienia, kto widzi budżet: dane innych osób trafiają do zaproszonych.\"]},{\"rule\":\"tests\",\"name\":\"Brak testów\",\"level\":\"Low\",\"reasons\":[\"Zmieniony kod jest w strefach z testami.\"]},{\"rule\":\"size\",\"name\":\"Rozmiar\",\"level\":\"Low\",\"reasons\":[\"Kod produkcyjny: 86 linii, 4 pliki.\"]},{\"rule\":\"evidence\",\"name\":\"Dowody\",\"level\":\"Low\",\"reasons\":[\"Komplet dowodów dla Low.\"]}]} -->"
+    },
+    {
+      "id": 611,
+      "user": { "login": "obcy-autor" },
+      "body": "<!-- factory:report -->\n<!-- factory:risk-data {\"level\":\"Low\",\"top\":\"Tekst obcego autora\",\"rules\":[]} -->"
+    },
+    {
       "id": 606,
       "user": { "login": "github-actions[bot]" },
       "body": "<!-- factory:screenshots -->\nZrzuty ekranu. Log: https://github.com/wlasciciel/aplikacja-budzet/actions/runs/9001"

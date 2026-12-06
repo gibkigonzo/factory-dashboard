@@ -39,6 +39,7 @@ describe('fetchTask', () => {
       issueUrl: `https://github.com/${REPO}/issues/5`,
       spec: { goal: 'Cel zadania', criteria: [] },
       plan: null,
+      risk: null,
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
       runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
@@ -77,6 +78,34 @@ describe('fetchTask', () => {
       level: 'Low',
       decisions: [],
     })
+  })
+
+  const riskReport =
+    '<!-- factory:report -->\n<!-- factory:risk-data ' +
+    JSON.stringify({
+      level: 'Low',
+      rules: [{ rule: 'size', name: 'Rozmiar', level: 'Low', reasons: ['ok'] }],
+      top: 'Mały',
+    }) +
+    ' -->'
+
+  it('task with PR has the risk assessment', async () => {
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [{ number: 21, head: { ref: 'factory/5-tytul' } }],
+      [`/repos/${REPO}/issues/5/comments`]: [],
+      [`/repos/${REPO}/issues/21/comments`]: [bot(4, riskReport)],
+    })
+    expect((await fetchTask(REPO, 5))?.risk).toMatchObject({ level: 'Low', top: 'Mały' })
+  })
+
+  it('task without PR has no risk assessment', async () => {
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [],
+      [`/repos/${REPO}/issues/5/comments`]: [bot(4, riskReport)],
+    })
+    expect((await fetchTask(REPO, 5))?.risk).toBeNull()
   })
 
   it('rejects on a network error', async () => {
