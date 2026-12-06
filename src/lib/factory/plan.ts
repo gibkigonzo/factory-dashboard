@@ -58,11 +58,11 @@ export function parsePlan(comments: PrComment[]): Plan | null {
   return newest ? parsePlanJson(newest.body) : null
 }
 
+const plurals = new Intl.PluralRules('pl')
+
 function plural(n: number, one: string, few: string, many: string): string {
-  if (n === 1) return `${n} ${one}`
-  const last = n % 10
-  const lastTwo = n % 100
-  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? `${n} ${few}` : `${n} ${many}`
+  const category = plurals.select(n)
+  return `${n} ${category === 'one' ? one : category === 'few' ? few : many}`
 }
 
 /** Estimate line, e.g. "Szacunek: 90 linii, 4 pliki · prognoza High". */
