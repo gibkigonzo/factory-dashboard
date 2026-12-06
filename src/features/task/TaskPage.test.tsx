@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -174,7 +174,10 @@ describe('TaskPage', () => {
         top: 'Strefa security',
         rules: [
           { rule: 'zones', name: 'Strefy', level: 'High', reasons: ['Powód 1', 'Powód 2'] },
+          { rule: 'behavior', name: 'Zachowanie', level: 'High', reasons: ['Powód 3'] },
+          { rule: 'tests', name: 'Testy', level: 'Low', reasons: ['Powód 4'] },
           { rule: 'size', name: 'Rozmiar', level: 'Low', reasons: [] },
+          { rule: 'evidence', name: 'Dowody', level: 'Low', reasons: ['Powód 5'] },
         ],
       }) +
       ' -->',
@@ -185,12 +188,22 @@ describe('TaskPage', () => {
     renderTask()
     await screen.findByRole('heading', { name: 'Ryzyko' })
     expect(screen.getByText('Najważniejszy powód: Strefa security')).toBeTruthy()
-    expect(screen.getByText('Strefy')).toBeTruthy()
-    expect(screen.getByText('Powód 1')).toBeTruthy()
-    expect(screen.getByText('Powód 2')).toBeTruthy()
-    expect(screen.getByText('Rozmiar')).toBeTruthy()
-    expect(screen.getByText('High').getAttribute('data-variant')).toBe('default')
-    expect(screen.getByText('Low').getAttribute('data-variant')).toBe('secondary')
+    const rows = within(
+      screen.getByRole('heading', { name: 'Ryzyko' }).closest('[data-slot="card"]') as HTMLElement,
+    ).getAllByRole('listitem')
+    expect(rows).toHaveLength(5)
+    const names = ['Strefy', 'Zachowanie', 'Testy', 'Rozmiar', 'Dowody']
+    const levels = ['High', 'High', 'Low', 'Low', 'Low']
+    rows.forEach((row, i) => {
+      expect(within(row).getByText(names[i]!)).toBeTruthy()
+      expect(within(row).getByText(levels[i]!)).toBeTruthy()
+    })
+    expect(within(rows[0]!).getByText('Powód 1')).toBeTruthy()
+    expect(within(rows[0]!).getByText('Powód 2')).toBeTruthy()
+    expect(within(rows[0]!).getByText('High').getAttribute('data-variant')).toBe('default')
+    expect(within(rows[2]!).getByText('Low').getAttribute('data-variant')).toBe('secondary')
+    // a rule without reasons has no description
+    expect(rows[3]!.querySelectorAll('p')).toHaveLength(0)
   })
 
   it('risk card without assessment shows a message', async () => {

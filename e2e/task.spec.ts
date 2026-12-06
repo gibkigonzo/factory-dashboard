@@ -28,6 +28,10 @@ test.describe('task screen', () => {
     await expect(page.getByText('Najważniejszy powód: zmiana dostępu do budżetu w strefie security.')).toBeVisible()
     await expect(page.getByText('Zachowanie i odwracalność')).toBeVisible()
     await expect(page.getByText('Komplet dowodów dla Low.')).toBeVisible()
+    for (const name of ['Strefy', 'Brak testów', 'Rozmiar', 'Dowody']) {
+      await expect(page.getByText(name, { exact: true })).toBeVisible()
+    }
+    await expect(page.getByText('Zmienia, kto widzi budżet: dane innych osób trafiają do zaproszonych.')).toBeVisible()
     await expect(page.getByText('Tekst obcego autora')).toHaveCount(0)
   })
 

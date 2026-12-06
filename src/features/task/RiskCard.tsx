@@ -1,3 +1,4 @@
+import { CardListItem } from '@/components/CardListItem'
 import { RiskBadge } from '@/components/RiskBadge'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card'
 import type { RiskAssessment } from '@/lib/factory/risk'
@@ -18,10 +19,7 @@ export function RiskCard({ risk }: { risk: RiskAssessment | null }) {
             <p className="rounded-lg bg-muted p-3">Najważniejszy powód: {risk.top}</p>
             <ul className="flex flex-col">
               {risk.rules.map((rule) => (
-                <li
-                  key={rule.rule}
-                  className="flex flex-col gap-1 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0"
-                >
+                <CardListItem key={rule.rule}>
                   <div className="flex items-center justify-between gap-2 font-medium">
                     <span>{rule.name}</span>
                     <RiskBadge level={rule.level} />
@@ -31,7 +29,7 @@ export function RiskCard({ risk }: { risk: RiskAssessment | null }) {
                       {reason}
                     </p>
                   ))}
-                </li>
+                </CardListItem>
               ))}
             </ul>
           </>
