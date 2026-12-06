@@ -357,7 +357,13 @@
     "updated_at": "2026-12-01T01:00:00Z",
     "labels": [{ "name": "planned" }]
   },
-  "/repos/wlasciciel/aplikacja-budzet/issues/33/comments": [],
+  "/repos/wlasciciel/aplikacja-budzet/issues/33/comments": [
+    {
+      "id": 501,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n{\"summary\":\"Budżet dostaje listę członków z rolą. Właściciel budżetu zaprasza osobę linkiem i może ją usunąć.\",\"size\":{\"lines\":90,\"files\":4},\"expected_level\":\"High\",\"decisions\":[{\"choice\":\"Osobna tabela członków budżetu\",\"reason\":\"Rola i data dołączenia należą do członkostwa, nie do budżetu.\",\"rejected\":[\"lista adresów e-mail w samym budżecie\"]}]}\n```\n</details>"
+    }
+  ],
   "/repos/wlasciciel/aplikacja-budzet/issues/233/comments": [
     {
       "id": 606,
