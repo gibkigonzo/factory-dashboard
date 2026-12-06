@@ -1,3 +1,4 @@
+import { taskAttention, type TaskAttention } from '../factory/blocked'
 import { parsePlan, type Plan } from '../factory/plan'
 import { parseRiskAssessment, type RiskAssessment } from '../factory/risk'
 import { taskNumberFromBranch } from '../factory/tasks'
@@ -16,6 +17,7 @@ export interface TaskDetails {
   issueUrl: string
   spec: Spec
   plan: Plan | null
+  attention: TaskAttention | null
   risk: RiskAssessment | null
   pr: { number: number; url: string } | null
   screenshotsUrl: string | null
@@ -44,6 +46,10 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     issueUrl: `https://github.com/${repo}/issues/${number}`,
     spec: parseSpec(issue.body),
     plan: parsePlan(issueComments),
+    attention: taskAttention(
+      issue.labels.map((label) => label.name),
+      issueComments,
+    ),
     risk: pull ? parseRiskAssessment(prComments, { repo, number: pull.number }) : null,
     pr: pull ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}` } : null,
     screenshotsUrl: pull ? screenshotsUrl(repo, pull.number, prComments) : null,

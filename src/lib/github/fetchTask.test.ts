@@ -39,6 +39,7 @@ describe('fetchTask', () => {
       issueUrl: `https://github.com/${REPO}/issues/5`,
       spec: { goal: 'Cel zadania', criteria: [] },
       plan: null,
+      attention: null,
       risk: null,
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
@@ -61,6 +62,26 @@ describe('fetchTask', () => {
     expect(await fetchTask(REPO, 5)).toBeNull()
     mockGithub({ [`/repos/${REPO}/issues/5`]: { ...issue, pull_request: {} }, [`/repos/${REPO}/pulls`]: [] })
     expect(await fetchTask(REPO, 5)).toBeNull()
+  })
+
+  it('attention from labels and issue comments', async () => {
+    const question = { stage: 'plan', command: '/plan', questions: [{ question: 'Co?', options: ['A1', 'B1'] }] }
+    const reason = { stage: 'implement', reason: 'Brak klucza' }
+    const comments = [
+      bot(3, `<!-- factory:question ${JSON.stringify(question)} -->`),
+      bot(4, `<!-- factory:blocked-reason ${JSON.stringify(reason)} -->`),
+    ]
+    const attention = async (labels: string[]) => {
+      mockGithub({
+        [`/repos/${REPO}/issues/5`]: { ...issue, labels: labels.map((name) => ({ name })) },
+        [`/repos/${REPO}/pulls`]: [],
+        [`/repos/${REPO}/issues/5/comments`]: comments,
+      })
+      return (await fetchTask(REPO, 5))?.attention
+    }
+    expect(await attention(['blocked', 'question'])).toMatchObject({ kind: 'question', question: { stage: 'plan' } })
+    expect(await attention(['blocked'])).toEqual({ kind: 'blocked', block: reason })
+    expect(await attention(['planned'])).toBeNull()
   })
 
   it('reads the plan from issue comments', async () => {

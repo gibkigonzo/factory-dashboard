@@ -129,6 +129,44 @@ describe('TaskPage', () => {
     expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
   })
 
+  it('question task shows the question badge', async () => {
+    const block = {
+      stage: 'plan',
+      command: '/plan',
+      questions: [{ question: 'Który format?', options: ['CSV: Częsty', 'MT940'], recommended: 1 }],
+    }
+    mockGithub({
+      issue: { ...issue, labels: [{ name: 'blocked' }, { name: 'question' }] },
+      comments: { '5': [bot(4, `<!-- factory:question ${JSON.stringify(block)} -->`)] },
+    })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Który format?' })
+    expect(screen.getByText('Pytanie do Ciebie')).toBeTruthy()
+    expect(screen.queryByText('Zablokowane')).toBeNull()
+    expect(screen.getByText('rekomendacja')).toBeTruthy()
+  })
+
+  it('blocked task shows the blocked badge', async () => {
+    const block = { stage: 'implement', reason: 'Brak klucza' }
+    mockGithub({
+      issue: { ...issue, labels: [{ name: 'blocked' }] },
+      comments: { '5': [bot(4, `<!-- factory:blocked-reason ${JSON.stringify(block)} -->`)] },
+    })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Implementer nie dokończył zadania' })
+    expect(screen.getByText('Zablokowane')).toBeTruthy()
+    expect(screen.getByText('Brak klucza')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+  })
+
+  it('shows a message when the block data is missing', async () => {
+    mockGithub({ issue: { ...issue, labels: [{ name: 'blocked' }] } })
+    renderTask()
+    expect(await screen.findByText(/Nie znalazłem powodu blokady/)).toBeTruthy()
+    expect(screen.getByText('Zablokowane')).toBeTruthy()
+  })
+
   it('shows the plan card', async () => {
     mockGithub({ issue, comments: { '5': [planComment(4)] } })
     renderTask()
