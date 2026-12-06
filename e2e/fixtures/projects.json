@@ -349,7 +349,21 @@
       "body": "<!-- factory:usage [{\"stage\":\"planner\",\"cost_usd\":0.5},{\"stage\":\"implementer\",\"cost_usd\":1.44}] -->"
     }
   ],
+  "/repos/wlasciciel/aplikacja-budzet/issues/33": {
+    "number": 33,
+    "state": "open",
+    "title": "Budżet domowy dla kilku osób",
+    "body": "## Cel\nKilka osób prowadzi wspólny budżet domowy i widzi te same wydatki.\n\n## Kryteria akceptacji (sprawdzalne maszynowo)\n- [ ] Właściciel budżetu zaprasza osobę linkiem i widzi ją na liście członków.\n- [ ] Członek widzi i dodaje wydatki wspólnego budżetu.\n\n## Poza zakresem\n- Powiadomienia",
+    "updated_at": "2026-12-01T01:00:00Z",
+    "labels": [{ "name": "planned" }]
+  },
+  "/repos/wlasciciel/aplikacja-budzet/issues/33/comments": [],
   "/repos/wlasciciel/aplikacja-budzet/issues/233/comments": [
+    {
+      "id": 606,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:screenshots -->\nZrzuty ekranu. Log: https://github.com/wlasciciel/aplikacja-budzet/actions/runs/9001"
+    },
     {
       "id": 602,
       "user": { "login": "github-actions[bot]" },
