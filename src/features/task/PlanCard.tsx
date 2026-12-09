@@ -5,7 +5,7 @@ import { planEstimate, type Plan } from '@/lib/factory/plan'
 /** Karta „Plan”: podsumowanie, szacunek i decyzje planera. */
 export function PlanCard({ plan }: { plan: Plan | null }) {
   return (
-    <Card className="gap-3 text-base">
+    <Card className="gap-3">
       <CardHeader>
         <CardTitle>
           <h2>Plan</h2>

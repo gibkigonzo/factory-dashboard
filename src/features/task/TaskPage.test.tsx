@@ -144,6 +144,10 @@ describe('TaskPage', () => {
     expect(screen.getByText('Pytanie do Ciebie')).toBeTruthy()
     expect(screen.queryByText('Zablokowane')).toBeNull()
     expect(screen.getByText('rekomendacja')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Ryzyko' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Plan' })).toBeNull()
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings.indexOf('Spec')).toBe(headings.indexOf('Który format?') + 1)
   })
 
   it('blocked task shows the blocked badge', async () => {
@@ -156,6 +160,9 @@ describe('TaskPage', () => {
     await screen.findByRole('heading', { name: 'Implementer nie dokończył zadania' })
     expect(screen.getByText('Zablokowane')).toBeTruthy()
     expect(screen.getByText('Brak klucza')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Ryzyko' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Plan' })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Spec' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
   })
@@ -242,6 +249,24 @@ describe('TaskPage', () => {
     expect(within(rows[2]!).getByText('Low').getAttribute('data-variant')).toBe('secondary')
     // a rule without reasons has no description
     expect(rows[3]!.querySelectorAll('p')).toHaveLength(0)
+  })
+
+  it('header shows the risk badge only when the task has an assessment', async () => {
+    mockGithub({ issue, pulls: [pull], comments: { '21': [riskComment(7)] } })
+    renderTask()
+    const title = await screen.findByRole('heading', { level: 1 })
+    await screen.findByText('Najważniejszy powód: Strefa security')
+    const header = title.closest('header') as HTMLElement
+    expect(within(header).getByText('High').getAttribute('data-variant')).toBe('default')
+    cleanup()
+
+    mockGithub({ issue })
+    renderTask()
+    const plainTitle = await screen.findByRole('heading', { level: 1 })
+    await screen.findByText('Zadanie nie ma jeszcze oceny ryzyka.')
+    const plainHeader = plainTitle.closest('header') as HTMLElement
+    expect(within(plainHeader).queryByText('High')).toBeNull()
+    expect(within(plainHeader).queryByText('Low')).toBeNull()
   })
 
   it('risk card without assessment shows a message', async () => {

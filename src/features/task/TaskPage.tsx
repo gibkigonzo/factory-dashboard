@@ -1,6 +1,7 @@
 import { SearchX, TriangleAlert } from 'lucide-react'
 import { useParams } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
+import { RiskBadge } from '@/components/RiskBadge'
 import { StateCard } from '@/components/StateCard'
 import { Button } from '@/components/ui/button'
 import { useTask } from '@/lib/github/useTask'
@@ -59,9 +60,20 @@ export function TaskPage() {
       </>
     )
   }
+  const isQuestion = data.attention?.kind === 'question'
+  const hideEmpty = isQuestion || data.attention?.kind === 'blocked'
   return (
     <>
-      <PageHeader title={`#${data.number} ${data.title}`} back={back} status={<AttentionBadge task={data} />} />
+      <PageHeader
+        title={`#${data.number} ${data.title}`}
+        back={back}
+        status={
+          <>
+            <AttentionBadge task={data} />
+            {data.risk !== null && <RiskBadge level={data.risk.level} />}
+          </>
+        }
+      />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
         <aside
           aria-label="Zadanie"
@@ -72,9 +84,10 @@ export function TaskPage() {
         <div className="flex flex-col gap-4">
           {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
-          <RiskCard risk={data.risk} />
-          <PlanCard plan={data.plan} />
-          <SpecCard spec={data.spec} />
+          {isQuestion && <SpecCard spec={data.spec} />}
+          {!(hideEmpty && data.risk === null) && <RiskCard risk={data.risk} />}
+          {!(hideEmpty && data.plan === null) && <PlanCard plan={data.plan} />}
+          {!isQuestion && <SpecCard spec={data.spec} />}
         </div>
       </div>
     </>

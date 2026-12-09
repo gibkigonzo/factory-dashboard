@@ -6,7 +6,7 @@ import type { Spec } from '@/lib/factory/taskDetails'
 export function SpecCard({ spec }: { spec: Spec }) {
   const empty = spec.goal === null && spec.criteria.length === 0
   return (
-    <Card className="gap-3 text-base">
+    <Card className="gap-3">
       <CardHeader>
         <CardTitle>
           <h2>Spec</h2>

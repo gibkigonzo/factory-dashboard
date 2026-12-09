@@ -89,7 +89,7 @@ export function BoardPage() {
                 </h2>
                 <ul className="flex flex-col gap-2">
                   {column.tasks.map((task) => (
-                    <TaskCard key={task.number} task={task} />
+                    <TaskCard key={task.number} task={task} project={fullName} />
                   ))}
                 </ul>
                 {column.id === 'done' && data.done.total > 0 && (
