@@ -85,7 +85,7 @@ describe('parseJournal', () => {
   })
 
   it('reads an old row with verdict, rating and reverted without those fields', () => {
-    const { value, problems } = present(journal({ rows: [row(1, { reverted: true })] }))
+    const { value, problems } = present(journal({ rows: [row(1, { verdict: 'merge', rating: 4, reverted: true })] }))
     expect(problems).toEqual([])
     expect(value.tasks[0]).not.toHaveProperty('verdict')
     expect(value.tasks[0]).not.toHaveProperty('rating')
