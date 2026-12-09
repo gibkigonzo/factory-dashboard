@@ -20,12 +20,11 @@ function closed(number: number, closedAt: string): BoardIssue {
   return issue(number, ['planned'], { state: 'closed', closedAt })
 }
 
-function verdictComment(action: string, round = 1, reactions: { user: { login: string }; content: string }[] = []) {
+function reviewComment(action: string, round = 1) {
   return {
     id: round,
-    body: `<!-- factory:shadow -->\n<!-- factory:shadow-data {"round":${round},"level":"Low","action":"${action}"} -->`,
+    body: `<!-- factory:ready -->\n<!-- factory:ready-data {"round":${round},"level":"Medium","action":"${action}"} -->`,
     user: bot,
-    reactions,
   }
 }
 
@@ -55,7 +54,7 @@ describe('projectBoard', () => {
         issue(8, ['planned']),
         issue(9, []),
       ],
-      prs: [pr(70, 7), pr(80, 8, { comments: [verdictComment('merge')] })],
+      prs: [pr(70, 7), pr(80, 8, { comments: [reviewComment('review')] })],
     })
     expect(model.columns.map((c) => c.title)).toEqual(BOARD_COLUMNS.map((c) => c.title))
     expect(column(model, 'ready')).toEqual([1])
@@ -92,31 +91,15 @@ describe('projectBoard', () => {
     ])
   })
 
-  it('task details: PR with a verdict gives level, verdict text, rating and round', () => {
+  it('task details: PR with a review gives level and round, no verdict or rating', () => {
     const model = board({
       openIssues: [issue(12, ['planned'])],
-      prs: [pr(20, 12, { comments: [verdictComment('merge', 2, [{ user: { login: 'owner' }, content: '+1' }])] })],
+      prs: [pr(20, 12, { comments: [reviewComment('review', 2)] })],
     })
-    expect(model.columns.find((c) => c.id === 'your-decision')?.tasks[0]).toMatchObject({
-      number: 12,
-      level: 'Low',
-      verdict: 'scaliłaby',
-      rating: 'agree',
-      round: 2,
-    })
-  })
-
-  it('task details: escalate and split have texts, unknown action has none', () => {
-    const verdictOf = (action: string) => {
-      const model = board({
-        openIssues: [issue(1, ['planned'])],
-        prs: [pr(2, 1, { comments: [verdictComment(action)] })],
-      })
-      return model.columns.flatMap((c) => c.tasks)[0]?.verdict
-    }
-    expect(verdictOf('escalate')).toBe('do Ciebie')
-    expect(verdictOf('split')).toBe('do podziału')
-    expect(verdictOf('other')).toBeUndefined()
+    const task = model.columns.find((c) => c.id === 'your-decision')?.tasks[0]
+    expect(task).toMatchObject({ number: 12, level: 'Medium', round: 2 })
+    expect(task).not.toHaveProperty('verdict')
+    expect(task).not.toHaveProperty('rating')
   })
 
   it('task details: cost sums usage blocks from the PR body and comments', () => {
@@ -184,35 +167,17 @@ describe('projectBoard', () => {
         ],
       },
     })
-    expect(model.done.tasks[0]).toMatchObject({ level: 'Low', verdict: 'scaliłaby', rating: 'agree', cost: 0.96 })
-    expect(model.done.tasks[1]).toMatchObject({ level: 'High', verdict: 'do Ciebie', rating: 'disagree' })
+    expect(model.done.tasks[0]).toEqual({
+      number: 1,
+      title: 'Task 1',
+      url: 'https://github.com/owner/repo/issues/1',
+      level: 'Low',
+      cost: 0.96,
+    })
+    expect(model.done.tasks[1]).toMatchObject({ level: 'High' })
+    expect(model.done.tasks[1]).not.toHaveProperty('rating')
+    expect(model.done.tasks[1]).not.toHaveProperty('verdict')
     expect(model.done.tasks[2]).toEqual({ number: 3, title: 'Task 3', url: 'https://github.com/owner/repo/issues/3' })
-  })
-
-  it('done tasks map the journal verdict wording and split', () => {
-    const row = (issueNumber: number, verdict: string) => ({
-      issue: issueNumber,
-      title: 'T',
-      state: 'scalony',
-      rounds: 1,
-      stages: {},
-      verdict,
-    })
-    const model = board({
-      closedIssues: [
-        closed(1, '2026-12-04T00:00:00Z'),
-        closed(2, '2026-12-03T00:00:00Z'),
-        closed(3, '2026-12-02T00:00:00Z'),
-        closed(4, '2026-12-01T00:00:00Z'),
-      ],
-      journal: {
-        status: 'present',
-        line: { stopped: false },
-        lineProblems: [],
-        tasks: [row(1, 'scaliłaby'), row(2, 'eskalowałaby'), row(3, 'split'), row(4, 'unknown')],
-      },
-    })
-    expect(model.done.tasks.map((t) => t.verdict)).toEqual(['scaliłaby', 'do Ciebie', 'do podziału', undefined])
   })
 
   it('open tasks get a badge and a status from labels and column', () => {

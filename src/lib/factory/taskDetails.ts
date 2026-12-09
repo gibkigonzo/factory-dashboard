@@ -1,5 +1,4 @@
-import { trustedComments } from './blocks'
-import type { PrComment } from './verdicts'
+import { trustedComments, type PrComment } from './blocks'
 
 export interface Spec {
   goal: string | null

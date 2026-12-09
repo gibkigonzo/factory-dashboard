@@ -48,8 +48,8 @@ describe('projectCard', () => {
       ...base,
       issues: [issue(12, ['queued']), issue(13, ['queued']), issue(14, ['blocked']), issue(15, ['ready'])],
       prs: [
-        { number: 22, branch: 'factory/12-a', updatedAt: '2026-12-02T10:00:00Z', verdict: 'merge' },
-        { number: 23, branch: 'factory/13-b', updatedAt: '2026-11-20T10:00:00Z', verdict: null },
+        { number: 22, branch: 'factory/12-a', updatedAt: '2026-12-02T10:00:00Z', action: 'review' },
+        { number: 23, branch: 'factory/13-b', updatedAt: '2026-11-20T10:00:00Z', action: null },
       ],
       journal,
     })

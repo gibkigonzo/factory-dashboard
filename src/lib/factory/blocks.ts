@@ -1,5 +1,10 @@
 import type { Parsed, Problem } from './problems'
-import type { PrComment } from './verdicts'
+
+export interface PrComment {
+  id: number
+  body: string
+  user: { login: string }
+}
 
 export interface PrRef {
   repo: string

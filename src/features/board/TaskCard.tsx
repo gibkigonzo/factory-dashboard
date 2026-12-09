@@ -1,4 +1,4 @@
-import { Clock, MessageCircleQuestionMark, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Clock, MessageCircleQuestionMark } from 'lucide-react'
 import { Link } from 'react-router'
 import { QUESTION_MARKER } from '@/lib/factory/board'
 import { RiskBadge } from '@/components/RiskBadge'
@@ -7,27 +7,8 @@ import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
 import { costText, roundText } from './format'
 
-function Rating({ rating }: { rating: BoardTask['rating'] }) {
-  if (rating === 'agree') {
-    return (
-      <span role="img" aria-label="Twoja ocena: zgoda" className="inline-flex items-center text-muted-foreground">
-        <ThumbsUp aria-hidden="true" className="size-4" />
-      </span>
-    )
-  }
-  if (rating === 'disagree') {
-    return (
-      <span role="img" aria-label="Twoja ocena: brak zgody" className="inline-flex items-center text-muted-foreground">
-        <ThumbsDown aria-hidden="true" className="size-4" />
-      </span>
-    )
-  }
-  return null
-}
-
 export function TaskCard({ task, project }: { task: BoardTask; project: string }) {
-  const hasMeta =
-    task.badge !== undefined || task.level !== undefined || task.verdict !== undefined || task.rating !== undefined
+  const hasMeta = task.badge !== undefined || task.level !== undefined
   const hasFoot =
     task.status !== undefined || task.waitsFor !== undefined || task.round !== undefined || task.cost !== undefined
   return (
@@ -52,8 +33,6 @@ export function TaskCard({ task, project }: { task: BoardTask; project: string }
               </Badge>
             )}
             {task.level !== undefined && <RiskBadge level={task.level} />}
-            {task.verdict !== undefined && <Badge variant="outline">{task.verdict}</Badge>}
-            <Rating rating={task.rating} />
           </div>
         )}
         {hasFoot && (

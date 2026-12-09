@@ -435,13 +435,12 @@
     {
       "id": 604,
       "user": { "login": "github-actions[bot]" },
-      "reactions": [{ "user": { "login": "wlasciciel" }, "content": "+1" }],
-      "body": "<!-- factory:shadow -->\n<!-- factory:shadow-data {\"round\":1,\"level\":\"Low\",\"action\":\"merge\"} -->"
+      "body": "<!-- factory:ready -->\nGotowe do Twojej decyzji\n<!-- factory:ready-data {\"round\":1,\"level\":\"Medium\",\"action\":\"review\",\"usage\":[{\"stage\":\"review\",\"cost_usd\":0.28}]} -->"
     },
     {
       "id": 605,
       "user": { "login": "github-actions[bot]" },
-      "body": "<!-- factory:usage [{\"stage\":\"planner\",\"cost_usd\":0.3},{\"stage\":\"implementer\",\"cost_usd\":0.78}] -->"
+      "body": "<!-- factory:usage [{\"stage\":\"planner\",\"cost_usd\":0.3},{\"stage\":\"implementer\",\"cost_usd\":0.5}] -->"
     }
   ],
   "/repos/wlasciciel/beta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],

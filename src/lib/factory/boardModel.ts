@@ -3,24 +3,11 @@ import { lineStatus, type LineIssue, type LineStatus } from './card'
 import { parseUsage } from './costs'
 import type { Journal } from './journal'
 import { parseTasks, taskNumberFromBranch } from './tasks'
-import { currentVerdict, type PrComment, type Rating } from './verdicts'
+import type { PrComment } from './blocks'
+import { parseReview, reviewAction } from './review'
 
 /** How many most recently closed tasks the "Zrobione" column shows. */
 export const DONE_LIMIT = 5
-
-/** Texts of the verdict actions; owner-owned wording. */
-export const VERDICT_TEXTS: Record<string, string> = {
-  merge: 'scaliłaby',
-  escalate: 'do Ciebie',
-  split: 'do podziału',
-}
-
-/** Journal verdicts: the action or the factory's own wording of it. */
-const JOURNAL_VERDICTS: Record<string, string> = {
-  ...VERDICT_TEXTS,
-  scaliłaby: 'scaliłaby',
-  eskalowałaby: 'do Ciebie',
-}
 
 export interface BoardIssue extends LineIssue {
   title: string
@@ -64,10 +51,8 @@ export interface BoardTask {
   /** Number of the open task this one waits for (queued tasks). */
   waitsFor?: number
   level?: string
-  verdict?: string
-  rating?: Rating
   round?: number
-  /** Total cost in USD from `factory:usage` blocks. */
+  /** Total cost in USD from `factory:usage` blocks and the usage of review comments. */
   cost?: number
 }
 
@@ -122,15 +107,12 @@ function openDetails(labels: string[], column: BoardColumnId): Partial<BoardTask
 
 function prDetails(repo: string, pr: BoardPr): Partial<BoardTask> {
   const ref = { repo, number: pr.number }
-  const current = currentVerdict(repo, pr.number, pr.comments)
+  const review = parseReview(ref, pr.comments)
   const usage = parseUsage(ref, { body: pr.body ?? '', user: { login: pr.author } }, pr.comments).value
   const details: Partial<BoardTask> = {}
-  if (current) {
-    details.level = current.level
-    details.rating = current.rating
-    details.round = current.round
-    const text = VERDICT_TEXTS[current.action]
-    if (text !== undefined) details.verdict = text
+  if (review) {
+    details.level = review.level
+    if (review.round !== undefined) details.round = review.round
   }
   if (usage.length > 0) details.cost = usage.reduce((sum, record) => sum + record.cost, 0)
   return details
@@ -142,10 +124,6 @@ function journalDetails(journal: Journal | undefined, issue: number): Partial<Bo
   if (!row) return {}
   const details: Partial<BoardTask> = {}
   if (row.level !== undefined) details.level = row.level
-  const verdict = row.verdict === undefined ? undefined : JOURNAL_VERDICTS[row.verdict]
-  if (verdict !== undefined) details.verdict = verdict
-  if (row.rating === 'up') details.rating = 'agree'
-  if (row.rating === 'down') details.rating = 'disagree'
   const costs = Object.values(row.stages)
   if (costs.length > 0) details.cost = costs.reduce((sum, cost) => sum + cost, 0)
   return details
@@ -170,7 +148,7 @@ export function projectBoard(input: ProjectBoardInput): ProjectBoard {
     const column = boardColumn({
       state: issue.state,
       labels: task.labels,
-      pr: pr ? { open: true, verdict: currentVerdict(repo, pr.number, pr.comments)?.action ?? null } : null,
+      pr: pr ? { open: true, action: reviewAction(repo, pr.number, pr.comments) } : null,
     })
     const dependency = column === 'queued' ? dependencyNumber(issue.body) : null
     const age = column === 'new' ? ageText(issue.createdAt, now) : undefined
