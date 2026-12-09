@@ -144,6 +144,10 @@ describe('TaskPage', () => {
     expect(screen.getByText('Pytanie do Ciebie')).toBeTruthy()
     expect(screen.queryByText('Zablokowane')).toBeNull()
     expect(screen.getByText('rekomendacja')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Ryzyko' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Plan' })).toBeNull()
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings.indexOf('Spec')).toBe(headings.indexOf('Który format?') + 1)
   })
 
   it('blocked task shows the blocked badge', async () => {

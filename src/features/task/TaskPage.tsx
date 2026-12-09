@@ -60,6 +60,8 @@ export function TaskPage() {
       </>
     )
   }
+  const isQuestion = data.attention?.kind === 'question'
+  const hideEmpty = isQuestion || data.attention?.kind === 'blocked'
   return (
     <>
       <PageHeader
@@ -82,9 +84,10 @@ export function TaskPage() {
         <div className="flex flex-col gap-4">
           {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
-          {!(data.attention?.kind === 'blocked' && data.risk === null) && <RiskCard risk={data.risk} />}
-          {!(data.attention?.kind === 'blocked' && data.plan === null) && <PlanCard plan={data.plan} />}
-          <SpecCard spec={data.spec} />
+          {isQuestion && <SpecCard spec={data.spec} />}
+          {!(hideEmpty && data.risk === null) && <RiskCard risk={data.risk} />}
+          {!(hideEmpty && data.plan === null) && <PlanCard plan={data.plan} />}
+          {!isQuestion && <SpecCard spec={data.spec} />}
         </div>
       </div>
     </>
