@@ -1,13 +1,5 @@
 import { boardColumn, type BoardColumnId } from './board'
-import {
-  cardCounters,
-  gateOne,
-  lineStatus,
-  type CardCounters,
-  type GateOne,
-  type LineIssue,
-  type LineStatus,
-} from './card'
+import { cardCounters, lineStatus, type CardCounters, type LineIssue, type LineStatus } from './card'
 import type { Journal } from './journal'
 import { parseTasks, taskNumberFromBranch } from './tasks'
 
@@ -39,7 +31,6 @@ export interface ProjectCard {
   version: string | null
   line: LineStatus
   counters: CardCounters
-  gate: GateOne
   lastActivity: string
   journal: Journal['status']
   problems: string[]
@@ -65,7 +56,6 @@ export function projectCard(input: ProjectCardInput): ProjectCard {
     version: input.version,
     line: lineStatus(input.issues),
     counters: cardCounters(columns),
-    gate: gateOne(input.journal),
     lastActivity: latest([
       input.pushedAt,
       ...input.issues.map((i) => i.updatedAt),

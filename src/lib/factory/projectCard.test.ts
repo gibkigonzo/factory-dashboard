@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { gateOne } from './card'
 import { parseJournal } from './journal'
 import { projectCard, type CardIssue, type ProjectCardInput } from './projectCard'
 
@@ -31,16 +30,8 @@ describe('projectCard', () => {
       JSON.stringify({
         stopped: null,
         rows: [
-          { title: 'A', state: 'scalony', level: 'Low', verdict: 'scaliłaby', rating: 'up', rounds: 1, stages: {} },
-          {
-            title: 'B',
-            state: 'scalony',
-            level: 'High',
-            verdict: 'eskalowałaby',
-            rating: 'down',
-            rounds: 1,
-            stages: {},
-          },
+          { title: 'A', state: 'scalony', level: 'Low', top: 'Mały', rounds: 1, stages: {} },
+          { title: 'B', state: 'scalony', level: 'High', top: 'Duży', rounds: 1, stages: {} },
         ],
       }),
     ).value
@@ -55,7 +46,7 @@ describe('projectCard', () => {
     })
     expect(card.counters).toEqual({ inProgress: 1, yourDecision: 1, blocked: 1 })
     expect(card.line).toEqual({ kind: 'running' })
-    expect(card.gate).toEqual(gateOne(journal))
+    expect(card).not.toHaveProperty('gate')
     expect(card.journal).toBe('present')
     expect(card.lastActivity).toBe('2026-12-02T10:00:00.000Z')
   })
@@ -65,10 +56,10 @@ describe('projectCard', () => {
     expect(card.line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd' })
   })
 
-  it('missing journal gives empty gate', () => {
+  it('missing journal gives a card without gate', () => {
     const card = projectCard(base)
     expect(card.journal).toBe('missing')
-    expect(card.gate.rated).toBe(0)
+    expect(card).not.toHaveProperty('gate')
     expect(card.lastActivity).toBe('2026-11-01T10:00:00.000Z')
   })
 })

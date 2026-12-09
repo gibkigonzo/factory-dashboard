@@ -7,8 +7,7 @@ const row = (n: number, extra: Record<string, unknown> = {}) => ({
   title: `Task ${n}`,
   state: 'merged',
   level: 'High',
-  verdict: 'approve',
-  rating: 'good',
+  top: 'Powód',
   rounds: 2,
   stages: { plan: 0.5, implement: 1.25 },
   ...extra,
@@ -34,8 +33,7 @@ describe('parseJournal', () => {
       title: 'Task 1',
       state: 'merged',
       level: 'High',
-      verdict: 'approve',
-      rating: 'good',
+      top: 'Powód',
       rounds: 2,
       stages: { plan: 0.5, implement: 1.25 },
     })
@@ -73,12 +71,25 @@ describe('parseJournal', () => {
     expect(problems).toHaveLength(1)
   })
 
-  it('reads reverted flag of a row', () => {
-    const rows = [row(1, { reverted: true }), row(2, { reverted: 'yes' }), row(3)]
-    const { value } = present(journal({ rows }))
-    expect(value.tasks[0]?.reverted).toBe(true)
-    expect(value.tasks[1]).not.toHaveProperty('reverted')
-    expect(value.tasks[2]).not.toHaveProperty('reverted')
+  it('reads rows with level and top without verdict', () => {
+    const rows = [{ title: 'T', state: 'merged', level: 'Low', top: 'Mały', rounds: 1, stages: {} }]
+    const { value, problems } = present(journal({ rows }))
+    expect(problems).toEqual([])
+    expect(value.tasks[0]).toEqual({ title: 'T', state: 'merged', level: 'Low', top: 'Mały', rounds: 1, stages: {} })
+  })
+
+  it('skips top that is not text without a problem', () => {
+    const { value, problems } = present(journal({ rows: [row(1, { top: 5 })] }))
+    expect(problems).toEqual([])
+    expect(value.tasks[0]).not.toHaveProperty('top')
+  })
+
+  it('reads an old row with verdict, rating and reverted without those fields', () => {
+    const { value, problems } = present(journal({ rows: [row(1, { reverted: true })] }))
+    expect(problems).toEqual([])
+    expect(value.tasks[0]).not.toHaveProperty('verdict')
+    expect(value.tasks[0]).not.toHaveProperty('rating')
+    expect(value.tasks[0]).not.toHaveProperty('reverted')
   })
 
   it('invalid JSON gives invalid state and one problem', () => {

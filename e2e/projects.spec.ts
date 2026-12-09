@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 
-test('cards show line state, counters and gate', async ({ page }) => {
+test('cards show line state and counters without gate', async ({ page }) => {
   await page.goto('/')
   const alpha = page.getByRole('link', { name: 'alpha' })
   await expect(alpha).toHaveAttribute('href', '/projects/wlasciciel/alpha')
   await expect(page.getByText('Taśma działa').first()).toBeVisible()
   await expect(page.getByText('Twoja decyzja').first()).toBeVisible()
-  await expect(page.getByText(/z 20 ocenionych PR/).first()).toBeVisible()
+  await expect(page.getByText('Bramka 1')).toHaveCount(0)
 })
 
 test('network error and retry', async ({ page }) => {

@@ -1,13 +1,8 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import projects from '../../../e2e/fixtures/projects.json'
-import { gateOne } from '../factory/card'
-import { parseJournal } from '../factory/journal'
 import { projectResponses } from '../../mocks/fixtures'
 import { renderFactoryProjects } from './renderFactoryProjects'
-
-const journalText = projects['/repos/wlasciciel/alpha/contents/journal.json'].$file
 
 type Answers = Record<string, unknown>
 type Reject = (path: string) => unknown
@@ -83,8 +78,7 @@ describe('useFactoryProjects', () => {
     expect(alpha?.line).toEqual({ kind: 'running' })
     expect(alpha?.counters).toEqual({ inProgress: 1, yourDecision: 1, blocked: 1 })
     expect(alpha?.lastActivity).toBe('2026-12-02T08:00:00.000Z')
-    const journal = parseJournal('x', journalText).value
-    expect(alpha?.gate).toEqual(gateOne(journal))
+    expect(alpha).not.toHaveProperty('gate')
     expect(beta?.line).toEqual({ kind: 'stopped', reason: 'Stop: przegląd kosztów' })
     expect(gamma?.line.kind).toBe('limit')
   })
@@ -153,8 +147,7 @@ describe('useFactoryProjects', () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     const gamma = result.current.data?.find((c) => c.repo === 'wlasciciel/gamma')
     expect(gamma?.journal).toBe('missing')
-    expect(gamma?.gate.rated).toBe(0)
-    expect(gamma?.gate.of).toBe(20)
+    expect(gamma).not.toHaveProperty('gate')
   })
 
   it('other HTTP error on the journal puts the query in error state', async () => {

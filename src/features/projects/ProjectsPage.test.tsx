@@ -48,7 +48,7 @@ describe('ProjectsPage', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Projekty')
     expect(await screen.findByRole('link', { name: 'alpha' })).toBeTruthy()
-    expect(screen.getAllByText('Bramka 1').length).toBeGreaterThan(0)
+    expect(screen.queryByText(/Bramka 1/)).toBeNull()
   })
 
   it('shows loading state while fetching', () => {
