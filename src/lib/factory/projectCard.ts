@@ -19,8 +19,8 @@ export interface CardPr {
   number: number
   branch: string
   updatedAt: string
-  /** Action of the current shadow verdict, `null` when there is none yet. */
-  verdict: string | null
+  /** Action of the PR's review, `null` when there is none yet. */
+  action: string | null
 }
 
 export interface ProjectCardInput {
@@ -58,9 +58,7 @@ export function projectCard(input: ProjectCardInput): ProjectCard {
     const issue = byNumber.get(task.number)
     if (!issue) return []
     const pr = input.prs.find((p) => taskNumberFromBranch(p.branch) === task.number)
-    return [
-      boardColumn({ state: issue.state, labels: task.labels, pr: pr ? { open: true, verdict: pr.verdict } : null }),
-    ]
+    return [boardColumn({ state: issue.state, labels: task.labels, pr: pr ? { open: true, action: pr.action } : null })]
   })
   return {
     repo: input.repo,

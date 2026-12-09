@@ -34,26 +34,25 @@ describe('board columns', () => {
     [['blocked', 'needs-approval'], {}, 'blocked'],
     [['blocked'], { state: 'closed' as const }, 'done'],
     [['blocked', 'rejected'], {}, 'done'],
-    [['blocked', 'rejected'], { pr: { open: true, verdict: 'merge' } }, 'done'],
+    [['blocked', 'rejected'], { pr: { open: true, action: 'review' } }, 'done'],
   ])('label rules map to columns with precedence %j', (labels, extra, column) => {
     expect(boardColumn(task(labels, extra))).toBe(column)
   })
 
   it.each([
-    ['merge', 'your-decision'],
-    ['escalate', 'your-decision'],
+    ['review', 'your-decision'],
     ['split', 'your-decision'],
-    ['change', 'in-progress'],
+    ['fix-gates', 'in-progress'],
     [null, 'in-progress'],
-  ])('open factory PR maps to your-decision or in-progress by verdict %s', (verdict, column) => {
-    expect(boardColumn(task(['queued'], { pr: { open: true, verdict } }))).toBe(column)
+  ])('open factory PR maps to your-decision or in-progress by action %s', (action, column) => {
+    expect(boardColumn(task(['queued'], { pr: { open: true, action } }))).toBe(column)
   })
 
   it.each([
-    [['blocked'], { pr: { open: true, verdict: 'merge' } }, 'blocked'],
-    [['needs-approval'], { pr: { open: true, verdict: 'merge' } }, 'needs-approval'],
-    [['queued'], { pr: { open: false, verdict: 'merge' } }, 'queued'],
-    [['ready'], { pr: { open: false, verdict: 'escalate' } }, 'ready'],
+    [['blocked'], { pr: { open: true, action: 'review' } }, 'blocked'],
+    [['needs-approval'], { pr: { open: true, action: 'review' } }, 'needs-approval'],
+    [['queued'], { pr: { open: false, action: 'review' } }, 'queued'],
+    [['ready'], { pr: { open: false, action: 'split' } }, 'ready'],
     [['queued', 'planned'], {}, 'queued'],
     [['planned', 'ready'], {}, 'ready'],
   ])('precedence around the factory PR and in-progress rule %j', (labels, extra, column) => {

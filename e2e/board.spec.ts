@@ -108,9 +108,9 @@ test.describe('desktop', () => {
   test('card shows task details', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet')
     const card = page.getByRole('listitem').filter({ hasText: 'Zmiana waluty w ustawieniach' })
-    await expect(card.getByText('Low')).toBeVisible()
-    await expect(card.getByText('scaliłaby')).toBeVisible()
-    await expect(card.getByRole('img', { name: 'Twoja ocena: zgoda' })).toBeVisible()
+    await expect(card.getByText('Medium')).toBeVisible()
+    await expect(card.getByText('scaliłaby')).toHaveCount(0)
+    await expect(card.getByRole('img')).toHaveCount(0)
     await expect(card.getByText('runda 1 z 3')).toBeVisible()
     await expect(card.getByText('$1,08')).toBeVisible()
   })

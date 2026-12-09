@@ -30,24 +30,21 @@ describe('TaskCard', () => {
     expect(link.getAttribute('rel')).toBeNull()
   })
 
-  it('shows level, verdict, rating, round and cost', () => {
-    renderCard({ ...task, level: 'Low', verdict: 'scaliłaby', rating: 'agree', round: 1, cost: 1.08 })
-    expect(screen.getByText('Low')).toBeTruthy()
-    expect(screen.getByText('scaliłaby')).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Twoja ocena: zgoda' })).toBeTruthy()
+  it('shows level, round and cost, without a verdict or rating', () => {
+    renderCard({ ...task, level: 'Medium', round: 1, cost: 1.08 })
+    expect(screen.getByText('Medium').getAttribute('data-variant')).toBe('outline')
     expect(screen.getByText('runda 1 z 3')).toBeTruthy()
     expect(screen.getByText('$1,08')).toBeTruthy()
+    expect(screen.queryByText(/scaliłaby|do Ciebie|do podziału/)).toBeNull()
+    expect(screen.queryByRole('img')).toBeNull()
   })
 
-  it('High with escalate verdict and no rating, split verdict, disagree rating', () => {
-    renderCard({ ...task, level: 'High', verdict: 'do Ciebie' })
-    expect(screen.getByText('High')).toBeTruthy()
-    expect(screen.getByText('do Ciebie')).toBeTruthy()
-    expect(screen.queryByRole('img')).toBeNull()
+  it('High is default and Low is secondary', () => {
+    renderCard({ ...task, level: 'High' })
+    expect(screen.getByText('High').getAttribute('data-variant')).toBe('default')
     cleanup()
-    renderCard({ ...task, verdict: 'do podziału', rating: 'disagree' })
-    expect(screen.getByText('do podziału')).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Twoja ocena: brak zgody' })).toBeTruthy()
+    renderCard({ ...task, level: 'Low' })
+    expect(screen.getByText('Low').getAttribute('data-variant')).toBe('secondary')
   })
 
   it('card without details shows only number and title', () => {

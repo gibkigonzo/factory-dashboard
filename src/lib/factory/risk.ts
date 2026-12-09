@@ -1,5 +1,4 @@
-import { TRUSTED_AUTHORS, authoredBlocks, isRecord, type PrRef } from './blocks'
-import type { PrComment } from './verdicts'
+import { TRUSTED_AUTHORS, authoredBlocks, isRecord, type PrComment, type PrRef } from './blocks'
 
 export interface RiskRule {
   rule: string

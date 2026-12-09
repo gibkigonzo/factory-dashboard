@@ -1,4 +1,4 @@
-import { currentVerdict, type PrComment } from '../factory/verdicts'
+import type { PrComment } from '../factory/blocks'
 import { githubRequest, type GithubError } from './request'
 
 export interface ContentsFile {
@@ -75,11 +75,6 @@ export function fetchPrComments(repo: string, number: number): Promise<PrComment
     path: `/repos/${repo}/issues/${number}/comments`,
     query: [PER_PAGE],
   })
-}
-
-/** Action of the current shadow verdict of a PR, `null` when there is none yet. */
-export function currentVerdictAction(repo: string, number: number, comments: PrComment[]): string | null {
-  return currentVerdict(repo, number, comments)?.action ?? null
 }
 
 /** Drops pull requests from the issues endpoint's items. */

@@ -1,5 +1,4 @@
-import { TRUSTED_AUTHORS, isRecord } from './blocks'
-import type { PrComment } from './verdicts'
+import { TRUSTED_AUTHORS, isRecord, type PrComment } from './blocks'
 
 export interface PlanDecision {
   choice: string

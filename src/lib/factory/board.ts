@@ -16,8 +16,8 @@ export type BoardColumnId = (typeof BOARD_COLUMNS)[number]['id']
 export interface BoardTaskInput {
   state: 'open' | 'closed'
   labels: string[]
-  /** Open factory PR of the task; `verdict` is the action of the current verdict. */
-  pr: { open: boolean; verdict: string | null } | null
+  /** Open factory PR of the task; `action` is the action of its review. */
+  pr: { open: boolean; action: string | null } | null
 }
 
 export const PAUSED_MARKER = 'czeka na wznowienie taśmy'
@@ -29,8 +29,8 @@ export function boardColumn(input: BoardTaskInput): BoardColumnId {
   if (has('blocked')) return has('question') ? 'your-decision' : 'blocked'
   if (has('needs-approval')) return 'needs-approval'
   if (input.pr?.open) {
-    const verdict = input.pr.verdict
-    return verdict === 'merge' || verdict === 'escalate' || verdict === 'split' ? 'your-decision' : 'in-progress'
+    const action = input.pr.action
+    return action === 'review' || action === 'split' ? 'your-decision' : 'in-progress'
   }
   if (has('queued')) return 'queued'
   if (has('ready')) return 'ready'

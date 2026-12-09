@@ -66,14 +66,14 @@ describe('fetchProjectBoard', () => {
     )
   })
 
-  it('PR from a factory branch gives its task a verdict', async () => {
+  it('PR from a factory branch gives its task a review', async () => {
     mockGithub({
       'issues:open': [issueItem(12, ['planned'])],
       [`/repos/${repo}/pulls`]: [pull(20, 'factory/12-x')],
       [`/repos/${repo}/issues/20/comments`]: [
         {
           id: 1,
-          body: '<!-- factory:shadow -->\n<!-- factory:shadow-data {"round":1,"level":"Low","action":"merge"} -->',
+          body: '<!-- factory:ready -->\n<!-- factory:ready-data {"round":1,"level":"Low","action":"review"} -->',
           user: bot,
         },
       ],
@@ -81,7 +81,8 @@ describe('fetchProjectBoard', () => {
     const board = await fetchProjectBoard(repo)
     expect(board.columns.find((c) => c.id === 'your-decision')?.tasks[0]).toMatchObject({
       number: 12,
-      verdict: 'scaliłaby',
+      level: 'Low',
+      round: 1,
     })
   })
 
@@ -165,7 +166,7 @@ describe('fetchProjectBoard', () => {
     const board = await fetchProjectBoard(repo)
     const call = calls.find((c) => c.path === `/repos/${repo}/contents/journal.json`)
     expect(call?.query).toEqual([['ref', 'factory-journal']])
-    expect(board.done.tasks[0]).toMatchObject({ level: 'Low', verdict: 'scaliłaby', rating: 'agree', cost: 0.75 })
+    expect(board.done.tasks[0]).toMatchObject({ level: 'Low', cost: 0.75 })
   })
 
   it('a missing journal means closed tasks without details', async () => {

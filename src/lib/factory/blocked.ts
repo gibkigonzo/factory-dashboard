@@ -1,5 +1,4 @@
-import { extractBlocks, isRecord, trustedComments } from './blocks'
-import type { PrComment } from './verdicts'
+import { extractBlocks, isRecord, trustedComments, type PrComment } from './blocks'
 
 export interface QuestionOption {
   letter: string

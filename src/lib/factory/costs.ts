@@ -1,6 +1,5 @@
-import { authoredBlocks, isRecord, prProblem, TRUSTED_AUTHORS, type PrRef } from './blocks'
+import { authoredBlocks, isRecord, prProblem, TRUSTED_AUTHORS, type PrComment, type PrRef } from './blocks'
 import type { Parsed, Problem } from './problems'
-import type { PrComment } from './verdicts'
 
 type Source = 'pr-body' | 'comment'
 
@@ -42,11 +41,21 @@ export function parseUsage(
   for (const { text, author, source } of texts(body, comments)) {
     const blocks = authoredBlocks(text, author, 'usage', pr, trusted)
     problems.push(...blocks.problems)
+    const lists: unknown[][] = []
     for (const block of blocks.value) {
       if (!Array.isArray(block)) {
         problems.push(prProblem(pr, 'Block factory:usage is not a list'))
         continue
       }
+      lists.push(block)
+    }
+    // The review comment carries the usage of its own round in `usage`; untrusted ones are skipped silently.
+    if (trusted.includes(author)) {
+      for (const block of authoredBlocks(text, author, 'ready-data', pr, trusted).value) {
+        if (isRecord(block) && Array.isArray(block.usage)) lists.push(block.usage)
+      }
+    }
+    for (const block of lists) {
       for (const item of block) {
         const cost = isRecord(item) ? (item.cost_usd ?? item.cost) : undefined
         if (!isRecord(item) || typeof item.stage !== 'string' || typeof cost !== 'number') {

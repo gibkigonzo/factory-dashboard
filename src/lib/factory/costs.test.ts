@@ -42,6 +42,32 @@ describe('parseUsage', () => {
   })
 })
 
+describe('parseUsage reads usage of ready-data', () => {
+  const ready = (user: { login: string }, usage = '"usage":[{"stage":"review","cost_usd":0.28}],') => ({
+    id: 2,
+    body: `<!-- factory:ready -->\n<!-- factory:ready-data {${usage}"level":"Medium","action":"review"} -->`,
+    user,
+  })
+
+  it('adds usage of a trusted ready comment', () => {
+    const body = '<!-- factory:usage [{"stage":"plan","cost_usd":0.8}] -->'
+    const { value, problems } = parseUsage(pr, { body, user: bot }, [ready(bot)])
+    expect(problems).toEqual([])
+    expect(value.reduce((sum, r) => sum + r.cost, 0)).toBeCloseTo(1.08)
+  })
+
+  it('ready-data without usage adds nothing and is no problem', () => {
+    const { value, problems } = parseUsage(pr, { body: '', user: bot }, [ready(bot, '')])
+    expect(value).toEqual([])
+    expect(problems).toEqual([])
+  })
+
+  it('usage of ready-data from another author is not counted', () => {
+    const { value } = parseUsage(pr, { body: '', user: bot }, [ready(mallory)])
+    expect(value).toEqual([])
+  })
+})
+
 describe('parseLineProblems', () => {
   it('line-problem block in a comment from another author gives no line problem and reports a problem with PR number and login', () => {
     const text = '<!-- factory:line-problem {"stage":"build","problem":"x","at":"2026-01-02T03:04:05Z"} -->'

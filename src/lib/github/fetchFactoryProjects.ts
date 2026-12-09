@@ -1,10 +1,10 @@
 import { parseFactoryProjects, type RepoWorkflows } from '../factory/project'
 import { parseJournal } from '../factory/journal'
 import { projectCard, type CardIssue, type CardPr, type ProjectCard } from '../factory/projectCard'
+import { reviewAction } from '../factory/review'
 import { githubRequest } from './request'
 import {
   PER_PAGE,
-  currentVerdictAction,
   decode,
   fetchIssues,
   fetchPrComments,
@@ -44,9 +44,9 @@ async function fetchWorkflows(repo: string): Promise<RepoWorkflows> {
 
 async function fetchPr(repo: string, pr: PullItem): Promise<CardPr> {
   const base = { number: pr.number, branch: pr.head.ref, updatedAt: pr.updated_at }
-  if (!pr.head.ref.startsWith('factory/')) return { ...base, verdict: null }
+  if (!pr.head.ref.startsWith('factory/')) return { ...base, action: null }
   const comments = await fetchPrComments(repo, pr.number)
-  return { ...base, verdict: currentVerdictAction(repo, pr.number, comments) }
+  return { ...base, action: reviewAction(repo, pr.number, comments) }
 }
 
 async function fetchCard(repo: RepoItem, version: string | null): Promise<ProjectCard> {
