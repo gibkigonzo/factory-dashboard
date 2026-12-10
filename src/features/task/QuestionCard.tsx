@@ -39,7 +39,10 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
       </Card>
     )
   }
+  const many = question.questions.length > 1
+  // With several questions in one block the `/plan` answer format is not defined, so the answer stays on GitHub.
   const canAnswer =
+    !many &&
     (question.command === '' || question.command === '/plan') &&
     commandAvailability('/plan', {
       place: 'issue',
@@ -49,10 +52,9 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
       lineStopped: false,
       text: 'x',
     })?.available === true
-  const many = question.questions.length > 1
   return (
     <>
-      {question.questions.map((item, index) => (
+      {question.questions.map((item) => (
         <Card key={item.text} tone="emphasis">
           <CardHeader>
             <CardTitle>
@@ -63,9 +65,7 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
           <QuestionOptions
             question={item}
             disabled={commands.sent || commands.pending}
-            onChoose={
-              canAnswer ? (letter) => void commands.send('/plan', many ? `${index + 1}${letter}` : letter) : undefined
-            }
+            onChoose={canAnswer ? (letter) => void commands.send('/plan', letter) : undefined}
           />
           {canAnswer && (
             <>

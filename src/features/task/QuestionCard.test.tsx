@@ -63,10 +63,10 @@ describe('QuestionCard', () => {
   it('renders question with lettered options and recommendation', () => {
     renderCard()
     expect(screen.getByRole('heading', { name: 'Który format wyciągu obsłużyć najpierw?' })).toBeTruthy()
-    expect(screen.getAllByRole('listitem').map((li) => li.querySelector('p')?.textContent ?? '')).toEqual([
-      'Najwięcej banków go eksportuje.',
-      '',
-      'Większe zadanie.',
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'ACSV z bankówrekomendacjaNajwięcej banków go eksportuje.Wybierz A',
+      'BMT940Wybierz B',
+      'COba formaty narazWiększe zadanie.Wybierz C',
     ])
     expect(screen.getAllByText('rekomendacja')).toHaveLength(1)
     expect(screen.getByText(/Odpowiedź trafi do issue jako \/plan/)).toBeTruthy()
@@ -92,19 +92,18 @@ describe('QuestionCard', () => {
     expect(requests[0]?.body).toEqual({ body: '/plan A' })
   })
 
-  it('numbers the question when the block has several', async () => {
-    const requests = mockPost()
+  it('has no answer buttons when the block has several questions', () => {
     const [first] = question.questions
     renderCard({ question: { ...question, questions: [first!, { ...first!, text: 'Drugie pytanie?' }] } })
-    await userEvent.click(screen.getAllByRole('button', { name: 'Wybierz B' })[1]!)
-    await waitFor(() => expect(requests).toHaveLength(1))
-    expect(requests[0]?.body).toEqual({ body: '/plan 2B' })
+    expect(answerButtons()).toHaveLength(0)
+    expect(screen.getByRole('heading', { name: 'Drugie pytanie?' })).toBeTruthy()
   })
 
   it('sends /plan with another answer', async () => {
     const requests = mockPost()
     renderCard()
     await userEvent.click(screen.getByRole('button', { name: 'Inna odpowiedź' }))
+    expect(document.activeElement).toBe(screen.getByLabelText('Twoja odpowiedź'))
     await userEvent.type(screen.getByLabelText('Twoja odpowiedź'), '  wolę CSV  ')
     await userEvent.click(screen.getByRole('button', { name: 'Wyślij' }))
     await waitFor(() => expect(requests).toHaveLength(1))

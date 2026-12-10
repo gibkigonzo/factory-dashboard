@@ -1,5 +1,5 @@
 import { Pencil } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 
@@ -14,6 +14,11 @@ export function OtherAnswer({ onSend, disabled }: OtherAnswerProps) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
   const fieldId = useId()
+  const field = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    if (open) field.current?.focus()
+  }, [open])
 
   async function send() {
     if (text.trim() === '' || disabled) return
@@ -38,7 +43,7 @@ export function OtherAnswer({ onSend, disabled }: OtherAnswerProps) {
       <label htmlFor={fieldId} className="text-sm font-medium">
         Twoja odpowiedź
       </label>
-      <Textarea id={fieldId} value={text} onChange={(event) => setText(event.target.value)} />
+      <Textarea ref={field} id={fieldId} value={text} onChange={(event) => setText(event.target.value)} />
       <Button type="button" disabled={disabled || text.trim() === ''} onClick={() => void send()}>
         Wyślij
       </Button>
