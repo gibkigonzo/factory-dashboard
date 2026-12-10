@@ -92,10 +92,10 @@ describe('QuestionCard', () => {
     expect(requests[0]?.body).toEqual({ body: '/plan A' })
   })
 
-  it('has no answer buttons when the block has several questions', () => {
+  it('offers answer buttons when the block has several questions', () => {
     const [first] = question.questions
     renderCard({ question: { ...question, questions: [first!, { ...first!, text: 'Drugie pytanie?' }] } })
-    expect(answerButtons()).toHaveLength(0)
+    expect(answerButtons().length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: 'Drugie pytanie?' })).toBeTruthy()
   })
 
@@ -134,11 +134,6 @@ describe('QuestionCard', () => {
 
     renderCard({ task: { ...waiting, open: false } })
     expect(answerButtons()).toHaveLength(0)
-    cleanup()
-
-    renderCard({ question: { ...question, command: '/change' } })
-    expect(answerButtons()).toHaveLength(0)
-    expect(screen.getByText('CSV z banków')).toBeTruthy()
   })
 
   it('sent status until refresh', async () => {

@@ -38,18 +38,13 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
       </Card>
     )
   }
-  const many = question.questions.length > 1
-  // With several questions in one block the `/plan` answer format is not defined, so the answer stays on GitHub.
-  const canAnswer =
-    !many &&
-    (question.command === '' || question.command === '/plan') &&
-    canOfferCommand('/plan', {
-      place: 'issue',
-      labels: task.labels,
-      hasOpenFactoryPr: task.pr?.open === true,
-      taskOpen: task.open,
-      lineStopped: false,
-    })
+  const canAnswer = canOfferCommand('/plan', {
+    place: 'issue',
+    labels: task.labels,
+    hasOpenFactoryPr: task.pr?.open === true,
+    taskOpen: task.open,
+    lineStopped: false,
+  })
   return (
     <>
       {question.questions.map((item) => (
