@@ -161,10 +161,7 @@ describe('projectBoard', () => {
         status: 'present',
         line: { stopped: false },
         lineProblems: [],
-        tasks: [
-          row(1, { level: 'Low', verdict: 'merge', rating: 'up' }),
-          row(2, { level: 'High', verdict: 'escalate', rating: 'down' }),
-        ],
+        tasks: [row(1, { level: 'Low', top: 'Mały' }), row(2, { level: 'High', top: 'Duży' })],
       },
     })
     expect(model.done.tasks[0]).toEqual({

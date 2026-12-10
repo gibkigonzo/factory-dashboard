@@ -8,9 +8,7 @@ export interface JournalTask {
   title: string
   state: string
   level?: string
-  verdict?: string
-  rating?: string
-  reverted?: boolean
+  top?: string
   rounds: number
   stages: Record<string, number>
 }
@@ -72,14 +70,11 @@ function readTask(row: unknown): JournalTask | string {
   const issue = optNumber(row.issue)
   const pr = optNumber(row.pr)
   const level = optString(row.level)
-  const verdict = optString(row.verdict)
-  const rating = optString(row.rating)
+  const top = optString(row.top)
   if (issue !== undefined) task.issue = issue
   if (pr !== undefined) task.pr = pr
   if (level !== undefined) task.level = level
-  if (verdict !== undefined) task.verdict = verdict
-  if (rating !== undefined) task.rating = rating
-  if (typeof row.reverted === 'boolean') task.reverted = row.reverted
+  if (top !== undefined) task.top = top
   return task
 }
 

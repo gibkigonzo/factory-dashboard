@@ -1,14 +1,10 @@
 import type { BoardColumnId } from './board'
-import type { Journal, JournalTask } from './journal'
 import { stoppedIssues } from './stop'
 import type { GithubIssue } from './tasks'
 
 export const LINE_RUNNING_TEXT = 'Taśma działa'
 export const LINE_STOPPED_TEXT = 'Zatrzymana'
 export const LINE_LIMIT_PREFIX = 'Limit do'
-
-export const GATE_PRS = 20
-export const GATE_LOW = 8
 
 export interface LineIssue extends GithubIssue {
   title: string
@@ -72,49 +68,6 @@ export interface CardCounters {
 export function cardCounters(columns: BoardColumnId[]): CardCounters {
   const count = (id: BoardColumnId) => columns.filter((c) => c === id).length
   return { inProgress: count('in-progress'), yourDecision: count('your-decision'), blocked: count('blocked') }
-}
-
-export interface GateOne {
-  rated: number
-  of: number
-  /** Agreement in percent, `null` when nothing is rated. */
-  agreement: number | null
-  low: number
-  lowOf: number
-}
-
-const WOULD_MERGE = 'scaliłaby'
-const CLOSED_UNMERGED = 'zamknięty bez merge’u'
-
-function wouldMerge(task: JournalTask): boolean {
-  return task.verdict === WOULD_MERGE
-}
-
-function falseLow(task: JournalTask): boolean {
-  if (!wouldMerge(task)) return false
-  const state = task.state.replace(/'/g, '’')
-  return task.rating === 'down' || task.reverted === true || state === CLOSED_UNMERGED
-}
-
-export function gateOne(journal: Journal): GateOne {
-  const empty: GateOne = { rated: 0, of: GATE_PRS, agreement: null, low: 0, lowOf: GATE_LOW }
-  if (journal.status !== 'present') return empty
-  // Journal rows are appended in verdict order, so the newest verdict is the last row.
-  const window = [...journal.tasks]
-    .reverse()
-    .filter((t) => t.rating !== undefined || falseLow(t))
-    .slice(0, GATE_PRS)
-  if (window.length === 0) return empty
-  const ratedCount = window.filter((t) => t.rating !== undefined).length
-  const up = window.filter((t) => t.rating === 'up').length
-  const low = window.filter((t) => wouldMerge(t) && t.rating === 'up' && !falseLow(t) && t.level === 'Low').length
-  return {
-    rated: window.length,
-    of: GATE_PRS,
-    agreement: ratedCount === 0 ? null : Math.round((up / ratedCount) * 100),
-    low,
-    lowOf: GATE_LOW,
-  }
 }
 
 export interface SortableProject {

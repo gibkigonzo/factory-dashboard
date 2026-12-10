@@ -1,8 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { LineBadge } from '@/components/LineBadge'
-import { Card, CardFooter, CardTitle } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import { Card, CardTitle } from '@/components/ui/card'
 import type { ProjectCard as ProjectCardData } from '@/lib/factory/projectCard'
 import { relativeTime } from './format'
 
@@ -24,8 +23,7 @@ function Counter({ label, value, attention = false }: { label: string; value: nu
 
 export function ProjectCard({ card }: ProjectCardProps) {
   const name = card.repo.split('/').pop() ?? card.repo
-  const { line, counters, gate } = card
-  const agreement = gate.agreement === null ? '—' : `${gate.agreement}%`
+  const { line, counters } = card
 
   return (
     <Card>
@@ -55,22 +53,6 @@ export function ProjectCard({ card }: ProjectCardProps) {
         <Counter label="Twoja decyzja" value={counters.yourDecision} attention />
         <Counter label="Zablokowane" value={counters.blocked} />
       </dl>
-      <CardFooter className="flex-col items-stretch gap-2">
-        <div className="flex justify-between gap-2 font-medium">
-          <span>Bramka 1</span>
-          <span className="font-normal text-muted-foreground">
-            {gate.rated} z {gate.of} ocenionych PR
-          </span>
-        </div>
-        <Progress
-          aria-label="Bramka 1"
-          aria-valuetext={`${gate.rated} z ${gate.of} ocenionych PR`}
-          value={(gate.rated / gate.of) * 100}
-        />
-        <p className="text-xs/4 text-muted-foreground">
-          zgodność {agreement} · trafne Low {gate.low} z {gate.lowOf}
-        </p>
-      </CardFooter>
     </Card>
   )
 }

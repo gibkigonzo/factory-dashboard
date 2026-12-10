@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { boardColumn, type BoardColumnId } from './board'
-import { cardCounters, gateOne, lineStatus, lineStatusText, sortProjects, type LineIssue } from './card'
-import type { Journal, JournalTask } from './journal'
+import { cardCounters, lineStatus, lineStatusText, sortProjects, type LineIssue } from './card'
 
 const issue = (number: number, labels: string[], over: Partial<LineIssue> = {}): LineIssue => ({
   number,
@@ -68,80 +67,6 @@ describe('counters from board columns', () => {
       boardColumn({ state: 'open', labels: ['blocked'], pr: null }),
     ]
     expect(cardCounters(columns)).toEqual({ inProgress: 0, yourDecision: 1, blocked: 1 })
-  })
-})
-
-const task = (n: number, over: Partial<JournalTask> = {}): JournalTask => ({
-  issue: n,
-  title: `T${n}`,
-  state: 'merged',
-  level: 'Low',
-  verdict: 'scaliłaby',
-  rating: 'up',
-  rounds: 1,
-  stages: {},
-  ...over,
-})
-
-const present = (tasks: JournalTask[]): Journal => ({
-  status: 'present',
-  line: { stopped: false },
-  tasks,
-  lineProblems: [],
-})
-
-describe('gate 1', () => {
-  it('counts rated rows, agreement and accurate Low', () => {
-    const rest = { level: 'High', verdict: 'eskaluje' }
-    const tasks = [
-      ...Array.from({ length: 5 }, (_, i) => task(i)),
-      ...Array.from({ length: 9 }, (_, i) => task(10 + i, rest)),
-      task(30, { ...rest, rating: 'down' }),
-    ]
-    const unrated: JournalTask = { ...task(31), verdict: 'eskaluje', level: 'High' }
-    delete unrated.rating
-    expect(gateOne(present([...tasks, unrated]))).toEqual({ rated: 15, of: 20, agreement: 93, low: 5, lowOf: 8 })
-  })
-
-  it('takes only the 20 newest rated rows', () => {
-    const tasks = [task(0, { rating: 'down' }), ...Array.from({ length: 20 }, (_, i) => task(i + 1))]
-    const gate = gateOne(present(tasks))
-    expect(gate.rated).toBe(20)
-    expect(gate.agreement).toBe(100)
-  })
-
-  it('reverted or closed unmerged PR is not an accurate Low', () => {
-    const tasks = [task(1, { reverted: true }), task(2, { state: 'zamknięty bez merge’u' }), task(3)]
-    expect(gateOne(present(tasks)).low).toBe(1)
-  })
-
-  it('unrated false Low enters the window and lowers agreement', () => {
-    const closed = task(2, { state: 'zamknięty bez merge’u' })
-    delete closed.rating
-    expect(gateOne(present([task(1), closed]))).toEqual({ rated: 2, of: 20, agreement: 100, low: 1, lowOf: 8 })
-  })
-
-  it('agreement divides by rated PRs in the window, not by the whole window', () => {
-    const closed = task(3, { state: 'zamknięty bez merge’u' })
-    delete closed.rating
-    const gate = gateOne(present([task(1), task(2, { rating: 'down' }), closed]))
-    expect(gate.rated).toBe(3)
-    expect(gate.agreement).toBe(50)
-  })
-
-  it('window starts from the newest verdict', () => {
-    const tasks = [...Array.from({ length: 20 }, (_, i) => task(i)), task(99, { rating: 'down' })]
-    expect(gateOne(present(tasks)).agreement).toBe(95)
-  })
-
-  it('normalizes the apostrophe in the closed-unmerged state', () => {
-    const closed = task(2, { state: "zamknięty bez merge'u" })
-    delete closed.rating
-    expect(gateOne(present([task(1), closed])).rated).toBe(2)
-  })
-
-  it.each([['missing' as const], ['invalid' as const]])('%s journal gives zero rated PRs', (status) => {
-    expect(gateOne({ status })).toEqual({ rated: 0, of: 20, agreement: null, low: 0, lowOf: 8 })
   })
 })
 

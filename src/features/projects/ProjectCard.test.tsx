@@ -10,7 +10,6 @@ function makeCard(overrides: Partial<ProjectCardData> = {}): ProjectCardData {
     version: null,
     line: { kind: 'running' },
     counters: { inProgress: 2, yourDecision: 1, blocked: 0 },
-    gate: { rated: 14, of: 20, agreement: 93, low: 5, lowOf: 8 },
     lastActivity: new Date(Date.now() - 12 * 60_000).toISOString(),
     journal: 'present',
     problems: [],
@@ -29,15 +28,17 @@ function renderCard(card: ProjectCardData) {
 describe('ProjectCard', () => {
   afterEach(cleanup)
 
-  it('shows name, line state, counters and gate', () => {
+  it('shows name, line state and counters without gate', () => {
     renderCard(makeCard())
     expect(screen.getByText('Taśma działa')).toBeTruthy()
     expect(screen.getByText('Ostatnia aktywność 12 min temu')).toBeTruthy()
     expect(screen.getByText('W toku').nextSibling?.textContent).toBe('2')
     expect(screen.getByText('Twoja decyzja').nextSibling?.textContent).toBe('1')
     expect(screen.getByText('Zablokowane').nextSibling?.textContent).toBe('0')
-    expect(screen.getByText('14 z 20 ocenionych PR')).toBeTruthy()
-    expect(screen.getByText('zgodność 93% · trafne Low 5 z 8')).toBeTruthy()
+    expect(screen.queryByText(/Bramka 1/)).toBeNull()
+    expect(screen.queryByText(/zgodność/)).toBeNull()
+    expect(screen.queryByText(/ocenionych PR/)).toBeNull()
+    expect(screen.queryByRole('progressbar')).toBeNull()
   })
 
   it('name links to board', () => {
@@ -57,10 +58,11 @@ describe('ProjectCard', () => {
     expect(screen.getByText('Limit do 14:30')).toBeTruthy()
   })
 
-  it('shows a dash for agreement when nothing is rated', () => {
-    const gate = { rated: 0, of: 20, agreement: null, low: 0, lowOf: 8 }
-    renderCard(makeCard({ gate }))
-    expect(screen.getByText('0 z 20 ocenionych PR')).toBeTruthy()
-    expect(screen.getByText('zgodność — · trafne Low 0 z 8')).toBeTruthy()
+  it('renders without gate section for a project without a journal', () => {
+    renderCard(makeCard({ journal: 'missing' }))
+    expect(screen.queryByText(/Bramka 1/)).toBeNull()
+    expect(screen.queryByText(/zgodność/)).toBeNull()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+    expect(screen.getByText('W toku')).toBeTruthy()
   })
 })

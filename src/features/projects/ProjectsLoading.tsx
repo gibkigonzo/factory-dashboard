@@ -1,4 +1,4 @@
-import { Card, CardFooter } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 
 function SkeletonCard() {
@@ -16,10 +16,6 @@ function SkeletonCard() {
         <Skeleton className="h-14 rounded-lg" />
         <Skeleton className="h-14 rounded-lg" />
       </div>
-      <CardFooter className="flex-col items-stretch gap-2">
-        <Skeleton className="h-4" />
-        <Skeleton className="h-4 w-44" />
-      </CardFooter>
     </Card>
   )
 }

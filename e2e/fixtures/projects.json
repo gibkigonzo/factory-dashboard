@@ -12,7 +12,7 @@
     "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
   },
   "/repos/wlasciciel/alpha/contents/journal.json": {
-    "$file": "{\"updated\":\"2026-12-01T10:00:00Z\",\"stopped\":null,\"rows\":[{\"issue\":1,\"pr\":2,\"title\":\"Pierwsze\",\"state\":\"scalony\",\"level\":\"Low\",\"verdict\":\"scaliłaby\",\"rating\":\"up\",\"rounds\":1,\"stages\":{\"planner\":0.1}},{\"issue\":3,\"pr\":4,\"title\":\"Drugie\",\"state\":\"scalony\",\"level\":\"High\",\"verdict\":\"eskalowałaby\",\"rating\":\"down\",\"rounds\":2,\"stages\":{\"planner\":0.2}}]}"
+    "$file": "{\"updated\":\"2026-12-01T10:00:00Z\",\"stopped\":null,\"rows\":[{\"issue\":1,\"pr\":2,\"title\":\"Pierwsze\",\"state\":\"scalony\",\"level\":\"Low\",\"top\":\"Mała zmiana\",\"rounds\":1,\"stages\":{\"planner\":0.1}},{\"issue\":3,\"pr\":4,\"title\":\"Drugie\",\"state\":\"scalony\",\"level\":\"High\",\"top\":\"Zmiana w security\",\"rounds\":2,\"stages\":{\"planner\":0.2}}]}"
   },
   "/repos/wlasciciel/alpha/issues": [
     {
@@ -99,7 +99,7 @@
   ],
   "/repos/wlasciciel/alpha/issues/23/comments": [],
   "/repos/wlasciciel/aplikacja-budzet/contents/journal.json": {
-    "$file": "{\"updated\":\"2026-12-01T10:00:00Z\",\"stopped\":null,\"rows\":[{\"issue\":31,\"pr\":131,\"title\":\"Lista wydatków\",\"state\":\"scalony\",\"level\":\"Low\",\"verdict\":\"scaliłaby\",\"rating\":\"up\",\"rounds\":1,\"stages\":{\"planner\":0.2,\"implementer\":0.76}},{\"issue\":30,\"pr\":130,\"title\":\"Dodawanie wydatku\",\"state\":\"scalony\",\"level\":\"High\",\"verdict\":\"eskalowałaby\",\"rating\":\"up\",\"rounds\":2,\"stages\":{\"planner\":0.4,\"implementer\":2.0}}]}"
+    "$file": "{\"updated\":\"2026-12-01T10:00:00Z\",\"stopped\":null,\"rows\":[{\"issue\":31,\"pr\":131,\"title\":\"Lista wydatków\",\"state\":\"scalony\",\"level\":\"Low\",\"top\":\"Mała zmiana\",\"rounds\":1,\"stages\":{\"planner\":0.2,\"implementer\":0.76}},{\"issue\":30,\"pr\":130,\"title\":\"Dodawanie wydatku\",\"state\":\"scalony\",\"level\":\"High\",\"top\":\"Zmiana w security\",\"rounds\":2,\"stages\":{\"planner\":0.4,\"implementer\":2.0}}]}"
   },
   "/repos/wlasciciel/aplikacja-budzet/issues": [
     {
