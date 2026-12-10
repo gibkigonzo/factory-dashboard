@@ -40,3 +40,29 @@ export function parseReview(pr: { repo: string; number: number }, comments: PrCo
 export function reviewAction(repo: string, number: number, comments: PrComment[]): ReviewAction | null {
   return parseReview({ repo, number }, comments)?.action ?? null
 }
+
+/** The factory default of max_review_rounds; the app does not read factory.yml. */
+export const MAX_REVIEW_ROUNDS = 3
+
+/** Highest N of the `factory:round-N` labels, `null` when the PR has none. */
+export function prRound(labels: string[]): number | null {
+  let round: number | null = null
+  for (const label of labels) {
+    const match = /^factory:round-(\d+)$/.exec(label)
+    if (match && (round === null || Number(match[1]) > round)) round = Number(match[1])
+  }
+  return round
+}
+
+const LEVEL_DESCRIPTIONS: Record<string, string> = {
+  Low: 'Poziom Low: wystarczy szybki przegląd.',
+  Medium: 'Poziom Medium: zmianę warto przejrzeć uważnie.',
+  High: 'Poziom High: zmiana wymaga dokładnego sprawdzenia.',
+}
+
+/** Description of the decision card: the level sentence (when known) and the merge reminder. */
+export function levelDescription(level: string): string {
+  const merge = 'Fabryka niczego nie scala, PR scalasz Ty.'
+  const text = Object.hasOwn(LEVEL_DESCRIPTIONS, level) ? LEVEL_DESCRIPTIONS[level] : null
+  return text ? `${text} ${merge}` : merge
+}

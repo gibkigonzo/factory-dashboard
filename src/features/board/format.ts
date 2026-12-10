@@ -1,4 +1,5 @@
 import type { ProjectBoard } from '@/lib/factory/boardModel'
+import { MAX_REVIEW_ROUNDS } from '@/lib/factory/review'
 
 const plurals = new Intl.PluralRules('pl')
 
@@ -9,9 +10,8 @@ export function costText(usd: number): string {
   return `$${costFormat.format(usd)}`
 }
 
-/** The fixed 3 is the factory default of max_review_rounds; the app does not read factory.yml. */
 export function roundText(round: number): string {
-  return `runda ${round} z 3`
+  return `runda ${round} z ${MAX_REVIEW_ROUNDS}`
 }
 
 /** Number of tasks in all columns except "Zrobione". */
