@@ -282,7 +282,7 @@ describe('TaskPage', () => {
   it('decision buttons only with an open PR', async () => {
     mockGithub({ issue, pulls: [{ ...pull, state: 'open' }] })
     renderTask()
-    expect(await screen.findByRole('heading', { name: 'Twoja decyzja' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Zadanie' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Poproś o zmianę' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Odrzuć' })).toBeTruthy()
     cleanup()

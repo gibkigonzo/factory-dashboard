@@ -82,6 +82,21 @@ test.describe('task screen', () => {
     expect(JSON.parse((await lastPost(page)) ?? 'null')).toMatchObject({ body: { body: '/reject' } })
   })
 
+  test('decision card', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
+    await expect(page.getByRole('heading', { name: 'Twoja decyzja' })).toBeVisible()
+    await expect(
+      page.getByText('Poziom High: zmiana wymaga dokładnego sprawdzenia. Fabryka niczego nie scala, PR scalasz Ty.'),
+    ).toBeVisible()
+    await expect(page.getByText('3 z 3')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Scal na GitHubie' })).toHaveAttribute(
+      'href',
+      'https://github.com/wlasciciel/aplikacja-budzet/pull/233',
+    )
+    await expect(page.getByRole('button', { name: 'Poproś o zmianę' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Zrzuty ekranu' })).toBeVisible()
+  })
+
   test('shows the PR link', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
     await expect(page.getByRole('link', { name: '#233' })).toHaveAttribute(

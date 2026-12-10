@@ -41,7 +41,8 @@ describe('fetchTask', () => {
       plan: null,
       attention: null,
       risk: null,
-      pr: { number: 21, url: `https://github.com/${REPO}/pull/21`, open: false },
+      pr: { number: 21, url: `https://github.com/${REPO}/pull/21`, open: false, round: null },
+      review: null,
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
       runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
       cost: null,
@@ -59,6 +60,26 @@ describe('fetchTask', () => {
       [`/repos/${REPO}/issues/21/comments`]: [bot(2, usage(0.02))],
     })
     expect((await fetchTask(REPO, 5))?.cost).toBeCloseTo(0.62)
+  })
+
+  it('round from PR labels and review from the ready comment', async () => {
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [
+        {
+          number: 21,
+          head: { ref: 'factory/5-tytul' },
+          labels: [{ name: 'factory:round-1' }, { name: 'factory:round-2' }],
+        },
+      ],
+      [`/repos/${REPO}/issues/5/comments`]: [],
+      [`/repos/${REPO}/issues/21/comments`]: [
+        bot(3, '<!-- factory:ready -->\n<!-- factory:ready-data {"round":2,"level":"High","action":"split"} -->'),
+      ],
+    })
+    const task = await fetchTask(REPO, 5)
+    expect(task?.pr?.round).toBe(2)
+    expect(task?.review).toEqual({ level: 'High', action: 'split' })
   })
 
   it('has no PR and no links without a factory branch', async () => {
