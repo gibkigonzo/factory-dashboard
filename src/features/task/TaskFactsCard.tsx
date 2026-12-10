@@ -32,6 +32,31 @@ function ExternalAction({ href, icon, children }: { href: string; icon: ReactNod
   )
 }
 
+/** Verdict buttons for the open PR `pr`; availability comes from the command rules. */
+function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; dataUpdatedAt: number }) {
+  const commands = useSendCommand(repo, pr, dataUpdatedAt)
+  // Rendered only for an open PR: the task is open with a factory PR, and /change and /reject need nothing else.
+  const ctx = {
+    place: 'pr',
+    labels: [],
+    hasOpenFactoryPr: true,
+    taskOpen: true,
+    lineStopped: false,
+  } satisfies Omit<CommandContext, 'text'>
+  const canChange = commandAvailability('/change', { ...ctx, text: 'x' })?.available === true
+  const canReject = commandAvailability('/reject', { ...ctx, text: '' })?.available === true
+  return (
+    <VerdictButtons
+      change={canChange}
+      reject={canReject}
+      onSend={commands.send}
+      pending={commands.pending}
+      sent={commands.sent}
+      error={commands.error}
+    />
+  )
+}
+
 /**
  * Karta „Zadanie”: PR, etap, koszt i linki na GitHuba (issue, zrzuty ekranu, log przebiegu).
  * Przy otwartym PR to karta „Twoja decyzja” z przyciskami komend.
@@ -48,17 +73,7 @@ export function TaskFactsCard({
   const blocked = task.attention?.kind === 'blocked'
   const stage = stageOf(task)
   const hasFacts = task.pr !== null || stage !== null || task.cost !== null
-  const commands = useSendCommand(repo, task.pr?.number ?? 0, dataUpdatedAt)
   const decision = task.pr?.open === true
-  const ctx = {
-    place: 'pr',
-    labels: [],
-    hasOpenFactoryPr: decision,
-    taskOpen: true,
-    lineStopped: false,
-  } satisfies Omit<CommandContext, 'text'>
-  const canChange = commandAvailability('/change', { ...ctx, text: 'x' })?.available === true
-  const canReject = commandAvailability('/reject', { ...ctx, text: '' })?.available === true
   return (
     <Card>
       <CardHeader>
@@ -68,16 +83,7 @@ export function TaskFactsCard({
         {blocked && <CardDescription>Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.</CardDescription>}
       </CardHeader>
       <div className="flex flex-col gap-3 px-(--card-spacing)">
-        {decision && (
-          <VerdictButtons
-            change={canChange}
-            reject={canReject}
-            onSend={commands.send}
-            pending={commands.pending}
-            sent={commands.sent}
-            error={commands.error}
-          />
-        )}
+        {decision && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
         {hasFacts && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {task.pr && (

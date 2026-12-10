@@ -53,15 +53,27 @@ export function VerdictButtons({ change, reject, onSend, pending, sent, error }:
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-2">
         {change && (
-          <Button type="button" variant="outline" disabled={sent} onClick={() => setChangeOpen(true)}>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={sent}
+            onClick={() => setChangeOpen(true)}
+          >
             <Pencil aria-hidden="true" />
             Poproś o zmianę
           </Button>
         )}
         {reject && (
-          <Button type="button" variant="destructive" disabled={sent} onClick={() => setRejectOpen(true)}>
+          <Button
+            type="button"
+            variant="destructive"
+            className="w-full"
+            disabled={sent}
+            onClick={() => setRejectOpen(true)}
+          >
             <X aria-hidden="true" />
             Odrzuć
           </Button>

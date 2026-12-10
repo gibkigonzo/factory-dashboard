@@ -67,4 +67,14 @@ describe('VerdictButtons', () => {
     const confirm = screen.getAllByRole('button', { name: 'Odrzuć' }).at(-1) as HTMLButtonElement
     expect(confirm.disabled).toBe(true)
   })
+
+  it('pending disables „Wyślij” in the change panel', async () => {
+    const { onSend, user } = setup({ pending: true })
+    await user.click(screen.getByRole('button', { name: 'Poproś o zmianę' }))
+    await user.type(screen.getByLabelText('Uwagi do zmiany'), 'popraw nagłówek')
+    const send = screen.getByRole('button', { name: 'Wyślij' }) as HTMLButtonElement
+    expect(send.disabled).toBe(true)
+    await user.click(send)
+    expect(onSend).not.toHaveBeenCalled()
+  })
 })
