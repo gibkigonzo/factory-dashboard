@@ -1,6 +1,9 @@
 import { cn } from 'cn'
 import { ExternalLink, FileText, Image } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { VerdictButtons } from '@/components/VerdictButtons'
+import { commandAvailability, type CommandContext } from '@/lib/factory/commands'
+import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { costText } from '@/features/board/format'
@@ -29,20 +32,58 @@ function ExternalAction({ href, icon, children }: { href: string; icon: ReactNod
   )
 }
 
-/** Karta „Zadanie”: PR, etap, koszt i linki na GitHuba (issue, zrzuty ekranu, log przebiegu). */
-export function TaskFactsCard({ task }: { task: TaskDetails }) {
+/** Verdict buttons for the open PR `pr`; availability comes from the command rules. */
+function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; dataUpdatedAt: number }) {
+  const commands = useSendCommand(repo, pr, dataUpdatedAt)
+  // Rendered only for an open PR: the task is open with a factory PR, and /change and /reject need nothing else.
+  const ctx = {
+    place: 'pr',
+    labels: [],
+    hasOpenFactoryPr: true,
+    taskOpen: true,
+    lineStopped: false,
+  } satisfies Omit<CommandContext, 'text'>
+  const canChange = commandAvailability('/change', { ...ctx, text: 'x' })?.available === true
+  const canReject = commandAvailability('/reject', { ...ctx, text: '' })?.available === true
+  return (
+    <VerdictButtons
+      change={canChange}
+      reject={canReject}
+      onSend={commands.send}
+      pending={commands.pending}
+      sent={commands.sent}
+      error={commands.error}
+    />
+  )
+}
+
+/**
+ * Karta „Zadanie”: PR, etap, koszt i linki na GitHuba (issue, zrzuty ekranu, log przebiegu).
+ * Przy otwartym PR to karta „Twoja decyzja” z przyciskami komend.
+ */
+export function TaskFactsCard({
+  task,
+  repo,
+  dataUpdatedAt,
+}: {
+  task: TaskDetails
+  repo: string
+  dataUpdatedAt: number
+}) {
   const blocked = task.attention?.kind === 'blocked'
   const stage = stageOf(task)
   const hasFacts = task.pr !== null || stage !== null || task.cost !== null
+  const decision = task.pr?.open === true
   return (
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2>Zadanie</h2>
+          <h2>{decision ? 'Twoja decyzja' : 'Zadanie'}</h2>
         </CardTitle>
         {blocked && <CardDescription>Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.</CardDescription>}
       </CardHeader>
       <div className="flex flex-col gap-3 px-(--card-spacing)">
+        {decision && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
         {hasFacts && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {task.pr && (

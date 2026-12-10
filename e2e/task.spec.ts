@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test.describe('task screen', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
@@ -53,6 +53,33 @@ test.describe('task screen', () => {
     await expect(page.getByText('Brak klucza API Google w sekretach projektu', { exact: false })).toBeVisible()
     await expect(page.getByRole('button', { name: /Wznów zadanie|Odrzuć/ })).toHaveCount(0)
     await expect(page.getByText('Powód obcego autora')).toHaveCount(0)
+  })
+
+  const lastPost = (page: Page) => page.evaluate(() => localStorage.getItem('mock:last_post'))
+
+  test('sends /change from the decision card', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
+    await expect(page.getByRole('heading', { name: 'Twoja decyzja' })).toBeVisible()
+    await page.getByRole('button', { name: 'Poproś o zmianę' }).click()
+    await expect(page.getByRole('button', { name: 'Wyślij' })).toBeDisabled()
+    await page.getByLabel('Uwagi do zmiany').fill('popraw nagłówek')
+    await page.getByRole('button', { name: 'Wyślij' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Wysłano. Taśma odpowie za kilka minut.' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Poproś o zmianę' })).toBeDisabled()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toEqual({
+      path: '/repos/wlasciciel/aplikacja-budzet/issues/233/comments',
+      body: { body: '/change popraw nagłówek' },
+    })
+  })
+
+  test('rejects only after confirmation', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
+    await page.getByRole('button', { name: 'Odrzuć' }).click()
+    await expect(page.getByRole('dialog', { name: 'Odrzucić zadanie?' })).toBeVisible()
+    expect(await lastPost(page)).toBeNull()
+    await page.getByRole('dialog').getByRole('button', { name: 'Odrzuć' }).click()
+    await expect(page.getByText('Wysłano. Taśma odpowie za kilka minut.')).toBeVisible()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toMatchObject({ body: { body: '/reject' } })
   })
 
   test('shows the PR link', async ({ page }) => {

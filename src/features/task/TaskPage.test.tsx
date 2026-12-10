@@ -279,6 +279,28 @@ describe('TaskPage', () => {
     })
   })
 
+  it('decision buttons only with an open PR', async () => {
+    mockGithub({ issue, pulls: [{ ...pull, state: 'open' }] })
+    renderTask()
+    expect(await screen.findByRole('heading', { name: 'Twoja decyzja' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Poproś o zmianę' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Odrzuć' })).toBeTruthy()
+    cleanup()
+
+    mockGithub({ issue, pulls: [{ ...pull, state: 'closed' }] })
+    renderTask()
+    expect(await screen.findByRole('heading', { name: 'Zadanie' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Poproś o zmianę' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+    cleanup()
+
+    mockGithub({ issue })
+    renderTask()
+    expect(await screen.findByRole('heading', { name: 'Zadanie' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Poproś o zmianę' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+  })
+
   it('shows the plan card', async () => {
     mockGithub({ issue, comments: { '5': [planComment(4)] } })
     renderTask()
