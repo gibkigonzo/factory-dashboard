@@ -1,6 +1,8 @@
 import { taskAttention, type TaskAttention } from '../factory/blocked'
 import { taskCost } from '../factory/costs'
 import { parsePlan, type Plan } from '../factory/plan'
+import type { PrComment } from '../factory/blocks'
+import { parseReview, prRound, type Review } from '../factory/review'
 import { parseRiskAssessment, type RiskAssessment } from '../factory/risk'
 import { taskNumberFromBranch } from '../factory/tasks'
 import { parseSpec, runLogUrl, screenshotsUrl, type Spec } from '../factory/taskDetails'
@@ -13,6 +15,7 @@ interface PullItem {
   state?: string
   body?: string | null
   user?: { login: string }
+  labels?: { name: string }[]
 }
 
 export interface TaskDetails {
@@ -25,10 +28,16 @@ export interface TaskDetails {
   open: boolean
   attention: TaskAttention | null
   risk: RiskAssessment | null
-  pr: { number: number; url: string; open: boolean } | null
+  pr: { number: number; url: string; open: boolean; round: number | null } | null
+  review: Pick<Review, 'level' | 'action'> | null
   screenshotsUrl: string | null
   runLogUrl: string | null
   cost: number | null
+}
+
+function reviewOf(repo: string, pr: number | undefined, comments: PrComment[]): TaskDetails['review'] {
+  const review = pr === undefined ? null : parseReview({ repo, number: pr }, comments)
+  return review ? { level: review.level, action: review.action } : null
 }
 
 /** Details of task `number`; `null` when the issue does not exist or is a pull request. Errors reject the call. */
@@ -59,8 +68,14 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     attention: taskAttention(labels, issueComments),
     risk: pull ? parseRiskAssessment(prComments, { repo, number: pull.number }) : null,
     pr: pull
-      ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}`, open: pull.state === 'open' }
+      ? {
+          number: pull.number,
+          url: `https://github.com/${repo}/pull/${pull.number}`,
+          open: pull.state === 'open',
+          round: prRound((pull.labels ?? []).map((label) => label.name)),
+        }
       : null,
+    review: reviewOf(repo, pull?.number, prComments),
     screenshotsUrl: pull ? screenshotsUrl(repo, pull.number, prComments) : null,
     runLogUrl: runLogUrl(repo, [...issueComments, ...prComments]),
     cost: taskCost(

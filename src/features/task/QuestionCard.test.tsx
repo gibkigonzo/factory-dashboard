@@ -99,6 +99,21 @@ describe('QuestionCard', () => {
     expect(screen.getByRole('heading', { name: 'Drugie pytanie?' })).toBeTruthy()
   })
 
+  it('sends /plan with question number and letter for the second question', async () => {
+    const requests = mockPost()
+    const [first] = question.questions
+    renderCard({ question: { ...question, questions: [first!, { ...first!, text: 'Drugie pytanie?' }] } })
+    await userEvent.click(screen.getAllByRole('button', { name: 'Wybierz B' })[1]!)
+    await waitFor(() => expect(requests).toHaveLength(1))
+    expect(requests[0]?.body).toEqual({ body: '/plan 2B' })
+  })
+
+  it('offers no answer buttons for a block with /change', () => {
+    renderCard({ question: { ...question, stage: 'implement', command: '/change' } })
+    expect(answerButtons()).toHaveLength(0)
+    expect(screen.getByText('CSV z banków')).toBeTruthy()
+  })
+
   it('sends /plan with another answer', async () => {
     const requests = mockPost()
     renderCard()
@@ -127,7 +142,7 @@ describe('QuestionCard', () => {
     expect(answerButtons().map((b) => b.textContent)).toEqual(['Wybierz A', 'Wybierz B', 'Wybierz C', 'Inna odpowiedź'])
     cleanup()
 
-    renderCard({ task: { ...waiting, pr: { number: 9, url: 'u', open: true } } })
+    renderCard({ task: { ...waiting, pr: { number: 9, url: 'u', open: true, round: null } } })
     expect(answerButtons()).toHaveLength(0)
     expect(screen.getByText('CSV z banków')).toBeTruthy()
     cleanup()

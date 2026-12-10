@@ -38,16 +38,19 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
       </Card>
     )
   }
-  const canAnswer = canOfferCommand('/plan', {
-    place: 'issue',
-    labels: task.labels,
-    hasOpenFactoryPr: task.pr?.open === true,
-    taskOpen: task.open,
-    lineStopped: false,
-  })
+  const canAnswer =
+    (question.command === '/plan' || question.command === '') &&
+    canOfferCommand('/plan', {
+      place: 'issue',
+      labels: task.labels,
+      hasOpenFactoryPr: task.pr?.open === true,
+      taskOpen: task.open,
+      lineStopped: false,
+    })
+  const several = question.questions.length > 1
   return (
     <>
-      {question.questions.map((item) => (
+      {question.questions.map((item, index) => (
         <Card key={item.text} tone="emphasis">
           <CardHeader>
             <CardTitle>
@@ -58,7 +61,11 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
           <QuestionOptions
             question={item}
             disabled={commands.sent || commands.pending}
-            onChoose={canAnswer ? (letter) => void commands.send('/plan', letter) : undefined}
+            onChoose={
+              canAnswer
+                ? (letter) => void commands.send('/plan', several ? `${index + 1}${letter}` : letter)
+                : undefined
+            }
           />
           {canAnswer && (
             <>

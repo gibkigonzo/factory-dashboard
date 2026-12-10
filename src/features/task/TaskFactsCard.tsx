@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { ExternalLink, FileText, Image } from 'lucide-react'
+import { ExternalLink, FileText, GitMerge, Image } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { VerdictButtons } from '@/components/VerdictButtons'
 import { canOfferCommand, type CommandContext } from '@/lib/factory/commands'
@@ -7,6 +7,7 @@ import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { costText } from '@/features/board/format'
+import { levelDescription, MAX_REVIEW_ROUNDS } from '@/lib/factory/review'
 import { stageName } from '@/lib/factory/taskDetails'
 import type { TaskDetails } from '@/lib/github/fetchTask'
 
@@ -18,14 +19,19 @@ function stageOf(task: TaskDetails): string | null {
   return stage ? stageName(stage) : null
 }
 
-function ExternalAction({ href, icon, children }: { href: string; icon: ReactNode; children: string }) {
+function ExternalAction({
+  href,
+  icon,
+  variant = 'ghost',
+  children,
+}: {
+  href: string
+  icon: ReactNode
+  variant?: 'ghost' | 'default'
+  children: string
+}) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 lg:min-h-8')}
-    >
+    <a href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant }), 'min-h-11 lg:min-h-8')}>
       {icon}
       {children}
     </a>
@@ -73,7 +79,8 @@ export function TaskFactsCard({
   const blocked = task.attention?.kind === 'blocked'
   const stage = stageOf(task)
   const hasFacts = task.pr !== null || stage !== null || task.cost !== null
-  const decision = task.pr?.open === true
+  const open = task.pr?.open === true
+  const decision = open && (task.review?.action === 'review' || task.review?.action === 'split')
   return (
     <Card>
       <CardHeader>
@@ -81,9 +88,15 @@ export function TaskFactsCard({
           <h2>{decision ? 'Twoja decyzja' : 'Zadanie'}</h2>
         </CardTitle>
         {blocked && <CardDescription>Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.</CardDescription>}
+        {decision && task.review && <CardDescription>{levelDescription(task.review.level)}</CardDescription>}
       </CardHeader>
       <div className="flex flex-col gap-3 px-(--card-spacing)">
-        {decision && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
+        {decision && task.pr && (
+          <ExternalAction href={task.pr.url} icon={<GitMerge aria-hidden="true" />} variant="default">
+            Scal na GitHubie
+          </ExternalAction>
+        )}
+        {open && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
         {hasFacts && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {task.pr && (
@@ -93,6 +106,14 @@ export function TaskFactsCard({
                   <a href={task.pr.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
                     #{task.pr.number}
                   </a>
+                </dd>
+              </>
+            )}
+            {task.pr?.round != null && (
+              <>
+                <dt className="text-muted-foreground">Runda</dt>
+                <dd className="text-right tabular-nums">
+                  {task.pr.round} z {MAX_REVIEW_ROUNDS}
                 </dd>
               </>
             )}
