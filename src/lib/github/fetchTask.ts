@@ -10,6 +10,7 @@ import { githubRequest } from './request'
 interface PullItem {
   number: number
   head: { ref: string }
+  state?: string
   body?: string | null
   user?: { login: string }
 }
@@ -22,7 +23,7 @@ export interface TaskDetails {
   plan: Plan | null
   attention: TaskAttention | null
   risk: RiskAssessment | null
-  pr: { number: number; url: string } | null
+  pr: { number: number; url: string; open: boolean } | null
   screenshotsUrl: string | null
   runLogUrl: string | null
   cost: number | null
@@ -55,7 +56,9 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
       issueComments,
     ),
     risk: pull ? parseRiskAssessment(prComments, { repo, number: pull.number }) : null,
-    pr: pull ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}` } : null,
+    pr: pull
+      ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}`, open: pull.state === 'open' }
+      : null,
     screenshotsUrl: pull ? screenshotsUrl(repo, pull.number, prComments) : null,
     runLogUrl: runLogUrl(repo, [...issueComments, ...prComments]),
     cost: taskCost(

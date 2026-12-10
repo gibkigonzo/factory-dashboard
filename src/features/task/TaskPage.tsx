@@ -17,7 +17,7 @@ export function TaskPage() {
   const { owner = '', repo = '', number = '' } = useParams()
   const fullName = `${owner}/${repo}`
   const taskNumber = Number(number)
-  const { data, isError, refetch } = useTask(fullName, taskNumber)
+  const { data, isError, refetch, dataUpdatedAt } = useTask(fullName, taskNumber)
   const back = { to: `/projects/${owner}/${repo}`, label: repo }
 
   if (data === undefined && !isError) {
@@ -79,7 +79,7 @@ export function TaskPage() {
           aria-label="Zadanie"
           className={`flex flex-col gap-4 lg:sticky lg:top-8 lg:order-1${data.attention?.kind === 'question' ? ' order-2' : ''}`}
         >
-          <TaskFactsCard task={data} />
+          <TaskFactsCard task={data} repo={fullName} dataUpdatedAt={dataUpdatedAt} />
         </aside>
         <div className="flex flex-col gap-4">
           {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}

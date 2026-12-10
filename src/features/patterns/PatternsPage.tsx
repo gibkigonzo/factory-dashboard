@@ -3,6 +3,7 @@ import { LineBadge } from '@/components/LineBadge'
 import { RiskBadge } from '@/components/RiskBadge'
 import { PageHeader } from '@/components/PageHeader'
 import { StateCard } from '@/components/StateCard'
+import { VerdictButtons } from '@/components/VerdictButtons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card'
@@ -80,6 +81,12 @@ export function PatternsPage() {
           <RiskBadge level="High" />
           <RiskBadge level="Low" />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="verdict-buttons">
+        <h2 className="text-lg font-medium">VerdictButtons</h2>
+        <VerdictButtons change reject onSend={() => Promise.resolve(true)} pending={false} sent={false} error={false} />
+        <VerdictButtons change reject onSend={() => Promise.resolve(true)} pending={false} sent error={false} />
       </section>
 
       <section className="flex flex-col gap-3" data-pattern="state-card">

@@ -41,7 +41,7 @@ describe('fetchTask', () => {
       plan: null,
       attention: null,
       risk: null,
-      pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
+      pr: { number: 21, url: `https://github.com/${REPO}/pull/21`, open: false },
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
       runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
       cost: null,
@@ -141,6 +141,20 @@ describe('fetchTask', () => {
       [`/repos/${REPO}/issues/5/comments`]: [bot(4, riskReport)],
     })
     expect((await fetchTask(REPO, 5))?.risk).toBeNull()
+  })
+
+  it('pr.open', async () => {
+    const open = async (state: string) => {
+      mockGithub({
+        [`/repos/${REPO}/issues/5`]: issue,
+        [`/repos/${REPO}/pulls`]: [{ number: 21, state, head: { ref: 'factory/5-tytul' } }],
+        [`/repos/${REPO}/issues/5/comments`]: [],
+        [`/repos/${REPO}/issues/21/comments`]: [],
+      })
+      return (await fetchTask(REPO, 5))?.pr?.open
+    }
+    expect(await open('open')).toBe(true)
+    expect(await open('closed')).toBe(false)
   })
 
   it('rejects on a network error', async () => {

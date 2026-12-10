@@ -21,10 +21,19 @@ const PROJECTS_KEY = 'mock:projects'
 /** Klucz w localStorage: wartość `signed_out` daje odpowiedź „niezalogowany” na `auth_status` (ustawia ją test e2e). */
 const AUTH_STATUS_KEY = 'mock:auth_status'
 
+/** Klucz w localStorage: ostatnie żądanie POST (`{ path, body }`), żeby e2e sprawdziło wysłany komentarz. */
+const LAST_POST_KEY = 'mock:last_post'
+
 export function installIpcMock(): void {
   mockIPC((command, args) => {
     if (command === 'github_request') {
-      const { path, query } = (args as { request: { path: string; query?: [string, string][] } }).request
+      const { method, path, query, body } = (
+        args as { request: { method: string; path: string; query?: [string, string][]; body?: unknown } }
+      ).request
+      if (method === 'POST') {
+        localStorage.setItem(LAST_POST_KEY, JSON.stringify({ path, body }))
+        return { status: 201, body: { id: 1 } }
+      }
       if (path === '/user/repos') {
         const scenario = localStorage.getItem(PROJECTS_KEY)
         if (scenario === 'empty') return { status: 200, body: [] }
