@@ -4,16 +4,15 @@ import type { ReactNode } from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { costText } from '@/features/board/format'
+import { stageName } from '@/lib/factory/taskDetails'
 import type { TaskDetails } from '@/lib/github/fetchTask'
-
-const STAGES: Record<string, string> = { plan: 'plan', implement: 'implementacja', queue: 'kolejka' }
 
 function stageOf(task: TaskDetails): string | null {
   const { attention } = task
   let stage: string | null | undefined = null
   if (attention?.kind === 'question') stage = attention.question?.stage
   if (attention?.kind === 'blocked') stage = attention.block?.stage
-  return stage ? (STAGES[stage] ?? stage) : null
+  return stage ? stageName(stage) : null
 }
 
 function ExternalAction({ href, icon, children }: { href: string; icon: ReactNode; children: string }) {
@@ -22,7 +21,7 @@ function ExternalAction({ href, icon, children }: { href: string; icon: ReactNod
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 lg:min-h-8')}
+      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 justify-start lg:min-h-8')}
     >
       {icon}
       {children}

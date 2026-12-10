@@ -47,3 +47,10 @@ export function runLogUrl(repo: string, comments: PrComment[]): string | null {
   }
   return null
 }
+
+const STAGE_NAMES: Record<string, string> = { plan: 'plan', implement: 'implementacja', queue: 'kolejka' }
+
+/** Polish display name of a factory stage; unknown stages are shown as they are. */
+export function stageName(stage: string): string {
+  return STAGE_NAMES[stage] ?? stage
+}
