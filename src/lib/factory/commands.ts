@@ -52,6 +52,11 @@ export function commandAvailability(command: FactoryCommand, ctx: CommandContext
   }
 }
 
+/** Whether the app may offer the command as a button: the typed text is not known yet, so a non-empty one is assumed. */
+export function canOfferCommand(command: FactoryCommand, ctx: Omit<CommandContext, 'text'>): boolean {
+  return commandAvailability(command, { ...ctx, text: command === '/reject' ? '' : 'x' })?.available === true
+}
+
 export type ReleaseKind = 'patch' | 'minor' | 'major'
 
 export function releaseKind(arg?: string): ReleaseKind {
