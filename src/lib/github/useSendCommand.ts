@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { githubRequest } from './request'
 
-export type SendableCommand = '/change' | '/reject'
+export type SendableCommand = '/change' | '/reject' | '/plan'
 
 interface SendVariables {
   body: string
@@ -11,14 +11,14 @@ interface SendVariables {
 }
 
 /**
- * Sends a factory command as a comment in PR `pr` of `repo`.
+ * Sends a factory command as a comment in issue or PR `target` of `repo`.
  * `sent` stays true until the task query refreshes (`dataUpdatedAt` changes).
  */
-export function useSendCommand(repo: string, pr: number, dataUpdatedAt: number) {
+export function useSendCommand(repo: string, target: number, dataUpdatedAt: number) {
   const [sentAt, setSentAt] = useState<number | null>(null)
   const mutation = useMutation({
     mutationFn: ({ body }: SendVariables) =>
-      githubRequest({ method: 'POST', path: `/repos/${repo}/issues/${pr}/comments`, body: { body } }),
+      githubRequest({ method: 'POST', path: `/repos/${repo}/issues/${target}/comments`, body: { body } }),
     onSuccess: (_data, { at }) => setSentAt(at),
     networkMode: 'always',
   })

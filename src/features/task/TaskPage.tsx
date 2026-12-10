@@ -82,7 +82,14 @@ export function TaskPage() {
           <TaskFactsCard task={data} repo={fullName} dataUpdatedAt={dataUpdatedAt} />
         </aside>
         <div className="flex flex-col gap-4">
-          {data.attention?.kind === 'question' && <QuestionCard question={data.attention.question} />}
+          {data.attention?.kind === 'question' && (
+            <QuestionCard
+              question={data.attention.question}
+              repo={fullName}
+              task={data}
+              dataUpdatedAt={dataUpdatedAt}
+            />
+          )}
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
           {isQuestion && <SpecCard spec={data.spec} />}
           {!(hideEmpty && data.risk === null) && <RiskCard risk={data.risk} />}

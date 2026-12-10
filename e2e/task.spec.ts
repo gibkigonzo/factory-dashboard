@@ -35,6 +35,29 @@ test.describe('task screen', () => {
     await expect(page.getByText('Tekst obcego autora')).toHaveCount(0)
   })
 
+  const lastPost = (page: Page) => page.evaluate(() => localStorage.getItem('mock:last_post'))
+
+  test('answers the question with option A', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/40')
+    await page.getByRole('button', { name: 'Wybierz A' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Wysłano. Taśma odpowie za kilka minut.' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Wybierz B' })).toBeDisabled()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toEqual({
+      path: '/repos/wlasciciel/aplikacja-budzet/issues/40/comments',
+      body: { body: '/plan A' },
+    })
+  })
+
+  test('sends another answer', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/40')
+    await page.getByRole('button', { name: 'Inna odpowiedź' }).click()
+    await expect(page.getByRole('button', { name: 'Wyślij' })).toBeDisabled()
+    await page.getByLabel('Twoja odpowiedź').fill('wolę CSV')
+    await page.getByRole('button', { name: 'Wyślij' }).click()
+    await expect(page.getByText('Wysłano. Taśma odpowie za kilka minut.')).toBeVisible()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toMatchObject({ body: { body: '/plan wolę CSV' } })
+  })
+
   test('task with a question', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/40')
     await expect(page.getByText('Pytanie do Ciebie')).toBeVisible()
@@ -42,7 +65,7 @@ test.describe('task screen', () => {
     await expect(page.getByText('MT940', { exact: true })).toBeVisible()
     await expect(page.getByText('Najwięcej banków go eksportuje; mapowanie kolumn na bank.')).toBeVisible()
     await expect(page.getByText('rekomendacja')).toHaveCount(1)
-    await expect(page.getByRole('button', { name: /Wybierz|Inna odpowiedź/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Wybierz|Inna odpowiedź/ })).toHaveCount(4)
     await expect(page.getByText('Pytanie obcego autora')).toHaveCount(0)
   })
 
@@ -54,8 +77,6 @@ test.describe('task screen', () => {
     await expect(page.getByRole('button', { name: /Wznów zadanie|Odrzuć/ })).toHaveCount(0)
     await expect(page.getByText('Powód obcego autora')).toHaveCount(0)
   })
-
-  const lastPost = (page: Page) => page.evaluate(() => localStorage.getItem('mock:last_post'))
 
   test('sends /change from the decision card', async ({ page }) => {
     await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
