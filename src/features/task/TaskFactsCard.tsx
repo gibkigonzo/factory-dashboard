@@ -19,14 +19,19 @@ function stageOf(task: TaskDetails): string | null {
   return stage ? stageName(stage) : null
 }
 
-function ExternalAction({ href, icon, children }: { href: string; icon: ReactNode; children: string }) {
+function ExternalAction({
+  href,
+  icon,
+  variant = 'ghost',
+  children,
+}: {
+  href: string
+  icon: ReactNode
+  variant?: 'ghost' | 'default'
+  children: string
+}) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 lg:min-h-8')}
-    >
+    <a href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant }), 'min-h-11 lg:min-h-8')}>
       {icon}
       {children}
     </a>
@@ -87,15 +92,9 @@ export function TaskFactsCard({
       </CardHeader>
       <div className="flex flex-col gap-3 px-(--card-spacing)">
         {decision && task.pr && (
-          <a
-            href={task.pr.url}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(buttonVariants({ variant: 'default' }), 'min-h-11 lg:min-h-8')}
-          >
-            <GitMerge aria-hidden="true" />
+          <ExternalAction href={task.pr.url} icon={<GitMerge aria-hidden="true" />} variant="default">
             Scal na GitHubie
-          </a>
+          </ExternalAction>
         )}
         {open && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
         {hasFacts && (
