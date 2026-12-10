@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseLineProblems, parseUsage } from './costs'
+import { parseLineProblems, parseUsage, taskCost } from './costs'
 
 const pr = { repo: 'o/r', number: 7 }
 const bot = { login: 'github-actions[bot]' }
@@ -65,6 +65,39 @@ describe('parseUsage reads usage of ready-data', () => {
   it('usage of ready-data from another author is not counted', () => {
     const { value } = parseUsage(pr, { body: '', user: bot }, [ready(mallory)])
     expect(value).toEqual([])
+  })
+})
+
+describe('taskCost', () => {
+  const usage = (cost: number) => '<!-- factory:usage [{"stage":"x","cost_usd":' + String(cost) + '}] -->'
+  const issueComments = [{ id: 1, body: usage(0.5), user: bot }]
+
+  it('sums issue comments, PR body and PR comments', () => {
+    const total = taskCost(
+      'o/r',
+      { number: 5, comments: issueComments },
+      { number: 7, body: { body: usage(0.1), user: bot }, comments: [{ id: 2, body: usage(0.02), user: bot }] },
+    )
+    expect(total).toBeCloseTo(0.62)
+  })
+
+  it('works without a PR', () => {
+    expect(taskCost('o/r', { number: 5, comments: issueComments }, null)).toBeCloseTo(0.5)
+  })
+
+  it('is null without usage blocks or with only a foreign author', () => {
+    expect(taskCost('o/r', { number: 5, comments: [] }, null)).toBeNull()
+    expect(taskCost('o/r', { number: 5, comments: [{ id: 1, body: usage(1), user: mallory }] }, null)).toBeNull()
+  })
+
+  it('counts ready-data usage of a PR comment', () => {
+    const ready = '<!-- factory:ready-data {"usage":[{"stage":"review","cost_usd":0.28}]} -->'
+    const total = taskCost(
+      'o/r',
+      { number: 5, comments: [] },
+      { number: 7, body: { body: '', user: bot }, comments: [{ id: 3, body: ready, user: bot }] },
+    )
+    expect(total).toBeCloseTo(0.28)
   })
 })
 

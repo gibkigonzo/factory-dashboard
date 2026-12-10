@@ -174,6 +174,111 @@ describe('TaskPage', () => {
     expect(screen.getByText('Zablokowane')).toBeTruthy()
   })
 
+  describe('task facts card', () => {
+    const usage = (cost: number) => '<!-- factory:usage [{"stage":"x","cost_usd":' + String(cost) + '}] -->'
+    const blockedIssue = { ...issue, labels: [{ name: 'blocked' }] }
+    const blockComment = (stage: string) =>
+      bot(4, `<!-- factory:blocked-reason ${JSON.stringify({ stage, reason: 'Powód' })} -->`)
+    const questionIssue = { ...issue, labels: [{ name: 'blocked' }, { name: 'question' }] }
+    const questionComment = bot(
+      4,
+      `<!-- factory:question ${JSON.stringify({
+        stage: 'plan',
+        command: '/plan',
+        questions: [{ question: 'Który format?', options: ['CSV: Częsty', 'MT940'], recommended: 1 }],
+      })} -->`,
+    )
+
+    async function factValue(label: string): Promise<string | null> {
+      const term = await screen.findByText(label, { selector: 'dt' })
+      return term.nextElementSibling?.textContent ?? null
+    }
+
+    it('stage row shows the stage of the question and of the block', async () => {
+      mockGithub({ issue: questionIssue, comments: { '5': [questionComment] } })
+      renderTask()
+      expect(await factValue('Etap')).toBe('plan')
+      cleanup()
+
+      mockGithub({ issue: blockedIssue, comments: { '5': [blockComment('implement')] } })
+      renderTask()
+      expect(await factValue('Etap')).toBe('implementacja')
+      cleanup()
+
+      mockGithub({ issue: blockedIssue, comments: { '5': [blockComment('queue')] } })
+      renderTask()
+      expect(await factValue('Etap')).toBe('kolejka')
+    })
+
+    it('stage row is absent without a question and without a block', async () => {
+      mockGithub({ issue: { ...issue, labels: [{ name: 'planned' }] }, pulls: [pull] })
+      renderTask()
+      await screen.findByRole('link', { name: '#21' })
+      expect(screen.queryByText('Etap')).toBeNull()
+      cleanup()
+
+      mockGithub({ issue: blockedIssue })
+      renderTask()
+      await screen.findByText(/Nie znalazłem powodu blokady/)
+      expect(screen.queryByText('Etap')).toBeNull()
+    })
+
+    it('cost row sums usage of issue comments, PR body and PR comments', async () => {
+      mockGithub({
+        issue,
+        pulls: [{ ...pull, body: usage(0.1), user: { login: 'github-actions[bot]' } }],
+        comments: { '5': [bot(1, usage(0.5))], '21': [bot(2, usage(0.02))] },
+      })
+      renderTask()
+      expect(await factValue('Koszt')).toBe('$0,62')
+    })
+
+    it('cost row is absent without usage blocks', async () => {
+      mockGithub({ issue })
+      renderTask()
+      await screen.findByRole('heading', { name: 'Zadanie' })
+      expect(screen.queryByText('Koszt')).toBeNull()
+    })
+
+    it('blocked description shows only for a block', async () => {
+      const text = 'Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.'
+      mockGithub({ issue: blockedIssue, comments: { '5': [blockComment('implement')] } })
+      renderTask()
+      expect(await screen.findByText(text)).toBeTruthy()
+      cleanup()
+
+      mockGithub({ issue: questionIssue, comments: { '5': [questionComment] } })
+      renderTask()
+      await screen.findByRole('heading', { name: 'Który format?' })
+      expect(screen.queryByText(text)).toBeNull()
+      cleanup()
+
+      mockGithub({ issue })
+      renderTask()
+      await screen.findByRole('heading', { name: 'Zadanie' })
+      expect(screen.queryByText(text)).toBeNull()
+    })
+
+    it('blocked run log link replaces the issue link', async () => {
+      const log = `https://github.com/${REPO}/actions/runs/77`
+      mockGithub({ issue: blockedIssue, comments: { '5': [blockComment('implement'), bot(5, log)] } })
+      renderTask()
+      expect((await screen.findByRole('link', { name: 'Log przebiegu' })).getAttribute('href')).toBe(log)
+      expect(screen.queryByRole('link', { name: 'Issue na GitHubie' })).toBeNull()
+      cleanup()
+
+      mockGithub({ issue: blockedIssue, comments: { '5': [blockComment('implement')] } })
+      renderTask()
+      expect(await screen.findByRole('link', { name: 'Issue na GitHubie' })).toBeTruthy()
+      expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
+      cleanup()
+
+      mockGithub({ issue: questionIssue, comments: { '5': [questionComment] } })
+      renderTask()
+      expect(await screen.findByRole('link', { name: 'Issue na GitHubie' })).toBeTruthy()
+    })
+  })
+
   it('shows the plan card', async () => {
     mockGithub({ issue, comments: { '5': [planComment(4)] } })
     renderTask()
