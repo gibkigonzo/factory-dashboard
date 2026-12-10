@@ -1,4 +1,5 @@
 import { taskAttention, type TaskAttention } from '../factory/blocked'
+import { taskCost } from '../factory/costs'
 import { parsePlan, type Plan } from '../factory/plan'
 import { parseRiskAssessment, type RiskAssessment } from '../factory/risk'
 import { taskNumberFromBranch } from '../factory/tasks'
@@ -9,6 +10,8 @@ import { githubRequest } from './request'
 interface PullItem {
   number: number
   head: { ref: string }
+  body?: string | null
+  user?: { login: string }
 }
 
 export interface TaskDetails {
@@ -22,6 +25,7 @@ export interface TaskDetails {
   pr: { number: number; url: string } | null
   screenshotsUrl: string | null
   runLogUrl: string | null
+  cost: number | null
 }
 
 /** Details of task `number`; `null` when the issue does not exist or is a pull request. Errors reject the call. */
@@ -54,5 +58,16 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     pr: pull ? { number: pull.number, url: `https://github.com/${repo}/pull/${pull.number}` } : null,
     screenshotsUrl: pull ? screenshotsUrl(repo, pull.number, prComments) : null,
     runLogUrl: runLogUrl(repo, [...issueComments, ...prComments]),
+    cost: taskCost(
+      repo,
+      { number, comments: issueComments },
+      pull
+        ? {
+            number: pull.number,
+            body: { body: pull.body ?? '', user: { login: pull.user?.login ?? '' } },
+            comments: prComments,
+          }
+        : null,
+    ),
   }
 }

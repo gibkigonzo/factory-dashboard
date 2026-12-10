@@ -44,7 +44,21 @@ describe('fetchTask', () => {
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21` },
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
       runLogUrl: `https://github.com/${REPO}/actions/runs/77`,
+      cost: null,
     })
+  })
+
+  it('cost sums usage of issue comments, PR body and PR comments', async () => {
+    const usage = (cost: number) => '<!-- factory:usage [{"stage":"x","cost_usd":' + String(cost) + '}] -->'
+    mockGithub({
+      [`/repos/${REPO}/issues/5`]: issue,
+      [`/repos/${REPO}/pulls`]: [
+        { number: 21, head: { ref: 'factory/5-tytul' }, body: usage(0.1), user: { login: 'github-actions[bot]' } },
+      ],
+      [`/repos/${REPO}/issues/5/comments`]: [bot(1, usage(0.5))],
+      [`/repos/${REPO}/issues/21/comments`]: [bot(2, usage(0.02))],
+    })
+    expect((await fetchTask(REPO, 5))?.cost).toBeCloseTo(0.62)
   })
 
   it('has no PR and no links without a factory branch', async () => {

@@ -69,6 +69,25 @@ export function parseUsage(
   return { value, problems }
 }
 
+const NO_BODY: PrBody = { body: '', user: { login: TRUSTED_AUTHORS[0] ?? '' } }
+
+/**
+ * Total cost of a task: usage blocks in the issue comments plus those in the PR body and PR comments.
+ * `null` when there is no usage record at all.
+ */
+export function taskCost(
+  repo: string,
+  issue: { number: number; comments: PrComment[] },
+  pr: { number: number; body: PrBody; comments: PrComment[] } | null,
+  trusted: readonly string[] = TRUSTED_AUTHORS,
+): number | null {
+  const records = [
+    ...parseUsage({ repo, number: issue.number }, NO_BODY, issue.comments, trusted).value,
+    ...(pr ? parseUsage({ repo, number: pr.number }, pr.body, pr.comments, trusted).value : []),
+  ]
+  return records.length === 0 ? null : records.reduce((sum, r) => sum + r.cost, 0)
+}
+
 export function parseLineProblems(
   pr: PrRef,
   body: PrBody,
