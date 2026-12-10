@@ -21,7 +21,7 @@ function ExternalAction({ href, icon, children }: { href: string; icon: ReactNod
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 justify-start lg:min-h-8')}
+      className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 lg:min-h-8')}
     >
       {icon}
       {children}
