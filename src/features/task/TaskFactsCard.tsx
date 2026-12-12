@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { ExternalLink, FileText, GitMerge, Image } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { VerdictButtons } from '@/components/VerdictButtons'
-import { commandAvailability, type CommandContext } from '@/lib/factory/commands'
+import { canOfferCommand, type CommandContext } from '@/lib/factory/commands'
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -49,8 +49,8 @@ function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; d
     taskOpen: true,
     lineStopped: false,
   } satisfies Omit<CommandContext, 'text'>
-  const canChange = commandAvailability('/change', { ...ctx, text: 'x' })?.available === true
-  const canReject = commandAvailability('/reject', { ...ctx, text: '' })?.available === true
+  const canChange = canOfferCommand('/change', ctx)
+  const canReject = canOfferCommand('/reject', ctx)
   return (
     <VerdictButtons
       change={canChange}

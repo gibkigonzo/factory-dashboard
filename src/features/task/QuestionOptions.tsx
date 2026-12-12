@@ -1,8 +1,16 @@
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import type { Question } from '@/lib/factory/blocked'
 
-/** Options of one question: letter, name, description and the recommendation mark. */
-export function QuestionOptions({ question }: { question: Question }) {
+interface QuestionOptionsProps {
+  question: Question
+  /** Called with the letter of the chosen option; without it the options have no buttons. */
+  onChoose?: (letter: string) => void
+  disabled?: boolean
+}
+
+/** Options of one question: letter, name, description, the recommendation mark and the „Wybierz” button. */
+export function QuestionOptions({ question, onChoose, disabled = false }: QuestionOptionsProps) {
   return (
     <ul className="flex flex-col gap-2 px-(--card-spacing)">
       {question.options.map((option, index) => (
@@ -18,6 +26,17 @@ export function QuestionOptions({ question }: { question: Question }) {
             {question.recommended === index && <Badge variant="secondary">rekomendacja</Badge>}
           </div>
           {option.description !== '' && <p className="text-muted-foreground">{option.description}</p>}
+          {onChoose && (
+            <Button
+              type="button"
+              variant={question.recommended === index ? 'default' : 'outline'}
+              className="self-start"
+              disabled={disabled}
+              onClick={() => onChoose(option.letter)}
+            >
+              Wybierz {option.letter}
+            </Button>
+          )}
         </li>
       ))}
     </ul>

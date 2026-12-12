@@ -53,6 +53,15 @@ describe('useSendCommand', () => {
     ])
   })
 
+  it('posts /plan with the answer to the issue', async () => {
+    const requests = mockPost()
+    const { result } = setup()
+    await act(() => result.current.send('/plan', 'A'))
+    expect(requests).toEqual([
+      { method: 'POST', path: '/repos/wlasciciel/app/issues/21/comments', body: { body: '/plan A' } },
+    ])
+  })
+
   it('posts /reject without text', async () => {
     const requests = mockPost()
     const { result } = setup()

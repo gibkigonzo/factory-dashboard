@@ -1,5 +1,6 @@
 import { Pencil, X } from 'lucide-react'
 import { useId, useState } from 'react'
+import { CommandNotice } from '@/components/CommandNotice'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -23,8 +24,6 @@ interface VerdictButtonsProps {
   error: boolean
 }
 
-const ERROR_TEXT = 'Nie udało się wysłać. Spróbuj ponownie.'
-
 /** Owner's verdict on a task PR: ask for a change (with a note) or reject (after confirmation). */
 export function VerdictButtons({ change, reject, onSend, pending, sent, error }: VerdictButtonsProps) {
   const [changeOpen, setChangeOpen] = useState(false)
@@ -32,11 +31,7 @@ export function VerdictButtons({ change, reject, onSend, pending, sent, error }:
   const [text, setText] = useState('')
   const fieldId = useId()
   const emptyText = text.trim() === ''
-  const alert = error ? (
-    <p role="alert" className="text-sm text-destructive">
-      {ERROR_TEXT}
-    </p>
-  ) : null
+  const alert = error ? <CommandNotice kind="error" /> : null
 
   async function sendChange() {
     if (emptyText || pending) return
@@ -79,11 +74,7 @@ export function VerdictButtons({ change, reject, onSend, pending, sent, error }:
           </Button>
         )}
       </div>
-      {sent && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Wysłano. Taśma odpowie za kilka minut.
-        </p>
-      )}
+      {sent && <CommandNotice kind="sent" />}
       {!changeOpen && !rejectOpen && alert}
 
       <Dialog open={changeOpen} onOpenChange={setChangeOpen}>

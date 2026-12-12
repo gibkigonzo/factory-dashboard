@@ -13,6 +13,8 @@ function makeTask(extra: Partial<TaskDetails> = {}): TaskDetails {
     issueUrl: 'https://github.com/o/r/issues/5',
     spec: { goal: 'Cel', criteria: [] },
     plan: null,
+    labels: [],
+    open: true,
     attention: null,
     risk: null,
     pr: { number: 57, url: PR_URL, open: true, round: 2 },

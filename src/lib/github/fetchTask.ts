@@ -24,6 +24,8 @@ export interface TaskDetails {
   issueUrl: string
   spec: Spec
   plan: Plan | null
+  labels: string[]
+  open: boolean
   attention: TaskAttention | null
   risk: RiskAssessment | null
   pr: { number: number; url: string; open: boolean; round: number | null } | null
@@ -49,6 +51,7 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     }),
   ])
   if (!issue || issue.pull_request !== undefined) return null
+  const labels = issue.labels.map((label) => label.name)
   const pull = pulls.find((p) => taskNumberFromBranch(p.head.ref) === number)
   const [issueComments, prComments] = await Promise.all([
     fetchPrComments(repo, number),
@@ -60,10 +63,9 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     issueUrl: `https://github.com/${repo}/issues/${number}`,
     spec: parseSpec(issue.body),
     plan: parsePlan(issueComments),
-    attention: taskAttention(
-      issue.labels.map((label) => label.name),
-      issueComments,
-    ),
+    labels,
+    open: issue.state === 'open',
+    attention: taskAttention(labels, issueComments),
     risk: pull ? parseRiskAssessment(prComments, { repo, number: pull.number }) : null,
     pr: pull
       ? {

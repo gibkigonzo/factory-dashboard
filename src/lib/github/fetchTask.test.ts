@@ -39,6 +39,8 @@ describe('fetchTask', () => {
       issueUrl: `https://github.com/${REPO}/issues/5`,
       spec: { goal: 'Cel zadania', criteria: [] },
       plan: null,
+      labels: [],
+      open: true,
       attention: null,
       risk: null,
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21`, open: false, round: null },
