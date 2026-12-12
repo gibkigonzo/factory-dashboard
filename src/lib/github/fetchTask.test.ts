@@ -135,6 +135,7 @@ describe('fetchTask', () => {
       size: { lines: 10, files: 2 },
       level: 'Low',
       decisions: [],
+      dependencies: [],
     })
   })
 

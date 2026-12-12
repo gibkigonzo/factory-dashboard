@@ -35,6 +35,18 @@ describe('parsePlan', () => {
     const plan = parsePlan([comment(1, data('s', { decisions: [{ choice: 'a', reason: 'b', rejected: ['c', 'd'] }] }))])
     expect(plan?.decisions).toEqual([{ choice: 'a', reason: 'b', rejected: ['c', 'd'] }])
   })
+
+  it('reads dependencies with the npm ecosystem as default', () => {
+    const dependencies = [
+      { name: 'zod', version: '3.0.0' },
+      { name: 'serde', version: '1.0.0', ecosystem: 'cargo' },
+    ]
+    expect(parsePlan([comment(1, data('s', { dependencies }))])?.dependencies).toEqual([
+      { name: 'zod', version: '3.0.0', ecosystem: 'npm' },
+      { name: 'serde', version: '1.0.0', ecosystem: 'cargo' },
+    ])
+    expect(parsePlan([comment(1, data('s'))])?.dependencies).toEqual([])
+  })
 })
 
 describe('planEstimate', () => {
@@ -43,6 +55,7 @@ describe('planEstimate', () => {
     size: { lines, files },
     level: 'High',
     decisions: [],
+    dependencies: [],
   })
 
   it('inflects lines and files', () => {

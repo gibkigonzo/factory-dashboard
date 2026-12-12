@@ -60,6 +60,21 @@ export function PlanCard({ plan, repo, task, dataUpdatedAt }: PlanCardProps) {
         )}
         {canApprove && (
           <>
+            {plan !== null && plan.dependencies.length > 0 && (
+              <>
+                <p className="font-medium">Nowe zależności</p>
+                <ul aria-label="Nowe zależności" className="flex flex-col">
+                  {plan.dependencies.map((dependency) => (
+                    <CardListItem key={`${dependency.ecosystem}:${dependency.name}`}>
+                      <span className="font-medium">{dependency.name}</span>{' '}
+                      <span className="text-muted-foreground">
+                        {dependency.version} · {dependency.ecosystem}
+                      </span>
+                    </CardListItem>
+                  ))}
+                </ul>
+              </>
+            )}
             <Button
               type="button"
               className="w-full"

@@ -6,11 +6,18 @@ export interface PlanDecision {
   rejected: string[]
 }
 
+export interface PlanDependency {
+  name: string
+  version: string
+  ecosystem: string
+}
+
 export interface Plan {
   summary: string
   size: { lines: number; files: number }
   level: string
   decisions: PlanDecision[]
+  dependencies: PlanDependency[]
 }
 
 const PLAN_MARKER = '<!-- factory:plan -->'
@@ -27,6 +34,13 @@ function parseDecision(value: unknown): PlanDecision | null {
     ? value.rejected.filter((item): item is string => typeof item === 'string')
     : []
   return { choice, reason: str(value.reason) ?? '', rejected }
+}
+
+function parseDependency(value: unknown): PlanDependency | null {
+  if (!isRecord(value)) return null
+  const name = str(value.name)
+  if (name === null) return null
+  return { name, version: str(value.version) ?? '', ecosystem: str(value.ecosystem) ?? 'npm' }
 }
 
 function parsePlanJson(body: string): Plan | null {
@@ -46,7 +60,10 @@ function parsePlanJson(body: string): Plan | null {
   const decisions = Array.isArray(data.decisions)
     ? data.decisions.map(parseDecision).filter((d): d is PlanDecision => d !== null)
     : []
-  return { summary, size: { lines, files }, level, decisions }
+  const dependencies = Array.isArray(data.dependencies)
+    ? data.dependencies.map(parseDependency).filter((d): d is PlanDependency => d !== null)
+    : []
+  return { summary, size: { lines, files }, level, decisions, dependencies }
 }
 
 /** Plan from the newest trusted `factory:plan` comment; `null` when there is none or its JSON is unusable. */

@@ -12,6 +12,7 @@ const plan: Plan = {
   size: { lines: 90, files: 4 },
   level: 'Medium',
   decisions: [],
+  dependencies: [],
 }
 
 type CardTask = Pick<TaskDetails, 'number' | 'labels' | 'open' | 'pr'>
@@ -20,11 +21,11 @@ function makeTask(extra: Partial<CardTask> = {}): CardTask {
   return { number: 41, labels: ['needs-approval'], open: true, pr: null, ...extra }
 }
 
-function renderCard(task = makeTask(), at = 1) {
+function renderCard(task = makeTask(), at = 1, card: Plan = plan) {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
   const ui = (updatedAt: number) => (
     <QueryClientProvider client={client}>
-      <PlanCard plan={plan} repo="o/r" task={task} dataUpdatedAt={updatedAt} />
+      <PlanCard plan={card} repo="o/r" task={task} dataUpdatedAt={updatedAt} />
     </QueryClientProvider>
   )
   const result = render(ui(at))
@@ -61,6 +62,27 @@ describe('PlanCard', () => {
       renderCard(makeTask(extra))
       expect(screen.queryByRole('button', { name: 'Zatwierdź plan' })).toBeNull()
     }
+  })
+
+  it('lists new dependencies above the approve button', () => {
+    renderCard(makeTask(), 1, {
+      ...plan,
+      dependencies: [
+        { name: 'zod', version: '3.25.0', ecosystem: 'npm' },
+        { name: 'serde', version: '1.0.200', ecosystem: 'cargo' },
+      ],
+    })
+    const items = screen.getAllByRole('listitem').map((item) => item.textContent)
+    expect(items).toEqual(['zod 3.25.0 · npm', 'serde 1.0.200 · cargo'])
+    const list = screen.getByRole('list', { name: 'Nowe zależności' })
+    const button = screen.getByRole('button', { name: 'Zatwierdź plan' })
+    expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('has no dependency list without dependencies', () => {
+    renderCard()
+    expect(screen.queryByText('Nowe zależności')).toBeNull()
+    expect(screen.queryByRole('list', { name: 'Nowe zależności' })).toBeNull()
   })
 
   it('sends /approve', async () => {
