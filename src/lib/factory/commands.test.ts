@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { commandAvailability, releaseKind, type CommandContext } from './commands'
+import { canResumeTask, commandAvailability, releaseKind, type CommandContext } from './commands'
 
 const ctx = (extra: Partial<CommandContext> = {}): CommandContext => ({
   place: 'issue',
@@ -9,6 +9,16 @@ const ctx = (extra: Partial<CommandContext> = {}): CommandContext => ({
   lineStopped: false,
   text: '',
   ...extra,
+})
+
+describe('canResumeTask', () => {
+  it('is true only for an open task with blocked and without question or rejected', () => {
+    expect(canResumeTask(['blocked'], true)).toBe(true)
+    expect(canResumeTask(['blocked', 'question'], true)).toBe(false)
+    expect(canResumeTask(['blocked', 'rejected'], true)).toBe(false)
+    expect(canResumeTask(['blocked'], false)).toBe(false)
+    expect(canResumeTask(['ready'], true)).toBe(false)
+  })
 })
 
 describe('commands', () => {

@@ -57,6 +57,14 @@ export function canOfferCommand(command: FactoryCommand, ctx: Omit<CommandContex
   return commandAvailability(command, { ...ctx, text: command === '/reject' ? '' : 'x' })?.available === true
 }
 
+/**
+ * „Wznów zadanie” adds the `ready` label back: offered for an open blocked task
+ * that is not waiting for an answer (`question`) and was not rejected.
+ */
+export function canResumeTask(labels: string[], taskOpen: boolean): boolean {
+  return taskOpen && labels.includes('blocked') && !labels.includes('question') && !labels.includes('rejected')
+}
+
 export type ReleaseKind = 'patch' | 'minor' | 'major'
 
 export function releaseKind(arg?: string): ReleaseKind {

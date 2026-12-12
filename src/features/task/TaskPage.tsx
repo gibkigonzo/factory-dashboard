@@ -93,7 +93,9 @@ export function TaskPage() {
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
           {isQuestion && <SpecCard spec={data.spec} />}
           {!(hideEmpty && data.risk === null) && <RiskCard risk={data.risk} />}
-          {!(hideEmpty && data.plan === null) && <PlanCard plan={data.plan} />}
+          {!(hideEmpty && data.plan === null) && (
+            <PlanCard plan={data.plan} repo={fullName} task={data} dataUpdatedAt={dataUpdatedAt} />
+          )}
           {!isQuestion && <SpecCard spec={data.spec} />}
         </div>
       </div>
