@@ -43,6 +43,19 @@ function parseDependency(value: unknown): PlanDependency | null {
   return { name, version: str(value.version) ?? '', ecosystem: str(value.ecosystem) ?? 'npm' }
 }
 
+/** Dependencies from the hidden `factory:plan-data` block (the tool contract); none when it is missing or broken. */
+function parseDependencies(body: string): PlanDependency[] {
+  const match = /<!--\s*factory:plan-data\s+([\s\S]*?)\s*-->/.exec(body)
+  if (!match) return []
+  try {
+    const data: unknown = JSON.parse(match[1] ?? '')
+    if (!isRecord(data) || !Array.isArray(data.dependencies)) return []
+    return data.dependencies.map(parseDependency).filter((d): d is PlanDependency => d !== null)
+  } catch {
+    return []
+  }
+}
+
 function parsePlanJson(body: string): Plan | null {
   const match = /```json\s*\n([\s\S]*?)\n\s*```/.exec(body)
   if (!match) return null
@@ -60,10 +73,7 @@ function parsePlanJson(body: string): Plan | null {
   const decisions = Array.isArray(data.decisions)
     ? data.decisions.map(parseDecision).filter((d): d is PlanDecision => d !== null)
     : []
-  const dependencies = Array.isArray(data.dependencies)
-    ? data.dependencies.map(parseDependency).filter((d): d is PlanDependency => d !== null)
-    : []
-  return { summary, size: { lines, files }, level, decisions, dependencies }
+  return { summary, size: { lines, files }, level, decisions, dependencies: parseDependencies(body) }
 }
 
 /** Plan from the newest trusted `factory:plan` comment; `null` when there is none or its JSON is unusable. */

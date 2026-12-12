@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { parsePlan, planEstimate, type Plan } from './plan'
 
-const data = (summary: string, extra: object = {}) =>
-  '<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n' +
-  JSON.stringify({ summary, size: { lines: 5, files: 2 }, expected_level: 'Low', decisions: [], ...extra }) +
-  '\n```\n</details>'
+const data = (summary: string, extra: { dependencies?: object[]; decisions?: object[] } = {}, planData = true) => {
+  const { dependencies, ...rest } = extra
+  const json = JSON.stringify({ summary, size: { lines: 5, files: 2 }, expected_level: 'Low', decisions: [], ...rest })
+  const hidden = planData
+    ? `<!-- factory:plan-data ${JSON.stringify({ summary, dependencies: dependencies ?? [] })} -->\n`
+    : ''
+  return `<!-- factory:plan -->\n${hidden}<details><summary>JSON</summary>\n\n\`\`\`json\n${json}\n\`\`\`\n</details>`
+}
 const comment = (id: number, body: string, login = 'github-actions[bot]') => ({ id, body, user: { login } })
 
 describe('parsePlan', () => {
@@ -46,6 +50,19 @@ describe('parsePlan', () => {
       { name: 'serde', version: '1.0.0', ecosystem: 'cargo' },
     ])
     expect(parsePlan([comment(1, data('s'))])?.dependencies).toEqual([])
+  })
+
+  it('ignores dependencies in the json block when plan-data is missing', () => {
+    const body = data('s', {}, false).replace(
+      '"decisions":[]',
+      '"decisions":[],"dependencies":[{"name":"zod","version":"3"}]',
+    )
+    expect(parsePlan([comment(1, body)])?.dependencies).toEqual([])
+  })
+
+  it('treats a broken plan-data block as no dependencies', () => {
+    const body = data('s').replace(/<!-- factory:plan-data .*? -->/, '<!-- factory:plan-data {nie json -->')
+    expect(parsePlan([comment(1, body)])?.dependencies).toEqual([])
   })
 })
 
