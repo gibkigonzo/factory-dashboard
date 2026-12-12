@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render, screen } from '@testing-library/react'
+import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { TaskDetails } from '@/lib/github/fetchTask'
 import { TaskFactsCard } from './TaskFactsCard'
@@ -36,7 +38,10 @@ function renderCard(task: TaskDetails) {
 }
 
 describe('TaskFactsCard', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    clearMocks()
+  })
 
   it.each(['review', 'split'] as const)('title follows the review action: %s gives the decision card', (action) => {
     renderCard(makeTask({ review: { level: 'Low', action } }))
@@ -76,6 +81,76 @@ describe('TaskFactsCard', () => {
     cleanup()
     renderCard(makeTask({ pr: { number: 57, url: PR_URL, open: true, round: null } }))
     expect(screen.queryByText('Runda')).toBeNull()
+  })
+
+  it('blocked actions visibility', () => {
+    const blocked = {
+      pr: null,
+      review: null,
+      labels: ['blocked'],
+      attention: { kind: 'blocked' as const, block: null },
+    }
+    renderCard(makeTask(blocked))
+    expect(screen.getByRole('button', { name: 'Wznów zadanie' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Odrzuć' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Poproś o zmianę' })).toBeNull()
+    cleanup()
+    renderCard(makeTask({ ...blocked, labels: ['blocked', 'rejected'] }))
+    expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
+    cleanup()
+    renderCard(makeTask({ ...blocked, open: false }))
+    expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+    cleanup()
+    renderCard(makeTask({ pr: null, review: null, labels: ['ready'] }))
+    expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+  })
+
+  it('blocked reject needs confirmation', async () => {
+    const requests: { path: string; body?: unknown }[] = []
+    mockIPC((_command, args) => {
+      requests.push((args as { request: { path: string; body?: unknown } }).request)
+      return { status: 201, body: { id: 1 } }
+    })
+    renderCard(makeTask({ pr: null, review: null, labels: ['blocked'], attention: { kind: 'blocked', block: null } }))
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Odrzuć' }))
+    expect(screen.getByRole('dialog', { name: 'Odrzucić zadanie?' })).toBeTruthy()
+    expect(requests).toEqual([])
+    await user.click(screen.getByRole('button', { name: 'Anuluj' }))
+    expect(requests).toEqual([])
+    await user.click(screen.getByRole('button', { name: 'Odrzuć' }))
+    await user.click(screen.getByRole('button', { name: 'Odrzuć' }))
+    expect(requests).toEqual([{ method: 'POST', path: '/repos/o/r/issues/5/comments', body: { body: '/reject' } }])
+    expect((await screen.findByRole('status')).textContent).toBe('Wysłano. Taśma odpowie za kilka minut.')
+  })
+
+  it('blocked task with an open PR shows the blocked actions, not the PR verdict', async () => {
+    const requests: { path: string; body?: unknown }[] = []
+    mockIPC((_command, args) => {
+      requests.push((args as { request: { path: string; body?: unknown } }).request)
+      return { status: 201, body: { id: 1 } }
+    })
+    renderCard(makeTask({ review: null, labels: ['blocked'], attention: { kind: 'blocked', block: null } }))
+    expect(screen.getByRole('button', { name: 'Wznów zadanie' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Poproś o zmianę' })).toBeNull()
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Odrzuć' }))
+    await user.click(
+      within(screen.getByRole('dialog', { name: 'Odrzucić zadanie?' })).getByRole('button', { name: 'Odrzuć' }),
+    )
+    expect(requests).toEqual([{ method: 'POST', path: '/repos/o/r/issues/5/comments', body: { body: '/reject' } }])
+  })
+
+  it('resume error shows the error notice, not the sent one', async () => {
+    mockIPC(() => {
+      throw new Error('network')
+    })
+    renderCard(makeTask({ pr: null, review: null, labels: ['blocked'], attention: { kind: 'blocked', block: null } }))
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Wznów zadanie' }))
+    expect((await screen.findByRole('alert')).textContent).toBe('Nie udało się wysłać. Spróbuj ponownie.')
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   it('merge link and verdict buttons', () => {

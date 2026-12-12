@@ -47,6 +47,21 @@ describe('VerdictButtons', () => {
     expect(onSend).toHaveBeenCalledExactlyOnceWith('/reject')
   })
 
+  it('resume variant shows „Wznów zadanie” first and calls onResume', async () => {
+    const onResume = vi.fn(() => Promise.resolve(true))
+    const { onSend, user } = setup({ change: false, onResume })
+    const names = screen.getAllByRole('button').map((button) => button.textContent)
+    expect(names).toEqual(['Wznów zadanie', 'Odrzuć'])
+    await user.click(screen.getByRole('button', { name: 'Wznów zadanie' }))
+    expect(onResume).toHaveBeenCalledOnce()
+    expect(onSend).not.toHaveBeenCalled()
+  })
+
+  it('resume button is disabled after sending', () => {
+    setup({ change: false, onResume: () => Promise.resolve(true), sent: true })
+    expect((screen.getByRole('button', { name: 'Wznów zadanie' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
   it('sent state', () => {
     setup({ sent: true })
     expect(screen.getByRole('status').textContent).toBe('Wysłano. Taśma odpowie za kilka minut.')

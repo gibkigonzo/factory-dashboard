@@ -69,6 +69,37 @@ describe('useSendCommand', () => {
     expect(requests[0]?.body).toEqual({ body: '/reject' })
   })
 
+  it('posts /approve to the issue', async () => {
+    const requests = mockPost()
+    const { result } = setup()
+    await act(() => result.current.send('/approve'))
+    expect(requests).toEqual([
+      { method: 'POST', path: '/repos/wlasciciel/app/issues/21/comments', body: { body: '/approve' } },
+    ])
+  })
+
+  it('resume posts the ready label and no comment', async () => {
+    const requests = mockPost()
+    const { result } = setup()
+    await act(() => result.current.resume())
+    expect(requests).toEqual([
+      { method: 'POST', path: '/repos/wlasciciel/app/issues/21/labels', body: { labels: ['ready'] } },
+    ])
+    await waitFor(() => expect(result.current.sent).toBe(true))
+  })
+
+  it('resume error is reported without sent', async () => {
+    mockPost(true)
+    const { result } = setup()
+    let ok = true
+    await act(async () => {
+      ok = await result.current.resume()
+    })
+    expect(ok).toBe(false)
+    await waitFor(() => expect(result.current.error).toBe(true))
+    expect(result.current.sent).toBe(false)
+  })
+
   it('sent until next refresh', async () => {
     mockPost()
     const { result, rerender } = setup(1)
