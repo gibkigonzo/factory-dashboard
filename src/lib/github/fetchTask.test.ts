@@ -43,6 +43,7 @@ describe('fetchTask', () => {
       open: true,
       attention: null,
       risk: null,
+      followUps: [],
       pr: { number: 21, url: `https://github.com/${REPO}/pull/21`, open: false, round: null },
       review: null,
       screenshotsUrl: `https://github.com/${REPO}/pull/21#issuecomment-8`,
@@ -156,6 +157,29 @@ describe('fetchTask', () => {
       [`/repos/${REPO}/issues/21/comments`]: [bot(4, riskReport)],
     })
     expect((await fetchTask(REPO, 5))?.risk).toMatchObject({ level: 'Low', top: 'Mały' })
+  })
+
+  const followUpReport =
+    '<!-- factory:report -->\n<!-- factory:follow-up ' +
+    JSON.stringify([{ perspective: 'security', level: 'medium', summary: 'Uwaga' }]) +
+    ' -->'
+
+  it('follow-ups: open PR with a report has them, closed PR or no PR has none', async () => {
+    const scenario = (pulls: unknown[]) =>
+      mockGithub({
+        [`/repos/${REPO}/issues/5`]: issue,
+        [`/repos/${REPO}/pulls`]: pulls,
+        [`/repos/${REPO}/issues/5/comments`]: [bot(3, followUpReport)],
+        [`/repos/${REPO}/issues/21/comments`]: [bot(4, followUpReport)],
+      })
+    scenario([{ number: 21, state: 'open', head: { ref: 'factory/5-tytul' } }])
+    expect((await fetchTask(REPO, 5))?.followUps).toEqual([
+      { perspective: 'security', level: 'medium', summary: 'Uwaga' },
+    ])
+    scenario([{ number: 21, state: 'closed', head: { ref: 'factory/5-tytul' } }])
+    expect((await fetchTask(REPO, 5))?.followUps).toEqual([])
+    scenario([])
+    expect((await fetchTask(REPO, 5))?.followUps).toEqual([])
   })
 
   it('task without PR has no risk assessment', async () => {

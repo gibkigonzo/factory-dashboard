@@ -1,5 +1,6 @@
 import { taskAttention, type TaskAttention } from '../factory/blocked'
 import { taskCost } from '../factory/costs'
+import { parseFollowUps, type FollowUp } from '../factory/followUp'
 import { parsePlan, type Plan } from '../factory/plan'
 import type { PrComment } from '../factory/blocks'
 import { parseReview, prRound, type Review } from '../factory/review'
@@ -28,6 +29,7 @@ export interface TaskDetails {
   open: boolean
   attention: TaskAttention | null
   risk: RiskAssessment | null
+  followUps: FollowUp[]
   pr: { number: number; url: string; open: boolean; round: number | null } | null
   review: Pick<Review, 'level' | 'action'> | null
   screenshotsUrl: string | null
@@ -67,6 +69,7 @@ export async function fetchTask(repo: string, number: number): Promise<TaskDetai
     open: issue.state === 'open',
     attention: taskAttention(labels, issueComments),
     risk: pull ? parseRiskAssessment(prComments, { repo, number: pull.number }) : null,
+    followUps: pull && pull.state === 'open' ? parseFollowUps(prComments, { repo, number: pull.number }) : [],
     pr: pull
       ? {
           number: pull.number,
