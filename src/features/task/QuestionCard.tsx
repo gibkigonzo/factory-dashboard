@@ -70,7 +70,7 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
           {canAnswer && (
             <>
               <OtherAnswer
-                onSend={(text) => commands.send('/plan', text)}
+                onSend={(text) => commands.send('/plan', several ? `${index + 1}: ${text.trim()}` : text)}
                 disabled={commands.sent || commands.pending}
               />
               {commands.sent && <CommandNotice kind="sent" className="px-(--card-spacing)" />}

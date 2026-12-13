@@ -125,6 +125,28 @@ describe('QuestionCard', () => {
     expect(requests[0]?.body).toEqual({ body: '/plan wolę CSV' })
   })
 
+  it('sends /plan N: with another answer for the N-th of several questions', async () => {
+    const requests = mockPost()
+    const [first] = question.questions
+    renderCard({ question: { ...question, questions: [first!, { ...first!, text: 'Drugie pytanie?' }] } })
+    await userEvent.click(screen.getAllByRole('button', { name: 'Inna odpowiedź' })[1]!)
+    await userEvent.type(screen.getByLabelText('Twoja odpowiedź'), '  tylko CSV  ')
+    await userEvent.click(screen.getByRole('button', { name: 'Wyślij' }))
+    await waitFor(() => expect(requests).toHaveLength(1))
+    expect(requests[0]?.body).toEqual({ body: '/plan 2: tylko CSV' })
+  })
+
+  it('sends /plan 1: with another answer for the first of several questions', async () => {
+    const requests = mockPost()
+    const [first] = question.questions
+    renderCard({ question: { ...question, questions: [first!, { ...first!, text: 'Drugie pytanie?' }] } })
+    await userEvent.click(screen.getAllByRole('button', { name: 'Inna odpowiedź' })[0]!)
+    await userEvent.type(screen.getByLabelText('Twoja odpowiedź'), 'wolę CSV')
+    await userEvent.click(screen.getByRole('button', { name: 'Wyślij' }))
+    await waitFor(() => expect(requests).toHaveLength(1))
+    expect(requests[0]?.body).toEqual({ body: '/plan 1: wolę CSV' })
+  })
+
   it('empty other answer sends nothing', async () => {
     const requests = mockPost()
     renderCard()
