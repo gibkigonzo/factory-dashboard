@@ -1,5 +1,6 @@
-/* Wspólny układ makiet ekranu zadania: task.html (PR czeka na decyzję), task-question.html (pytanie taśmy) i
-   task-blocked.html (zadanie zablokowane). */
+/* Wspólny układ makiet ekranu zadania: task.html (PR czeka na decyzję), task-question.html (pytanie taśmy),
+   task-blocked.html (zadanie zablokowane), task-approval.html (plan czeka na zgodę) oraz okna task-change.html
+   („Poproś o zmianę”) i task-reject.html („Odrzucić zadanie?”). */
 
 .task-badges {
   display: flex;
@@ -36,15 +37,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-}
-
-.button-destructive {
-  background: color-mix(in oklch, var(--destructive) 10%, transparent);
-  color: var(--destructive);
-}
-
-.button-destructive:hover {
-  background: color-mix(in oklch, var(--destructive) 20%, transparent);
 }
 
 .facts {
