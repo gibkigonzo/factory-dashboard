@@ -43,28 +43,25 @@ function parseDependency(value: unknown): PlanDependency | null {
   return { name, version: str(value.version) ?? '', ecosystem: str(value.ecosystem) ?? 'npm' }
 }
 
-/** Dependencies from the hidden `factory:plan-data` block (the tool contract); none when it is missing or broken. */
-function parseDependencies(body: string): PlanDependency[] {
+/** The hidden `factory:plan-data` block (the tool contract); `null` when it is missing or broken. */
+function parsePlanData(body: string): Record<string, unknown> | null {
   const match = /<!--\s*factory:plan-data\s+([\s\S]*?)\s*-->/.exec(body)
-  if (!match) return []
+  if (!match) return null
   try {
     const data: unknown = JSON.parse(match[1] ?? '')
-    if (!isRecord(data) || !Array.isArray(data.dependencies)) return []
-    return data.dependencies.map(parseDependency).filter((d): d is PlanDependency => d !== null)
-  } catch {
-    return []
-  }
-}
-
-function parsePlanJson(body: string): Plan | null {
-  const match = /```json\s*\n([\s\S]*?)\n\s*```/.exec(body)
-  if (!match) return null
-  let data: unknown
-  try {
-    data = JSON.parse(match[1] ?? '')
+    return isRecord(data) ? data : null
   } catch {
     return null
   }
+}
+
+function parseDependencies(data: Record<string, unknown> | null): PlanDependency[] {
+  if (!data || !Array.isArray(data.dependencies)) return []
+  return data.dependencies.map(parseDependency).filter((d): d is PlanDependency => d !== null)
+}
+
+/** Plan from a record with the plan fields; `null` when any required field is missing. */
+function planFromData(data: unknown, dependencies: PlanDependency[]): Plan | null {
   if (!isRecord(data) || !isRecord(data.size)) return null
   const summary = str(data.summary)
   const level = str(data.expected_level)
@@ -73,15 +70,29 @@ function parsePlanJson(body: string): Plan | null {
   const decisions = Array.isArray(data.decisions)
     ? data.decisions.map(parseDecision).filter((d): d is PlanDecision => d !== null)
     : []
-  return { summary, size: { lines, files }, level, decisions, dependencies: parseDependencies(body) }
+  return { summary, size: { lines, files }, level, decisions, dependencies }
 }
 
-/** Plan from the newest trusted `factory:plan` comment; `null` when there is none or its JSON is unusable. */
+/** Fallback for plans from before `factory:plan-data` carried the plan fields. */
+function parsePlanJson(body: string, dependencies: PlanDependency[]): Plan | null {
+  const match = /```json\s*\n([\s\S]*?)\n\s*```/.exec(body)
+  if (!match) return null
+  try {
+    return planFromData(JSON.parse(match[1] ?? ''), dependencies)
+  } catch {
+    return null
+  }
+}
+
+/** Plan from the newest trusted `factory:plan` comment; `null` when there is none or it has no usable plan fields. */
 export function parsePlan(comments: PrComment[]): Plan | null {
   const newest = comments
     .filter((c) => TRUSTED_AUTHORS.includes(c.user.login) && c.body.includes(PLAN_MARKER))
     .sort((a, b) => b.id - a.id)[0]
-  return newest ? parsePlanJson(newest.body) : null
+  if (!newest) return null
+  const data = parsePlanData(newest.body)
+  const dependencies = parseDependencies(data)
+  return planFromData(data, dependencies) ?? parsePlanJson(newest.body, dependencies)
 }
 
 const plurals = new Intl.PluralRules('pl')
