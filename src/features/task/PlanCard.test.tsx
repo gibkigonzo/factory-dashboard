@@ -3,7 +3,7 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Plan } from '@/lib/factory/plan'
+import { parsePlan, type Plan } from '@/lib/factory/plan'
 import type { TaskDetails } from '@/lib/github/fetchTask'
 import { PlanCard } from './PlanCard'
 
@@ -21,7 +21,7 @@ function makeTask(extra: Partial<CardTask> = {}): CardTask {
   return { number: 41, labels: ['needs-approval'], open: true, pr: null, ...extra }
 }
 
-function renderCard(task = makeTask(), at = 1, card: Plan = plan) {
+function renderCard(task = makeTask(), at = 1, card: Plan | null = plan) {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
   const ui = (updatedAt: number) => (
     <QueryClientProvider client={client}>
@@ -62,6 +62,13 @@ describe('PlanCard', () => {
       renderCard(makeTask(extra))
       expect(screen.queryByRole('button', { name: 'Zatwierdź plan' })).toBeNull()
     }
+  })
+
+  it('shows no-plan text for a plan comment without both blocks', () => {
+    const parsed = parsePlan([{ id: 1, body: '<!-- factory:plan -->', user: { login: 'github-actions[bot]' } }])
+    expect(parsed).toBeNull()
+    renderCard(makeTask(), 1, parsed)
+    expect(screen.getByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
   })
 
   it('lists new dependencies above the approve button', () => {

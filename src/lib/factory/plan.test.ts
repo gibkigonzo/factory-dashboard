@@ -11,7 +11,75 @@ const data = (summary: string, extra: { dependencies?: object[]; decisions?: obj
 }
 const comment = (id: number, body: string, login = 'github-actions[bot]') => ({ id, body, user: { login } })
 
+const full = (extra: object = {}) => ({
+  summary: 'z plan-data',
+  size: { lines: 40, files: 3 },
+  expected_level: 'Medium',
+  decisions: [{ choice: 'x', reason: 'y', rejected: ['z'] }],
+  dependencies: [],
+  ...extra,
+})
+const jsonBlock =
+  '```json\n' +
+  JSON.stringify({ summary: 'z json', size: { lines: 1, files: 1 }, expected_level: 'Low', decisions: [] }) +
+  '\n```'
+const newFormat = (planData: object, withJson = false) =>
+  `<!-- factory:plan -->\n<!-- factory:plan-data ${JSON.stringify(planData)} -->\n${withJson ? jsonBlock : ''}`
+
 describe('parsePlan', () => {
+  it('reads summary, estimate, level and decisions from plan-data', () => {
+    const plan = parsePlan([comment(1, newFormat(full()))])
+    expect(plan?.summary).toBe('z plan-data')
+    expect(plan?.decisions).toEqual([{ choice: 'x', reason: 'y', rejected: ['z'] }])
+    expect(plan && planEstimate(plan)).toBe('Szacunek: 40 linii, 3 pliki · prognoza Medium')
+    expect(parsePlan([comment(1, newFormat(full({ decisions: [] })))])?.decisions).toEqual([])
+  })
+
+  it('prefers plan-data over the json block', () => {
+    const plan = parsePlan([comment(1, newFormat(full(), true))])
+    expect(plan).toMatchObject({ summary: 'z plan-data', size: { lines: 40, files: 3 }, level: 'Medium' })
+  })
+
+  it('takes the newest trusted plan comment in the new format', () => {
+    const plan = parsePlan([
+      comment(1, newFormat(full({ summary: 'stary' }))),
+      comment(2, newFormat(full({ summary: 'nowy' }))),
+      comment(3, newFormat(full({ summary: 'obcy' })), 'ktos'),
+    ])
+    expect(plan?.summary).toBe('nowy')
+  })
+
+  it('falls back to the json block when plan-data lacks plan fields', () => {
+    const deps = [{ name: 'zod', version: '3' }]
+    const only = parsePlan([comment(1, newFormat({ dependencies: deps }, true))])
+    expect(only).toMatchObject({ summary: 'z json', size: { lines: 1, files: 1 }, level: 'Low' })
+    expect(only?.dependencies).toEqual([{ name: 'zod', version: '3', ecosystem: 'npm' }])
+    const partial: Record<string, unknown> = full()
+    delete partial.size
+    expect(parsePlan([comment(1, newFormat(partial, true))])?.summary).toBe('z json')
+    expect(parsePlan([comment(1, `<!-- factory:plan -->\n${jsonBlock}`)])).toMatchObject({
+      summary: 'z json',
+      dependencies: [],
+    })
+  })
+
+  it('treats a plan comment without both blocks as no plan', () => {
+    expect(parsePlan([comment(1, '<!-- factory:plan -->')])).toBeNull()
+    expect(parsePlan([comment(1, '<!-- factory:plan -->\n<!-- factory:plan-data {nie json -->')])).toBeNull()
+    expect(parsePlan([comment(1, newFormat({ dependencies: [] }) + '```json\n{nie\n```')])).toBeNull()
+  })
+
+  it('reads new-format dependencies with the npm ecosystem as default', () => {
+    const dependencies = [
+      { name: 'zod', version: '3.0.0' },
+      { name: 'serde', version: '1.0.0', ecosystem: 'cargo' },
+    ]
+    expect(parsePlan([comment(1, newFormat(full({ dependencies })))])?.dependencies).toEqual([
+      { name: 'zod', version: '3.0.0', ecosystem: 'npm' },
+      { name: 'serde', version: '1.0.0', ecosystem: 'cargo' },
+    ])
+  })
+
   it('takes the newest trusted plan comment', () => {
     const plan = parsePlan([comment(1, data('stary')), comment(3, data('nowy')), comment(2, data('środek'))])
     expect(plan?.summary).toBe('nowy')
