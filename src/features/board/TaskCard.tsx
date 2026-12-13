@@ -5,7 +5,8 @@ import { RiskBadge } from '@/components/RiskBadge'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { BoardTask } from '@/lib/factory/boardModel'
-import { costText, roundText } from './format'
+import { costText } from '@/lib/factory/costs'
+import { roundText } from './format'
 
 export function TaskCard({ task, project }: { task: BoardTask; project: string }) {
   const hasMeta = task.badge !== undefined || task.level !== undefined

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { LineBadge } from '@/components/LineBadge'
 import { Card, CardTitle } from '@/components/ui/card'
 import type { ProjectCard as ProjectCardData } from '@/lib/factory/projectCard'
-import { relativeTime } from './format'
+import { relativeTime } from '@/lib/relativeTime'
 
 interface ProjectCardProps {
   card: ProjectCardData

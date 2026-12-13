@@ -6,7 +6,7 @@ import { canOfferCommand, canResumeTask, type CommandContext } from '@/lib/facto
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { costText } from '@/features/board/format'
+import { costText } from '@/lib/factory/costs'
 import { levelDescription, MAX_REVIEW_ROUNDS } from '@/lib/factory/review'
 import { stageName } from '@/lib/factory/taskDetails'
 import type { TaskDetails } from '@/lib/github/fetchTask'
