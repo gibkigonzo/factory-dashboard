@@ -1,5 +1,5 @@
 /* Wspólny szkielet makiet ekranów po zalogowaniu, według Design Systemu aplikacji: nawigacja, nagłówek ekranu i wspólne
-   elementy (Button, Card, Badge, Progress, Skeleton). Kolory tylko z theme.css: czerń, biel, szarości i destructive. */
+   elementy (Button, Card, Badge, Progress, Skeleton, Textarea, Dialog). Kolory tylko z theme.css: czerń, biel, szarości i destructive. */
 
 h1,
 h2,
@@ -133,6 +133,15 @@ svg {
   color: var(--muted-foreground);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .caption {
   font-size: 0.75rem;
   line-height: 1rem;
@@ -193,6 +202,22 @@ svg {
 .button-outline:hover,
 .button-ghost:hover {
   background: var(--muted);
+}
+
+/* Destructive: tekst destructive na 10% własnego koloru (20% przy najechaniu), np. „Odrzuć” z ikoną x. */
+.button-destructive {
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+
+.button-destructive:hover {
+  background: color-mix(in oklch, var(--destructive) 20%, transparent);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 .button-icon {
@@ -303,9 +328,156 @@ svg {
   background: var(--muted);
 }
 
+/* Pole formularza: etykieta 14 px (500) nad polem, odstęp space-2. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: 500;
+}
+
+/* Textarea: obrys --input, promień --radius-lg, odstęp 10 × 8 px, najmniej 3 linie tekstu; fokus jak w Button.
+   Na telefonie tekst 16 px (bez powiększania strony przy fokusie), od md 14 px. */
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: calc(3lh + 1.125rem);
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  resize: vertical;
+}
+
+.textarea:focus,
+.textarea-focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+/* Dialog: nakładka czarna 10% z rozmyciem 4 px, okno na środku (popover, promień xl, obrys foreground 10%,
+   odstęp space-4). Szerokość: ekran minus 32 px, od 640 px najwyżej 384 px. Stopka to pas muted 50% nad linią
+   border; na telefonie przyciski jeden pod drugim, główny na górze, od 640 px w rzędzie do prawej, główny ostatni. */
+/* Strona pod otwartym oknem nie przewija się, jak w aplikacji. */
+body:has(.dialog-overlay) .app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body:has(.dialog-overlay) .main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 10%);
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: calc(100% - 2rem);
+  padding: 1rem;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dialog-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.dialog-description {
+  color: var(--muted-foreground);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+}
+
+.dialog-footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  margin: 0 -1rem -1rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: color-mix(in oklch, var(--muted) 50%, transparent);
+}
+
+.form-error {
+  color: var(--destructive);
+}
+
+@media (min-width: 640px) {
+  .dialog {
+    max-width: 24rem;
+  }
+
+  .dialog-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 768px) {
+  .textarea {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   .button-outline {
     border-color: var(--input);
+    background: color-mix(in oklch, var(--input) 30%, transparent);
+  }
+
+  .button-destructive {
+    background: color-mix(in oklch, var(--destructive) 20%, transparent);
+  }
+
+  .button-destructive:hover {
+    background: color-mix(in oklch, var(--destructive) 30%, transparent);
+  }
+
+  .textarea {
     background: color-mix(in oklch, var(--input) 30%, transparent);
   }
 

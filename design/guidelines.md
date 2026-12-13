@@ -42,3 +42,19 @@ Zasady wyglądu i interfejsu dla ekranów, wspólnych elementów i makiet. Wymia
 - Przycisk z samą ikoną: 32 × 32 px (`size="icon"`) i `aria-label`.
 - Ikona na telefonie, ikona z etykietą od `lg` (`size="icon-label"`), np. „Odśwież” w nagłówku ekranu: na telefonie 32 × 32 px, od `lg` szerokość z treści.
 - Fokus: obrys `--ring` i pierścień 3 px `--ring` 50%.
+- `destructive`: tekst `destructive` na tle `destructive` 10%, przy najechaniu 20%; w ciemnym motywie 20% i 30%. Tylko dla akcji, której nie da się cofnąć, np. „Odrzuć” z ikoną `x`. Fokus jak w każdym Button.
+- Przyciski decyzji w karcie (VerdictButtons) stoją jeden pod drugim na pełną szerokość karty, co 8 px, główny pierwszy. Po wysłaniu komendy wszystkie są nieaktywne (50% krycia), a link „Scal na GitHubie” dostaje `aria-disabled` bez `href`. Pod nimi jedna linia stanu (CommandNotice): wysłano w `muted-foreground`, błąd w `destructive`.
+
+## Textarea
+
+- Obrys `--input`, promień `--radius-lg`, odstęp 10 × 8 px, fokus jak w Button.
+- Najmniej 3 linie tekstu (`min-h-[calc(3lh+1.125rem)]`): 90 px na telefonie (tekst 16 px), 78 px od `md` (14 px).
+- Etykieta (14 px, 500) nad polem, odstęp 8 px.
+
+## Dialog
+
+- Nakładka czarna 10% z rozmyciem 4 px; okno na środku: tło `popover`, promień `--radius-xl`, obrys foreground 10%, odstęp 16 px.
+- Szerokość ekranu minus 32 px, od 640 px najwyżej 384 px.
+- Nagłówek: tytuł 16 px (500) i opis 14 px `muted-foreground`. Przycisk zamknięcia: ghost z ikoną `x` w prawym górnym rogu, etykieta „Zamknij”.
+- Stopka: pas `muted` 50% nad linią `border`. Na telefonie przyciski jeden pod drugim, główny na górze; od 640 px w rzędzie do prawej, główny ostatni.
+- Wzorce: okno z formularzem („Poproś o zmianę”, makieta `task-change.html`) i potwierdzenie nieodwracalnej akcji z przyciskiem `destructive` („Odrzucić zadanie?”, `task-reject.html`).
