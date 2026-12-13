@@ -1,7 +1,7 @@
 import { CommandNotice } from '@/components/CommandNotice'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { TaskQuestion } from '@/lib/factory/blocked'
-import { canOfferCommand } from '@/lib/factory/commands'
+import { canOfferCommand, issueCommandContext } from '@/lib/factory/commands'
 import type { TaskDetails } from '@/lib/github/fetchTask'
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { OtherAnswer } from './OtherAnswer'
@@ -39,14 +39,7 @@ export function QuestionCard({ question, repo, task, dataUpdatedAt }: QuestionCa
     )
   }
   const canAnswer =
-    (question.command === '/plan' || question.command === '') &&
-    canOfferCommand('/plan', {
-      place: 'issue',
-      labels: task.labels,
-      hasOpenFactoryPr: task.pr?.open === true,
-      taskOpen: task.open,
-      lineStopped: false,
-    })
+    (question.command === '/plan' || question.command === '') && canOfferCommand('/plan', issueCommandContext(task))
   const several = question.questions.length > 1
   return (
     <>

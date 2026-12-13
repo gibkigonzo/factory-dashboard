@@ -53,6 +53,24 @@ export function commandAvailability(command: FactoryCommand, ctx: CommandContext
 }
 
 /** Whether the app may offer the command as a button: the typed text is not known yet, so a non-empty one is assumed. */
+/** The parts of a task the issue command context needs (structural, so `lib/factory` does not import `lib/github`). */
+export interface IssueCommandTask {
+  labels: string[]
+  open: boolean
+  pr: { open: boolean } | null
+}
+
+/** Command context for the task's issue, shared by all task screen cards. */
+export function issueCommandContext(task: IssueCommandTask): Omit<CommandContext, 'text'> {
+  return {
+    place: 'issue',
+    labels: task.labels,
+    hasOpenFactoryPr: task.pr?.open === true,
+    taskOpen: task.open,
+    lineStopped: false,
+  }
+}
+
 export function canOfferCommand(command: FactoryCommand, ctx: Omit<CommandContext, 'text'>): boolean {
   return commandAvailability(command, { ...ctx, text: command === '/reject' ? '' : 'x' })?.available === true
 }

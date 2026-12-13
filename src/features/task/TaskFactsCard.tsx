@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { ExternalLink, FileText, GitMerge, Image } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { VerdictButtons } from '@/components/VerdictButtons'
-import { canOfferCommand, canResumeTask, type CommandContext } from '@/lib/factory/commands'
+import { canOfferCommand, canResumeTask, issueCommandContext, type CommandContext } from '@/lib/factory/commands'
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -104,13 +104,7 @@ function BlockedDecision({
   dataUpdatedAt: number
 }) {
   const commands = useSendCommand(repo, task.number, dataUpdatedAt)
-  const canReject = canOfferCommand('/reject', {
-    place: 'issue',
-    labels: task.labels,
-    hasOpenFactoryPr: task.pr?.open === true,
-    taskOpen: task.open,
-    lineStopped: false,
-  })
+  const canReject = canOfferCommand('/reject', issueCommandContext(task))
   const canResume = canResumeTask(task.labels, task.open)
   if (!canResume && !canReject) return null
   return (

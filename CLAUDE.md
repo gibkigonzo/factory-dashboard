@@ -19,7 +19,7 @@ Reguły fabryki i jej skille (np. `spec-writer`) dostaje każda sesja z hooka st
   Wszystko inne jest w TypeScripcie. Nowy endpoint to zmiana listy dozwolonych, czyli strefa security.
 
 - **Stan taśmy aplikacja czyta z formatów fabryki** opisanych w jej README (sekcja „Formaty dla narzędzi”): etykiety i gałęzie zadań, komentarz z werdyktem, bloki kosztów, `journal.json`. Odczyt formatów i reguły (kolumna zadania na tablicy, które komendy mają sens) leżą w `src/lib/factory/`, z testami na przykładowych danych. Zasady komend są takie jak w workflowie komend fabryki; taśma i tak sprawdza je po komentarzu.
-- **Dane z GitHuba trzyma TanStack Query:** odpytywanie, cache i odświeżanie w tle, bez własnego mechanizmu odpytywania. Biblioteka stanu globalnego dopiero wtedy, gdy pojawi się stan, którego nie obsłużą Query ani stan komponentu. Taki przypadek planer opisuje w założeniach.
+- **Dane z GitHuba trzyma TanStack Query:** odpytywanie, cache i odświeżanie w tle, bez własnego mechanizmu odpytywania. Biblioteka stanu globalnego dopiero wtedy, gdy pojawi się stan, którego nie obsłużą Query ani stan komponentu. Taki przypadek planer opisuje w założeniach. Zapis do GitHuba (komentarz z komendą, etykieta) to mutacja w hooku w `src/lib/github/`. Reguła, kiedy akcja ma sens, leży w `src/lib/factory/commands.ts`, także dla akcji, które nie są komentarzem, np. wznowienia etykietą `ready`.
 - **Ekrany obsługuje React Router** (`react-router`), jedna leniwie ładowana trasa na ekran.
 - **Bez serwera i bez webhooków:** stan jest w GitHubie, a aplikacja go odpytuje.
 - **Zależności:**
@@ -34,7 +34,7 @@ src/features/<funkcja>/   ekrany i komponenty funkcji z testami: projects, board
 src/components/ui/        komponenty shadcn/ui: wspólne elementy z biblioteki
 src/components/           własne wspólne elementy aplikacji, np. RiskBadge, VerdictButtons
 src/styles/theme.css      motyw z makiet: jedyne źródło tokenów wyglądu
-src/lib/github/           klient GitHuba nad komendą Rusta
+src/lib/github/           klient GitHuba nad komendą Rusta: odczyty (fetchX.ts) i hooki Query odczytu i zapisu (useX.ts, np. useTask, useSendCommand)
 src/lib/factory/          odczyt formatów fabryki, kolumny tablicy i reguły komend
 src/mocks/ipc.ts          odpowiedzi komend Rusta dla e2e i zrzutów (VITE_MOCK_IPC)
 src/features/patterns/    strona /patterns z przykładami wspólnych elementów, tylko w dev

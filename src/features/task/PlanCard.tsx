@@ -3,7 +3,7 @@ import { CardListItem } from '@/components/CardListItem'
 import { CommandNotice } from '@/components/CommandNotice'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card'
-import { canOfferCommand } from '@/lib/factory/commands'
+import { canOfferCommand, issueCommandContext } from '@/lib/factory/commands'
 import { planEstimate, type Plan } from '@/lib/factory/plan'
 import type { TaskDetails } from '@/lib/github/fetchTask'
 import { useSendCommand } from '@/lib/github/useSendCommand'
@@ -18,15 +18,7 @@ interface PlanCardProps {
 /** Karta „Plan”: podsumowanie, szacunek i decyzje planera; przy planie czekającym na zgodę „Zatwierdź plan”. */
 export function PlanCard({ plan, repo, task, dataUpdatedAt }: PlanCardProps) {
   const commands = useSendCommand(repo, task.number, dataUpdatedAt)
-  const canApprove =
-    task.open &&
-    canOfferCommand('/approve', {
-      place: 'issue',
-      labels: task.labels,
-      hasOpenFactoryPr: task.pr?.open === true,
-      taskOpen: task.open,
-      lineStopped: false,
-    })
+  const canApprove = task.open && canOfferCommand('/approve', issueCommandContext(task))
   return (
     <Card>
       <CardHeader>
