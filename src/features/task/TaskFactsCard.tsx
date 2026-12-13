@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { ExternalLink, FileText, GitMerge, Image } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { VerdictButtons } from '@/components/VerdictButtons'
-import { canOfferCommand, type CommandContext } from '@/lib/factory/commands'
+import { canOfferCommand, canResumeTask, type CommandContext } from '@/lib/factory/commands'
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -63,6 +63,39 @@ function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; d
   )
 }
 
+/** „Wznów zadanie” and „Odrzuć” (to the issue) for a blocked task; availability comes from the command rules. */
+function BlockedDecision({
+  task,
+  repo,
+  dataUpdatedAt,
+}: {
+  task: Pick<TaskDetails, 'number' | 'labels' | 'open' | 'pr'>
+  repo: string
+  dataUpdatedAt: number
+}) {
+  const commands = useSendCommand(repo, task.number, dataUpdatedAt)
+  const canReject = canOfferCommand('/reject', {
+    place: 'issue',
+    labels: task.labels,
+    hasOpenFactoryPr: task.pr?.open === true,
+    taskOpen: task.open,
+    lineStopped: false,
+  })
+  const canResume = canResumeTask(task.labels, task.open)
+  if (!canResume && !canReject) return null
+  return (
+    <VerdictButtons
+      change={false}
+      reject={task.open && canReject}
+      onSend={commands.send}
+      onResume={canResume ? commands.resume : undefined}
+      pending={commands.pending}
+      sent={commands.sent}
+      error={commands.error}
+    />
+  )
+}
+
 /**
  * Karta „Zadanie”: PR, etap, koszt i linki na GitHuba (issue, zrzuty ekranu, log przebiegu).
  * Przy otwartym PR to karta „Twoja decyzja” z przyciskami komend.
@@ -96,7 +129,8 @@ export function TaskFactsCard({
             Scal na GitHubie
           </ExternalAction>
         )}
-        {open && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
+        {blocked && <BlockedDecision task={task} repo={repo} dataUpdatedAt={dataUpdatedAt} />}
+        {!blocked && open && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
         {hasFacts && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {task.pr && (

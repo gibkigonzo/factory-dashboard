@@ -74,8 +74,45 @@ test.describe('task screen', () => {
     await expect(page.getByText('Zablokowane', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Implementer nie dokończył zadania' })).toBeVisible()
     await expect(page.getByText('Brak klucza API Google w sekretach projektu', { exact: false })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Wznów zadanie|Odrzuć/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Wznów zadanie|Odrzuć/ })).toHaveCount(2)
     await expect(page.getByText('Powód obcego autora')).toHaveCount(0)
+  })
+
+  test('resumes the blocked task', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/39')
+    await page.getByRole('button', { name: 'Wznów zadanie' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Wysłano. Taśma odpowie za kilka minut.' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Wznów zadanie' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Odrzuć' })).toBeDisabled()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toEqual({
+      path: '/repos/wlasciciel/aplikacja-budzet/issues/39/labels',
+      body: { labels: ['ready'] },
+    })
+  })
+
+  test('rejects the blocked task after confirmation', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/39')
+    await page.getByRole('button', { name: 'Odrzuć' }).click()
+    await expect(page.getByRole('dialog', { name: 'Odrzucić zadanie?' })).toBeVisible()
+    expect(await lastPost(page)).toBeNull()
+    await page.getByRole('dialog').getByRole('button', { name: 'Odrzuć' }).click()
+    await expect(page.getByText('Wysłano. Taśma odpowie za kilka minut.')).toBeVisible()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toEqual({
+      path: '/repos/wlasciciel/aplikacja-budzet/issues/39/comments',
+      body: { body: '/reject' },
+    })
+  })
+
+  test('approves the plan', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/41')
+    await expect(page.getByText('Plan dodaje nowy pakiet', { exact: false })).toBeVisible()
+    await page.getByRole('button', { name: 'Zatwierdź plan' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'Wysłano. Taśma odpowie za kilka minut.' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Zatwierdź plan' })).toBeDisabled()
+    expect(JSON.parse((await lastPost(page)) ?? 'null')).toEqual({
+      path: '/repos/wlasciciel/aplikacja-budzet/issues/41/comments',
+      body: { body: '/approve' },
+    })
   })
 
   test('sends /change from the decision card', async ({ page }) => {

@@ -163,8 +163,8 @@ describe('TaskPage', () => {
     expect(screen.queryByRole('heading', { name: 'Ryzyko' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Plan' })).toBeNull()
     expect(screen.getByRole('heading', { name: 'Spec' })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Wznów zadanie' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Odrzuć' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Wznów zadanie' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Odrzuć' })).toBeTruthy()
   })
 
   it('shows a message when the block data is missing', async () => {

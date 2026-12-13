@@ -2,13 +2,10 @@ import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { githubRequest } from './request'
 
-export type SendableCommand = '/change' | '/reject' | '/plan'
+export type SendableCommand = '/change' | '/reject' | '/plan' | '/approve'
 
-interface SendVariables {
-  body: string
-  /** `dataUpdatedAt` of the task query at the moment of sending. */
-  at: number
-}
+type SendVariables = { at: number } & ({ body: string } | { labels: string[] })
+// `at` is the `dataUpdatedAt` of the task query at the moment of sending.
 
 /**
  * Sends a factory command as a comment in issue or PR `target` of `repo`.
@@ -17,8 +14,18 @@ interface SendVariables {
 export function useSendCommand(repo: string, target: number, dataUpdatedAt: number) {
   const [sentAt, setSentAt] = useState<number | null>(null)
   const mutation = useMutation({
-    mutationFn: ({ body }: SendVariables) =>
-      githubRequest({ method: 'POST', path: `/repos/${repo}/issues/${target}/comments`, body: { body } }),
+    mutationFn: (variables: SendVariables) =>
+      'labels' in variables
+        ? githubRequest({
+            method: 'POST',
+            path: `/repos/${repo}/issues/${target}/labels`,
+            body: { labels: variables.labels },
+          })
+        : githubRequest({
+            method: 'POST',
+            path: `/repos/${repo}/issues/${target}/comments`,
+            body: { body: variables.body },
+          }),
     onSuccess: (_data, { at }) => setSentAt(at),
     networkMode: 'always',
   })
@@ -36,5 +43,16 @@ export function useSendCommand(repo: string, target: number, dataUpdatedAt: numb
     }
   }
 
-  return { send, pending: mutation.isPending, error: mutation.isError, sent: sentAt === dataUpdatedAt }
+  /** Resumes a blocked task by adding the `ready` label; resolves like `send`. */
+  async function resume(): Promise<boolean> {
+    reset()
+    try {
+      await mutateAsync({ labels: ['ready'], at: dataUpdatedAt })
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  return { send, resume, pending: mutation.isPending, error: mutation.isError, sent: sentAt === dataUpdatedAt }
 }
