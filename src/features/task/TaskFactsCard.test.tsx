@@ -19,6 +19,7 @@ function makeTask(extra: Partial<TaskDetails> = {}): TaskDetails {
     open: true,
     attention: null,
     risk: null,
+    followUps: [],
     pr: { number: 57, url: PR_URL, open: true, round: 2 },
     review: { level: 'High', action: 'review' },
     screenshotsUrl: 'https://github.com/o/r/pull/57#issuecomment-1',

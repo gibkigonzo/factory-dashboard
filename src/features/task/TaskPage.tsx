@@ -9,6 +9,7 @@ import { AttentionBadge } from './AttentionBadge'
 import { BlockedCard } from './BlockedCard'
 import { PlanCard } from './PlanCard'
 import { QuestionCard } from './QuestionCard'
+import { ReviewNotesCard } from './ReviewNotesCard'
 import { RiskCard } from './RiskCard'
 import { SpecCard } from './SpecCard'
 import { TaskFactsCard } from './TaskFactsCard'
@@ -94,6 +95,7 @@ export function TaskPage() {
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
           {isQuestion && <SpecCard spec={data.spec} />}
           {!(hideRisk && data.risk === null) && <RiskCard risk={data.risk} />}
+          {data.followUps.length > 0 && <ReviewNotesCard notes={data.followUps} />}
           {!(hideEmpty && data.plan === null) && (
             <PlanCard plan={data.plan} repo={fullName} task={data} dataUpdatedAt={dataUpdatedAt} />
           )}

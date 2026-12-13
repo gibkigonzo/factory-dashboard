@@ -88,6 +88,28 @@ describe('TaskPage', () => {
     expect(screen.queryByRole('heading', { name: 'Spec' })).toBeNull()
   })
 
+  it('review notes card: below the risk card, absent without notes', async () => {
+    const risk =
+      '<!-- factory:report -->\n<!-- factory:risk-data ' +
+      JSON.stringify({ level: 'Low', rules: [], top: 'Mały' }) +
+      ' -->'
+    const notes =
+      '\n<!-- factory:follow-up ' +
+      JSON.stringify([{ perspective: 'tests', level: 'low', summary: 'Brak testu' }]) +
+      ' -->'
+    mockGithub({ issue, pulls: [{ ...pull, state: 'open' }], comments: { '21': [bot(8, risk + notes)] } })
+    renderTask()
+    const notesHeading = await screen.findByRole('heading', { name: 'Uwagi recenzentów' })
+    const riskHeading = screen.getByRole('heading', { name: 'Ryzyko' })
+    expect(riskHeading.compareDocumentPosition(notesHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByText('Brak testu')).toBeTruthy()
+    cleanup()
+    mockGithub({ issue, pulls: [{ ...pull, state: 'open' }], comments: { '21': [bot(8, risk)] } })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Ryzyko' })
+    expect(screen.queryByRole('heading', { name: 'Uwagi recenzentów' })).toBeNull()
+  })
+
   it('shows the spec card', async () => {
     mockGithub({ issue })
     renderTask()

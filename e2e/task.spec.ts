@@ -35,6 +35,16 @@ test.describe('task screen', () => {
     await expect(page.getByText('Tekst obcego autora')).toHaveCount(0)
   })
 
+  test('review notes card', async ({ page }) => {
+    await page.goto('/projects/wlasciciel/aplikacja-budzet/tasks/33')
+    await expect(page.getByRole('heading', { name: 'Uwagi recenzentów' })).toBeVisible()
+    await expect(
+      page.getByText('Zaproszenie do budżetu nie wygasa, więc stary link daje dostęp także po usunięciu osoby.'),
+    ).toBeVisible()
+    await expect(page.getByText('Brak testu, że usunięty członek traci dostęp do budżetu od razu.')).toBeVisible()
+    await expect(page.getByText('Brakuje wariantu odznaki w Design Systemie.')).toHaveCount(0)
+  })
+
   const lastPost = (page: Page) => page.evaluate(() => localStorage.getItem('mock:last_post'))
 
   test('answers the question with option A', async ({ page }) => {
