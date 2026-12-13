@@ -23,15 +23,23 @@ function ExternalAction({
   href,
   icon,
   variant = 'ghost',
+  disabled = false,
   children,
 }: {
   href: string
+  disabled?: boolean
   icon: ReactNode
   variant?: 'ghost' | 'default'
   children: string
 }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant }), 'min-h-11 lg:min-h-8')}>
+    <a
+      href={disabled ? undefined : href}
+      target={disabled ? undefined : '_blank'}
+      rel={disabled ? undefined : 'noreferrer'}
+      aria-disabled={disabled ? 'true' : undefined}
+      className={cn(buttonVariants({ variant }), 'aria-disabled:pointer-events-none aria-disabled:opacity-50')}
+    >
       {icon}
       {children}
     </a>
@@ -39,7 +47,17 @@ function ExternalAction({
 }
 
 /** Verdict buttons for the open PR `pr`; availability comes from the command rules. */
-function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; dataUpdatedAt: number }) {
+function TaskDecision({
+  repo,
+  pr,
+  dataUpdatedAt,
+  mergeUrl,
+}: {
+  repo: string
+  pr: number
+  dataUpdatedAt: number
+  mergeUrl: string | null
+}) {
   const commands = useSendCommand(repo, pr, dataUpdatedAt)
   // Rendered only for an open PR: the task is open with a factory PR, and /change and /reject need nothing else.
   const ctx = {
@@ -56,6 +74,18 @@ function TaskDecision({ repo, pr, dataUpdatedAt }: { repo: string; pr: number; d
       change={canChange}
       reject={canReject}
       onSend={commands.send}
+      primary={
+        mergeUrl !== null && (
+          <ExternalAction
+            href={mergeUrl}
+            icon={<GitMerge aria-hidden="true" />}
+            variant="default"
+            disabled={commands.sent}
+          >
+            Scal na GitHubie
+          </ExternalAction>
+        )
+      }
       pending={commands.pending}
       sent={commands.sent}
       error={commands.error}
@@ -124,13 +154,15 @@ export function TaskFactsCard({
         {decision && task.review && <CardDescription>{levelDescription(task.review.level)}</CardDescription>}
       </CardHeader>
       <div className="flex flex-col gap-3 px-(--card-spacing)">
-        {decision && task.pr && (
-          <ExternalAction href={task.pr.url} icon={<GitMerge aria-hidden="true" />} variant="default">
-            Scal na GitHubie
-          </ExternalAction>
-        )}
         {blocked && <BlockedDecision task={task} repo={repo} dataUpdatedAt={dataUpdatedAt} />}
-        {!blocked && open && task.pr && <TaskDecision repo={repo} pr={task.pr.number} dataUpdatedAt={dataUpdatedAt} />}
+        {!blocked && open && task.pr && (
+          <TaskDecision
+            repo={repo}
+            pr={task.pr.number}
+            dataUpdatedAt={dataUpdatedAt}
+            mergeUrl={decision ? task.pr.url : null}
+          />
+        )}
         {hasFacts && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {task.pr && (

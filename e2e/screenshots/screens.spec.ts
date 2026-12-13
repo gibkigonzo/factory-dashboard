@@ -5,20 +5,29 @@ import { test } from '@playwright/test'
 
 // Ekran <nazwa> ma zrzut <nazwa>@<szerokość>.png, a gdy istnieje makieta design/<nazwa>.html,
 // także wzorzec <nazwa>@<szerokość>.ref.png wyrenderowany w tej samej przeglądarce.
-const SCREENS: { name: string; path: string; click?: string; scenario?: string; wait?: 'alert' | 'busy' }[] = [
-  { name: 'projects', path: '/' },
-  { name: 'projects-empty', path: '/', scenario: 'empty' },
-  { name: 'projects-loading', path: '/', scenario: 'loading', wait: 'busy' },
-  { name: 'projects-error', path: '/', scenario: 'network-error', wait: 'alert' },
-  { name: 'board', path: '/projects/wlasciciel/aplikacja-budzet' },
-  { name: 'task', path: '/projects/wlasciciel/aplikacja-budzet/tasks/33' },
-  { name: 'task-question', path: '/projects/wlasciciel/aplikacja-budzet/tasks/40' },
-  { name: 'task-blocked', path: '/projects/wlasciciel/aplikacja-budzet/tasks/39' },
-  { name: 'login', path: '/login' },
-  // Stan z kodem powstaje po kliknięciu w ekranie startowym.
-  { name: 'login-code', path: '/login', click: 'Zaloguj się przez GitHuba' },
-  { name: 'patterns', path: '/patterns' },
-]
+const SCREENS: { name: string; path: string; click?: string; scenario?: string; wait?: 'alert' | 'busy' | 'dialog' }[] =
+  [
+    { name: 'projects', path: '/' },
+    { name: 'projects-empty', path: '/', scenario: 'empty' },
+    { name: 'projects-loading', path: '/', scenario: 'loading', wait: 'busy' },
+    { name: 'projects-error', path: '/', scenario: 'network-error', wait: 'alert' },
+    { name: 'board', path: '/projects/wlasciciel/aplikacja-budzet' },
+    { name: 'task', path: '/projects/wlasciciel/aplikacja-budzet/tasks/33' },
+    { name: 'task-question', path: '/projects/wlasciciel/aplikacja-budzet/tasks/40' },
+    { name: 'task-blocked', path: '/projects/wlasciciel/aplikacja-budzet/tasks/39' },
+    {
+      name: 'task-change',
+      path: '/projects/wlasciciel/aplikacja-budzet/tasks/33',
+      click: 'Poproś o zmianę',
+      wait: 'dialog',
+    },
+    { name: 'task-reject', path: '/projects/wlasciciel/aplikacja-budzet/tasks/39', click: 'Odrzuć', wait: 'dialog' },
+    { name: 'task-approval', path: '/projects/wlasciciel/aplikacja-budzet/tasks/41' },
+    { name: 'login', path: '/login' },
+    // Stan z kodem powstaje po kliknięciu w ekranie startowym.
+    { name: 'login-code', path: '/login', click: 'Zaloguj się przez GitHuba' },
+    { name: 'patterns', path: '/patterns' },
+  ]
 const WIDTHS = [390, 1280]
 const OUT = process.env.FACTORY_SCREENSHOTS ?? 'screenshots'
 
@@ -43,7 +52,8 @@ for (const screen of SCREENS) {
         const button = page.getByRole('button', { name: screen.click })
         await button.waitFor()
         await button.click()
-        await page.getByRole('status').waitFor()
+        // Okno komendy otwiera się od razu; ekran logowania pokazuje status z kodem.
+        await (screen.wait === 'dialog' ? page.getByRole('dialog') : page.getByRole('status')).waitFor()
         // Kursor po kliknięciu nie może zostawić przycisku w stanie hover.
         await page.mouse.move(0, 0)
       }

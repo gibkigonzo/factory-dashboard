@@ -153,6 +153,59 @@ describe('TaskFactsCard', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
+  it('merge link stacks with verdict buttons', () => {
+    renderCard(makeTask())
+    const merge = screen.getByRole('link', { name: 'Scal na GitHubie' })
+    const change = screen.getByRole('button', { name: 'Poproś o zmianę' })
+    const reject = screen.getByRole('button', { name: 'Odrzuć' })
+    expect(merge.parentElement).toBe(change.parentElement)
+    expect(reject.parentElement).toBe(change.parentElement)
+    expect(merge.parentElement?.className).toContain('gap-2')
+    expect(merge.parentElement?.firstElementChild).toBe(merge)
+  })
+
+  it('external links are 32 px with the extended hit area', () => {
+    renderCard(makeTask())
+    for (const name of ['Scal na GitHubie', 'Zrzuty ekranu']) {
+      const classes = screen.getByRole('link', { name }).className.split(' ')
+      expect(classes).toContain('h-8')
+      expect(classes).toContain('after:-inset-1.5')
+      expect(classes).not.toContain('min-h-11')
+      expect(classes).not.toContain('lg:min-h-8')
+    }
+  })
+
+  it('merge link is disabled after a command is sent', async () => {
+    mockIPC(() => ({ status: 201, body: { id: 1 } }))
+    renderCard(makeTask())
+    const merge = screen.getByRole('link', { name: 'Scal na GitHubie' })
+    expect(merge.getAttribute('href')).toBe(PR_URL)
+    expect(merge.getAttribute('aria-disabled')).toBeNull()
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Poproś o zmianę' }))
+    await user.type(screen.getByLabelText('Uwagi do zmiany'), 'popraw')
+    await user.click(screen.getByRole('button', { name: 'Wyślij' }))
+    await screen.findByRole('status')
+    const after = screen.getByText('Scal na GitHubie').closest('a')
+    expect(after?.getAttribute('aria-disabled')).toBe('true')
+    expect(after?.hasAttribute('href')).toBe(false)
+  })
+
+  it('merge link stays active when sending fails', async () => {
+    mockIPC(() => {
+      throw new Error('network')
+    })
+    renderCard(makeTask())
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Odrzuć' }))
+    await user.click(
+      within(screen.getByRole('dialog', { name: 'Odrzucić zadanie?' })).getByRole('button', { name: 'Odrzuć' }),
+    )
+    await screen.findByRole('alert')
+    // the open dialog hides the page behind it from the accessibility tree
+    expect(screen.getByRole('link', { name: 'Scal na GitHubie', hidden: true }).getAttribute('href')).toBe(PR_URL)
+  })
+
   it('merge link and verdict buttons', () => {
     renderCard(makeTask())
     const merge = screen.getByRole('link', { name: 'Scal na GitHubie' })

@@ -28,7 +28,7 @@ export function PlanCard({ plan, repo, task, dataUpdatedAt }: PlanCardProps) {
       lineStopped: false,
     })
   return (
-    <Card className="gap-3">
+    <Card>
       <CardHeader>
         <CardTitle>
           <h2>Plan</h2>
@@ -66,10 +66,12 @@ export function PlanCard({ plan, repo, task, dataUpdatedAt }: PlanCardProps) {
                 <ul aria-label="Nowe zależności" className="flex flex-col">
                   {plan.dependencies.map((dependency) => (
                     <CardListItem key={`${dependency.ecosystem}:${dependency.name}`}>
-                      <span className="font-medium">{dependency.name}</span>{' '}
-                      <span className="text-muted-foreground">
-                        {dependency.version} · {dependency.ecosystem}
-                      </span>
+                      <p>
+                        <span className="font-medium">{dependency.name}</span>{' '}
+                        <span className="text-muted-foreground">
+                          {dependency.version} · {dependency.ecosystem}
+                        </span>
+                      </p>
                     </CardListItem>
                   ))}
                 </ul>

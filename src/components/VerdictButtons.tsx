@@ -1,5 +1,5 @@
 import { Pencil, RotateCcw, X } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { CommandNotice } from '@/components/CommandNotice'
 import { Button } from '@/components/ui/button'
 import {
@@ -21,13 +21,24 @@ interface VerdictButtonsProps {
   onSend: (command: '/change' | '/reject', text?: string) => Promise<boolean>
   /** Variant `resume`: shows „Wznów zadanie” before „Odrzuć”; resolves `true` when the task was resumed. */
   onResume?: () => Promise<boolean>
+  /** Main action (e.g. the merge link) shown first in the stack. */
+  primary?: ReactNode
   pending: boolean
   sent: boolean
   error: boolean
 }
 
 /** Owner's verdict on a task PR: ask for a change (with a note) or reject (after confirmation). */
-export function VerdictButtons({ change, reject, onSend, onResume, pending, sent, error }: VerdictButtonsProps) {
+export function VerdictButtons({
+  change,
+  reject,
+  onSend,
+  onResume,
+  primary,
+  pending,
+  sent,
+  error,
+}: VerdictButtonsProps) {
   const [changeOpen, setChangeOpen] = useState(false)
   const [rejectOpen, setRejectOpen] = useState(false)
   const [text, setText] = useState('')
@@ -51,6 +62,7 @@ export function VerdictButtons({ change, reject, onSend, onResume, pending, sent
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-2">
+        {primary}
         {onResume && (
           <Button type="button" className="w-full" disabled={sent || pending} onClick={() => void onResume()}>
             <RotateCcw aria-hidden="true" />
