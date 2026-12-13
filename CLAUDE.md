@@ -48,6 +48,8 @@ docs/                     wytyczne testów i wydań
 scripts/android.sh        build APK debug, pomijany bez zmian w Ruście i zależnościach
 ```
 
+- Funkcje w `src/features/` nie importują od siebie nawzajem. Formater albo helper potrzebny w drugiej funkcji przenosisz do `src/lib/` w tym samym PR: tekst z formatu fabryki do `src/lib/factory/`, ogólny do `src/lib/`.
+
 ## Konwencje kodu
 
 - **Nazwy w kodzie po angielsku:** pliki, komponenty, zmienne, funkcje, atrybuty `data-*`, nazwy testów i komentarze. Teksty widoczne w aplikacji są po polsku i stoją wprost w komponentach, bez biblioteki tłumaczeń.

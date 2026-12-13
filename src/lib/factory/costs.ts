@@ -115,3 +115,10 @@ export function parseLineProblems(
   }
   return { value, problems }
 }
+
+const costFormat = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** "$1,94": the dollar prefix is the mockup's. */
+export function costText(usd: number): string {
+  return `$${costFormat.format(usd)}`
+}

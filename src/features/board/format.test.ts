@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { ProjectBoard } from '@/lib/factory/boardModel'
-import { costText, openTasksCount, openTasksText, roundText } from './format'
+import { openTasksCount, openTasksText, roundText } from './format'
 
-describe('costText and roundText', () => {
-  it('format as in the mockup', () => {
-    expect(costText(1.94)).toBe('$1,94')
-    expect(costText(0.5)).toBe('$0,50')
+describe('roundText', () => {
+  it('formats as in the mockup', () => {
     expect(roundText(3)).toBe('runda 3 z 3')
   })
 })

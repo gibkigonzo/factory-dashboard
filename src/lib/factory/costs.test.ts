@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { parseLineProblems, parseUsage, taskCost } from './costs'
+import { costText, parseLineProblems, parseUsage, taskCost } from './costs'
+
+describe('costText', () => {
+  it('formats dollars with a Polish decimal comma', () => {
+    expect(costText(0.62)).toBe('$0,62')
+    expect(costText(1.94)).toBe('$1,94')
+    expect(costText(0.5)).toBe('$0,50')
+  })
+})
 
 const pr = { repo: 'o/r', number: 7 }
 const bot = { login: 'github-actions[bot]' }
