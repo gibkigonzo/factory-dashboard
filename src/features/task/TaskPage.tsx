@@ -62,6 +62,7 @@ export function TaskPage() {
   }
   const isQuestion = data.attention?.kind === 'question'
   const hideEmpty = isQuestion || data.attention?.kind === 'blocked'
+  const hideRisk = hideEmpty || data.labels.includes('needs-approval')
   return (
     <>
       <PageHeader
@@ -92,7 +93,7 @@ export function TaskPage() {
           )}
           {data.attention?.kind === 'blocked' && <BlockedCard block={data.attention.block} />}
           {isQuestion && <SpecCard spec={data.spec} />}
-          {!(hideEmpty && data.risk === null) && <RiskCard risk={data.risk} />}
+          {!(hideRisk && data.risk === null) && <RiskCard risk={data.risk} />}
           {!(hideEmpty && data.plan === null) && (
             <PlanCard plan={data.plan} repo={fullName} task={data} dataUpdatedAt={dataUpdatedAt} />
           )}

@@ -6,13 +6,13 @@ import type { Spec } from '@/lib/factory/taskDetails'
 export function SpecCard({ spec }: { spec: Spec }) {
   const empty = spec.goal === null && spec.criteria.length === 0
   return (
-    <Card className="gap-3">
+    <Card>
       <CardHeader>
         <CardTitle>
           <h2>Spec</h2>
         </CardTitle>
       </CardHeader>
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
+      <div className="flex flex-col gap-4 px-(--card-spacing)">
         {empty && <p className="text-muted-foreground">Issue nie ma celu ani kryteriów akceptacji.</p>}
         {spec.goal !== null && <p>{spec.goal}</p>}
         {spec.criteria.length > 0 && (

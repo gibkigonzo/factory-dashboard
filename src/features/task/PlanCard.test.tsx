@@ -79,6 +79,16 @@ describe('PlanCard', () => {
     expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('dependency name and version share one paragraph', () => {
+    renderCard(makeTask(), 1, { ...plan, dependencies: [{ name: 'ofetch', version: '1.4.1', ecosystem: 'npm' }] })
+    const paragraphs = screen.getByRole('listitem').querySelectorAll('p')
+    expect(paragraphs).toHaveLength(1)
+    expect(paragraphs[0]?.textContent).toBe('ofetch 1.4.1 · npm')
+    expect(screen.getByRole('heading', { name: 'Plan' }).closest('[data-slot="card"]')?.className).not.toContain(
+      'gap-3',
+    )
+  })
+
   it('has no dependency list without dependencies', () => {
     renderCard()
     expect(screen.queryByText('Nowe zależności')).toBeNull()

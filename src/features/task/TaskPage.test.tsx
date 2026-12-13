@@ -414,6 +414,14 @@ describe('TaskPage', () => {
     expect(screen.queryByText(/Najważniejszy powód/)).toBeNull()
   })
 
+  it('needs-approval without risk hides the risk card', async () => {
+    mockGithub({ issue: { ...issue, labels: [{ name: 'needs-approval' }] } })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Plan' })
+    expect(screen.queryByRole('heading', { name: 'Ryzyko' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Zatwierdź plan' })).toBeTruthy()
+  })
+
   it('missing data and network error', async () => {
     mockGithub({ issue: { ...issue, body: 'Bez sekcji' } })
     renderTask()

@@ -6,13 +6,13 @@ import type { RiskAssessment } from '@/lib/factory/risk'
 /** Karta „Ryzyko”: najważniejszy powód i wyniki reguł oceny. */
 export function RiskCard({ risk }: { risk: RiskAssessment | null }) {
   return (
-    <Card className="gap-3">
+    <Card>
       <CardHeader>
         <CardTitle>
           <h2>Ryzyko</h2>
         </CardTitle>
       </CardHeader>
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
+      <div className="flex flex-col gap-4 px-(--card-spacing)">
         {risk === null && <p className="text-muted-foreground">Zadanie nie ma jeszcze oceny ryzyka.</p>}
         {risk !== null && (
           <>

@@ -403,7 +403,7 @@
     {
       "id": 710,
       "user": { "login": "github-actions[bot]" },
-      "body": "<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n{\"summary\":\"Synchronizacja dostaje klienta API banku. Plan dodaje nowy pakiet, więc czeka na zgodę.\",\"size\":{\"lines\":70,\"files\":3},\"expected_level\":\"Medium\",\"decisions\":[]}\n```\n</details>"
+      "body": "<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n{\"summary\":\"Synchronizacja dostaje klienta API banku. Plan dodaje nowy pakiet, więc czeka na zgodę.\",\"size\":{\"lines\":70,\"files\":3},\"expected_level\":\"Medium\",\"decisions\":[]}\n```\n</details>\n<!-- factory:plan-data {\"dependencies\":[{\"name\":\"ofetch\",\"version\":\"1.4.1\",\"ecosystem\":\"npm\"},{\"name\":\"zod\",\"version\":\"3.24.1\",\"ecosystem\":\"npm\"}]} -->"
     }
   ],
   "/repos/wlasciciel/aplikacja-budzet/issues/39": {

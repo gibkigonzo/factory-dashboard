@@ -25,6 +25,16 @@ describe('VerdictButtons', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  it('primary action is first in the 8 px stack', () => {
+    setup({ primary: <a href="https://example.com">Scal</a> })
+    const primary = screen.getByRole('link', { name: 'Scal' })
+    const stack = primary.parentElement
+    expect(stack?.className).toContain('gap-2')
+    expect(stack?.firstElementChild).toBe(primary)
+    expect(stack?.children[1]?.textContent).toBe('Poproś o zmianę')
+    expect(stack?.children[2]?.textContent).toBe('Odrzuć')
+  })
+
   it('cancel sends nothing', async () => {
     const { onSend, user } = setup()
     await user.click(screen.getByRole('button', { name: 'Poproś o zmianę' }))
