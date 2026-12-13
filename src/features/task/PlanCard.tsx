@@ -34,7 +34,7 @@ export function PlanCard({ plan, repo, task, dataUpdatedAt }: PlanCardProps) {
           <h2>Plan</h2>
         </CardTitle>
       </CardHeader>
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
+      <div className="flex flex-col gap-4 px-(--card-spacing)">
         {plan === null && <p className="text-muted-foreground">Zadanie nie ma jeszcze planu.</p>}
         {plan !== null && (
           <>

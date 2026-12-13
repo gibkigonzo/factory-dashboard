@@ -17,7 +17,7 @@ export function BlockedCard({ block }: { block: TaskBlock | null }) {
           <h2>{block === null ? 'Zadanie jest zablokowane' : titleFor(block.stage)}</h2>
         </CardTitle>
       </CardHeader>
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
+      <div className="flex flex-col gap-4 px-(--card-spacing)">
         {block === null && (
           <p className="text-muted-foreground">Nie znalazłem powodu blokady. Sprawdź komentarze w issue na GitHubie.</p>
         )}
