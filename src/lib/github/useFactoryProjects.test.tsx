@@ -1,8 +1,13 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
-import { waitFor } from '@testing-library/react'
+import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { createQueryWrapper } from '../../__tests__/queryClient'
 import { projectResponses } from '../../mocks/fixtures'
-import { renderFactoryProjects } from './renderFactoryProjects'
+import { useFactoryProjects } from './useFactoryProjects'
+
+function renderFactoryProjects() {
+  return renderHook(() => useFactoryProjects(), { wrapper: createQueryWrapper() })
+}
 
 type Answers = Record<string, unknown>
 type Reject = (path: string) => unknown

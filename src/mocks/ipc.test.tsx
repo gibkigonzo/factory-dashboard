@@ -1,9 +1,14 @@
 import { invoke } from '@tauri-apps/api/core'
 import { clearMocks } from '@tauri-apps/api/mocks'
-import { waitFor } from '@testing-library/react'
+import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { renderFactoryProjects } from '../lib/github/renderFactoryProjects'
+import { createQueryWrapper } from '../__tests__/queryClient'
+import { useFactoryProjects } from '../lib/github/useFactoryProjects'
 import { installIpcMock } from './ipc'
+
+function renderFactoryProjects() {
+  return renderHook(() => useFactoryProjects(), { wrapper: createQueryWrapper() })
+}
 
 describe('IPC mock project list', () => {
   beforeEach(() => {

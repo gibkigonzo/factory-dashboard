@@ -1,8 +1,8 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { cleanup, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
+import { createQueryWrapper } from '../__tests__/queryClient'
 import { AppShell } from './AppShell'
 
 function setup(path = '/') {
@@ -23,11 +23,7 @@ function setup(path = '/') {
     ],
     { initialEntries: [path] },
   )
-  render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  )
+  render(<RouterProvider router={router} />, { wrapper: createQueryWrapper() })
 }
 
 describe('AppShell', () => {
