@@ -13,6 +13,15 @@ describe('BlockedCard', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 
+  it('exactly one level-2 heading, with or without a block', () => {
+    const { rerender } = render(<BlockedCard block={null} />)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Zadanie jest zablokowane'])
+    rerender(<BlockedCard block={{ stage: 'implement', reason: 'Powód' }} />)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Implementer nie dokończył zadania',
+    ])
+  })
+
   it('has a title for the plan and queue stages and no PR sentence', () => {
     const { rerender } = render(<BlockedCard block={{ stage: 'plan', reason: 'Powód' }} />)
     expect(screen.getByRole('heading', { name: 'Planer nie dokończył planu' })).toBeTruthy()

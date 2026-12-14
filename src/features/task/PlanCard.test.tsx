@@ -86,6 +86,14 @@ describe('PlanCard', () => {
     expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('exactly one level-2 heading, with and without a plan', () => {
+    renderCard()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Plan'])
+    cleanup()
+    renderCard(makeTask(), 1, null)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Plan'])
+  })
+
   it('dependency name and version share one paragraph', () => {
     renderCard(makeTask(), 1, { ...plan, dependencies: [{ name: 'ofetch', version: '1.4.1', ecosystem: 'npm' }] })
     const paragraphs = screen.getByRole('listitem').querySelectorAll('p')

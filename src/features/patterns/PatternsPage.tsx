@@ -2,6 +2,7 @@ import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
 import { LineBadge } from '@/components/LineBadge'
 import { RiskBadge } from '@/components/RiskBadge'
 import { PageHeader } from '@/components/PageHeader'
+import { SectionCard } from '@/components/SectionCard'
 import { StateCard } from '@/components/StateCard'
 import { VerdictButtons } from '@/components/VerdictButtons'
 import { Badge } from '@/components/ui/badge'
@@ -117,6 +118,21 @@ export function PatternsPage() {
               <CardTitle>Obrys błędu (tone=destructive)</CardTitle>
             </CardHeader>
           </Card>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3" data-pattern="section-card">
+        <h2 className="text-lg font-medium">SectionCard</h2>
+        <div className="flex flex-col gap-4">
+          <SectionCard title="Domyślna">
+            <p>Treść karty sekcji.</p>
+          </SectionCard>
+          <SectionCard title="Z opisem" description="Opis pod nagłówkiem.">
+            <p>Treść karty sekcji.</p>
+          </SectionCard>
+          <SectionCard title="Obrys błędu (tone=destructive)" tone="destructive">
+            <p>Treść karty sekcji.</p>
+          </SectionCard>
         </div>
       </section>
 

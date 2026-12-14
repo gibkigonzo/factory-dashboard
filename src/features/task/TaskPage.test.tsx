@@ -119,6 +119,18 @@ describe('TaskPage', () => {
     expect(screen.queryByText('Nie to')).toBeNull()
   })
 
+  it('spec and risk cards have one heading each', async () => {
+    const risk =
+      '<!-- factory:report -->\n<!-- factory:risk-data ' +
+      JSON.stringify({ level: 'Low', rules: [], top: 'Mały' }) +
+      ' -->'
+    mockGithub({ issue, pulls: [{ ...pull, state: 'open' }], comments: { '21': [bot(8, risk)] } })
+    renderTask()
+    await screen.findByRole('heading', { name: 'Spec' })
+    expect(screen.getAllByRole('heading', { name: 'Spec' })).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { name: 'Ryzyko' })).toHaveLength(1)
+  })
+
   it('links the PR, screenshots and run log', async () => {
     mockGithub({
       issue,

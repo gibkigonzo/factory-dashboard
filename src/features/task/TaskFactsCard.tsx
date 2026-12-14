@@ -5,7 +5,7 @@ import { VerdictButtons } from '@/components/VerdictButtons'
 import { canOfferCommand, canResumeTask, issueCommandContext, type CommandContext } from '@/lib/factory/commands'
 import { useSendCommand } from '@/lib/github/useSendCommand'
 import { buttonVariants } from '@/components/ui/button'
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { SectionCard } from '@/components/SectionCard'
 import { costText } from '@/lib/factory/costs'
 import { levelDescription, MAX_REVIEW_ROUNDS } from '@/lib/factory/review'
 import { stageName } from '@/lib/factory/taskDetails'
@@ -138,75 +138,69 @@ export function TaskFactsCard({
   const hasFacts = task.pr !== null || stage !== null || task.cost !== null
   const open = task.pr?.open === true
   const decision = open && (task.review?.action === 'review' || task.review?.action === 'split')
+  let description: string | undefined
+  if (blocked) description = 'Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.'
+  else if (decision && task.review) description = levelDescription(task.review.level)
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2>{decision ? 'Twoja decyzja' : 'Zadanie'}</h2>
-        </CardTitle>
-        {blocked && <CardDescription>Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.</CardDescription>}
-        {decision && task.review && <CardDescription>{levelDescription(task.review.level)}</CardDescription>}
-      </CardHeader>
-      <div className="flex flex-col gap-3 px-(--card-spacing)">
-        {blocked && <BlockedDecision task={task} repo={repo} dataUpdatedAt={dataUpdatedAt} />}
-        {!blocked && open && task.pr && (
-          <TaskDecision
-            repo={repo}
-            pr={task.pr.number}
-            dataUpdatedAt={dataUpdatedAt}
-            mergeUrl={decision ? task.pr.url : null}
-          />
-        )}
-        {hasFacts && (
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-            {task.pr && (
-              <>
-                <dt className="text-muted-foreground">PR</dt>
-                <dd className="text-right tabular-nums">
-                  <a href={task.pr.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                    #{task.pr.number}
-                  </a>
-                </dd>
-              </>
-            )}
-            {task.pr?.round != null && (
-              <>
-                <dt className="text-muted-foreground">Runda</dt>
-                <dd className="text-right tabular-nums">
-                  {task.pr.round} z {MAX_REVIEW_ROUNDS}
-                </dd>
-              </>
-            )}
-            {stage !== null && (
-              <>
-                <dt className="text-muted-foreground">Etap</dt>
-                <dd className="text-right">{stage}</dd>
-              </>
-            )}
-            {task.cost !== null && (
-              <>
-                <dt className="text-muted-foreground">Koszt</dt>
-                <dd className="text-right tabular-nums">{costText(task.cost)}</dd>
-              </>
-            )}
-          </dl>
-        )}
-        {!task.pr && !(blocked && task.runLogUrl) && (
-          <ExternalAction href={task.issueUrl} icon={<ExternalLink aria-hidden="true" />}>
-            Issue na GitHubie
-          </ExternalAction>
-        )}
-        {task.screenshotsUrl && (
-          <ExternalAction href={task.screenshotsUrl} icon={<Image aria-hidden="true" />}>
-            Zrzuty ekranu
-          </ExternalAction>
-        )}
-        {task.runLogUrl && (
-          <ExternalAction href={task.runLogUrl} icon={<FileText aria-hidden="true" />}>
-            Log przebiegu
-          </ExternalAction>
-        )}
-      </div>
-    </Card>
+    <SectionCard title={decision ? 'Twoja decyzja' : 'Zadanie'} description={description} gap="compact">
+      {blocked && <BlockedDecision task={task} repo={repo} dataUpdatedAt={dataUpdatedAt} />}
+      {!blocked && open && task.pr && (
+        <TaskDecision
+          repo={repo}
+          pr={task.pr.number}
+          dataUpdatedAt={dataUpdatedAt}
+          mergeUrl={decision ? task.pr.url : null}
+        />
+      )}
+      {hasFacts && (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+          {task.pr && (
+            <>
+              <dt className="text-muted-foreground">PR</dt>
+              <dd className="text-right tabular-nums">
+                <a href={task.pr.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                  #{task.pr.number}
+                </a>
+              </dd>
+            </>
+          )}
+          {task.pr?.round != null && (
+            <>
+              <dt className="text-muted-foreground">Runda</dt>
+              <dd className="text-right tabular-nums">
+                {task.pr.round} z {MAX_REVIEW_ROUNDS}
+              </dd>
+            </>
+          )}
+          {stage !== null && (
+            <>
+              <dt className="text-muted-foreground">Etap</dt>
+              <dd className="text-right">{stage}</dd>
+            </>
+          )}
+          {task.cost !== null && (
+            <>
+              <dt className="text-muted-foreground">Koszt</dt>
+              <dd className="text-right tabular-nums">{costText(task.cost)}</dd>
+            </>
+          )}
+        </dl>
+      )}
+      {!task.pr && !(blocked && task.runLogUrl) && (
+        <ExternalAction href={task.issueUrl} icon={<ExternalLink aria-hidden="true" />}>
+          Issue na GitHubie
+        </ExternalAction>
+      )}
+      {task.screenshotsUrl && (
+        <ExternalAction href={task.screenshotsUrl} icon={<Image aria-hidden="true" />}>
+          Zrzuty ekranu
+        </ExternalAction>
+      )}
+      {task.runLogUrl && (
+        <ExternalAction href={task.runLogUrl} icon={<FileText aria-hidden="true" />}>
+          Log przebiegu
+        </ExternalAction>
+      )}
+    </SectionCard>
   )
 }

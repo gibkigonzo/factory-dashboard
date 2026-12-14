@@ -49,6 +49,14 @@ describe('TaskFactsCard', () => {
     expect(screen.getByRole('heading', { name: 'Twoja decyzja' })).toBeTruthy()
   })
 
+  it('exactly one level-2 heading', () => {
+    renderCard(makeTask({ review: { level: 'Low', action: 'review' } }))
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Twoja decyzja'])
+    cleanup()
+    renderCard(makeTask({ review: null }))
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Zadanie'])
+  })
+
   it('title follows the review action: other states keep the task card', () => {
     renderCard(makeTask({ review: { level: 'Low', action: 'fix-gates' } }))
     expect(screen.getByRole('heading', { name: 'Zadanie' })).toBeTruthy()
