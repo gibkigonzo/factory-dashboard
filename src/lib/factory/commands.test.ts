@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canResumeTask, commandAvailability, releaseKind, type CommandContext } from './commands'
+import { canResumeTask, commandAvailability, issueCommandContext, releaseKind, type CommandContext } from './commands'
 
 const ctx = (extra: Partial<CommandContext> = {}): CommandContext => ({
   place: 'issue',
@@ -81,5 +81,24 @@ describe('commands', () => {
     expect(commandAvailability('/stop', ctx({ lineStopped: true }))).toMatchObject({ available: false })
     expect(commandAvailability('/start', ctx({ lineStopped: true }))).toEqual({ available: true })
     expect(commandAvailability('/start', ctx())).toEqual({ available: true })
+  })
+})
+
+describe('issueCommandContext', () => {
+  it('builds the issue context from labels, open state and PR', () => {
+    expect(issueCommandContext({ labels: ['needs-approval'], open: true, pr: { open: true } })).toEqual({
+      place: 'issue',
+      labels: ['needs-approval'],
+      hasOpenFactoryPr: true,
+      taskOpen: true,
+      lineStopped: false,
+    })
+  })
+
+  it('treats a closed PR or no PR as no open factory PR', () => {
+    expect(issueCommandContext({ labels: [], open: true, pr: null }).hasOpenFactoryPr).toBe(false)
+    const closed = issueCommandContext({ labels: [], open: false, pr: { open: false } })
+    expect(closed.hasOpenFactoryPr).toBe(false)
+    expect(closed.taskOpen).toBe(false)
   })
 })
