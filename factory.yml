@@ -38,6 +38,7 @@ zones:
   code:
     - 'src/features/**' # ekrany i komponenty funkcji
     - 'src/lib/**' # logika i dane: odczyt formatów fabryki i klient GitHuba nad komendą Rusta, z testami
+    - 'src/mocks/**' # odpowiedzi komend Rusta i fikstury dla e2e i zrzutów (VITE_MOCK_IPC)
 
 # E2E sprawdza ekrany funkcji, choć leży poza ich katalogami.
 zone_tests:
@@ -68,5 +69,5 @@ quality:
     - path: 'src/components/ui/**'
       reason: komponenty shadcn/ui z generatora biblioteki są do siebie podobne z założenia
 
-wip_limit: 3 # kolizje plików pilnuje strażnik kolejki; modele z base
+wip_limit: 5 # kolizje plików pilnuje strażnik kolejki; modele z base
 daily_runs: 40 # dzienny limit przebiegów z Claude; base ma 20
