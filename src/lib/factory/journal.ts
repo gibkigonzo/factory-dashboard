@@ -32,11 +32,15 @@ export type Journal =
       lineProblems: JournalLineProblem[]
     }
 
-const PATH = 'journal.json'
+/** Where the factory keeps its journal: file path and the branch it lives on. */
+export const JOURNAL_PATH = 'journal.json'
+export const JOURNAL_BRANCH = 'factory-journal'
 
 function problem(repo: string, reason: string, issue?: number): Problem {
   const source: Problem['source'] =
-    issue === undefined ? { kind: 'repo', repo, path: PATH } : { kind: 'issue', repo, number: issue, path: PATH }
+    issue === undefined
+      ? { kind: 'repo', repo, path: JOURNAL_PATH }
+      : { kind: 'issue', repo, number: issue, path: JOURNAL_PATH }
   return { source, reason }
 }
 

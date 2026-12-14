@@ -1,24 +1,14 @@
-import { parseJournal } from '../factory/journal'
 import { taskNumberFromBranch } from '../factory/tasks'
 import { projectBoard, type BoardIssue, type BoardPr, type ProjectBoard } from '../factory/boardModel'
 import {
-  PER_PAGE,
-  decode,
   fetchIssues,
+  fetchJournal,
+  fetchOpenPulls,
   fetchPrComments,
-  getOrNull,
   withoutPulls,
-  type ContentsFile,
   type IssueItem,
+  type PullItem,
 } from './githubData'
-import { githubRequest } from './request'
-
-interface PullItem {
-  number: number
-  body: string | null
-  head: { ref: string }
-  user: { login: string }
-}
 
 function toBoardIssues(items: IssueItem[]): BoardIssue[] {
   return withoutPulls(items).map((i) => ({
@@ -40,11 +30,11 @@ async function fetchBoardPr(repo: string, pr: PullItem): Promise<BoardPr> {
 
 /** Board model of one project; any request error rejects the whole call. */
 export async function fetchProjectBoard(repo: string): Promise<ProjectBoard> {
-  const [openItems, closedItems, pulls, journalFile] = await Promise.all([
+  const [openItems, closedItems, pulls, journal] = await Promise.all([
     fetchIssues(repo, 'open'),
     fetchIssues(repo, 'closed'),
-    githubRequest<PullItem[]>({ method: 'GET', path: `/repos/${repo}/pulls`, query: [['state', 'open'], PER_PAGE] }),
-    getOrNull<ContentsFile>(`/repos/${repo}/contents/journal.json`, [['ref', 'factory-journal']]),
+    fetchOpenPulls(repo),
+    fetchJournal(repo),
   ])
   const prs = await Promise.all(pulls.map((pr) => fetchBoardPr(repo, pr)))
   return projectBoard({
@@ -52,6 +42,6 @@ export async function fetchProjectBoard(repo: string): Promise<ProjectBoard> {
     openIssues: toBoardIssues(openItems),
     closedIssues: toBoardIssues(closedItems),
     prs,
-    journal: parseJournal(repo, journalFile ? decode(journalFile) : null).value,
+    journal,
   })
 }
