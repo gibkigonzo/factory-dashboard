@@ -52,9 +52,10 @@ describe('useFactoryProjects', () => {
   })
 
   it('puts the project waiting for your decision first even when another has newer activity', async () => {
-    const repos = (projectResponses['/user/repos'] as { full_name: string; pushed_at: string }[]).map((r) =>
-      r.full_name === 'wlasciciel/gamma' ? { ...r, pushed_at: '2027-01-01T00:00:00Z' } : r,
-    )
+    // Input order is reversed, so the result is not already in the expected order.
+    const repos = (projectResponses['/user/repos'] as { full_name: string; pushed_at: string }[])
+      .map((r) => (r.full_name === 'wlasciciel/gamma' ? { ...r, pushed_at: '2027-01-01T00:00:00Z' } : r))
+      .reverse()
     mockGithub({ ...projectResponses, '/user/repos': repos })
     const { result } = renderFactoryProjects()
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
@@ -73,7 +74,9 @@ describe('useFactoryProjects', () => {
   })
 
   it('returns a card per project', async () => {
-    mockGithub()
+    // Input order is the reverse of the expected one, so the test fails without sorting.
+    const repos = [...(projectResponses['/user/repos'] as unknown[])].reverse()
+    mockGithub({ ...projectResponses, '/user/repos': repos })
     const { result } = renderFactoryProjects()
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     const cards = result.current.data ?? []
