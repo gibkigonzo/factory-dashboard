@@ -1,0 +1,18 @@
+{
+  "/repos/wlasciciel/beta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/beta/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  },
+  "/repos/wlasciciel/beta/contents/journal.json": { "$file": "{\"stopped\":null,\"rows\":[]}" },
+  "/repos/wlasciciel/beta/issues": [
+    {
+      "number": 5,
+      "state": "open",
+      "title": "Stop: przegląd kosztów",
+      "body": null,
+      "updated_at": "2026-11-28T08:00:00Z",
+      "labels": [{ "name": "factory:stopped" }]
+    }
+  ],
+  "/repos/wlasciciel/beta/pulls": []
+}

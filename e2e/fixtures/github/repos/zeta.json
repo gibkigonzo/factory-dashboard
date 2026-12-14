@@ -1,0 +1,6 @@
+{
+  "/repos/wlasciciel/zeta/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/zeta/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  }
+}

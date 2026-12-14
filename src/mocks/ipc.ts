@@ -1,5 +1,4 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import user from '../../e2e/fixtures/user.json'
 import { projectResponses } from './fixtures'
 
 /** Odpowiedzi komend Rusta w e2e i na zrzutach, po nazwie komendy. Dopisuje je zadanie, które dodaje komendę. */
@@ -9,11 +8,8 @@ const responses: Record<string, unknown> = {
   auth_cancel: { kind: 'signed_out', message: 'Niezalogowany' },
 }
 
-/** Odpowiedzi API GitHuba po ścieżce żądania `github_request`, z fikstur w e2e/fixtures/. */
-const githubResponses: Record<string, unknown> = {
-  '/user': user,
-  ...projectResponses,
-}
+/** Odpowiedzi API GitHuba po ścieżce żądania `github_request`, z fikstur w e2e/fixtures/github/. */
+const githubResponses: Record<string, unknown> = projectResponses
 
 /** Klucz w localStorage: `empty`, `loading` albo `network-error` zmienia odpowiedź na listę projektów. */
 const PROJECTS_KEY = 'mock:projects'

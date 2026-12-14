@@ -1,0 +1,6 @@
+{
+  "/repos/wlasciciel/delta/contents/.github/workflows": [{ "path": ".github/workflows/ci.yml", "type": "file" }],
+  "/repos/wlasciciel/delta/contents/.github/workflows/ci.yml": {
+    "$file": "jobs:\n  ci:\n    runs-on: ubuntu-latest\n"
+  }
+}
