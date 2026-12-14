@@ -207,6 +207,97 @@ describe('TaskFactsCard', () => {
     expect(screen.getByRole('link', { name: 'Scal na GitHubie', hidden: true }).getAttribute('href')).toBe(PR_URL)
   })
 
+  describe('stage, cost and links', () => {
+    const question = {
+      kind: 'question' as const,
+      question: { stage: 'plan', command: '/plan', questions: [] },
+    }
+    const blockedWith = (stage: string, extra: Partial<TaskDetails> = {}) =>
+      makeTask({
+        pr: null,
+        review: null,
+        labels: ['blocked'],
+        attention: { kind: 'blocked', block: { stage, reason: 'Powód' } },
+        ...extra,
+      })
+    const noPr = { pr: null, review: null, screenshotsUrl: null }
+
+    it('stage row shows the stage of the question and of the block', () => {
+      renderCard(makeTask({ attention: question }))
+      expect(screen.getByText('Etap').nextElementSibling?.textContent).toBe('plan')
+      cleanup()
+      renderCard(blockedWith('implement'))
+      expect(screen.getByText('Etap').nextElementSibling?.textContent).toBe('implementacja')
+      cleanup()
+      renderCard(blockedWith('queue'))
+      expect(screen.getByText('Etap').nextElementSibling?.textContent).toBe('kolejka')
+    })
+
+    it('stage row is absent without a question and without a block', () => {
+      renderCard(makeTask({ labels: ['planned'] }))
+      expect(screen.queryByText('Etap')).toBeNull()
+      cleanup()
+      renderCard(makeTask({ ...noPr, labels: ['blocked'], attention: { kind: 'blocked', block: null } }))
+      expect(screen.queryByText('Etap')).toBeNull()
+    })
+
+    it('cost row shows the cost only when there is one', () => {
+      renderCard(makeTask())
+      expect(screen.getByText('Koszt').nextElementSibling?.textContent).toBe('$4,12')
+      cleanup()
+      renderCard(makeTask({ cost: null }))
+      expect(screen.queryByText('Koszt')).toBeNull()
+    })
+
+    it('blocked description shows only for a block', () => {
+      const text = 'Wznów, gdy przeszkoda zniknie: zadanie wróci do kolejki.'
+      renderCard(blockedWith('implement'))
+      expect(screen.getByText(text)).toBeTruthy()
+      cleanup()
+      renderCard(makeTask({ ...noPr, labels: ['blocked', 'question'], attention: question }))
+      expect(screen.queryByText(text)).toBeNull()
+      cleanup()
+      renderCard(makeTask({ ...noPr }))
+      expect(screen.queryByText(text)).toBeNull()
+    })
+
+    it('links the PR, screenshots and run log', () => {
+      renderCard(makeTask({ runLogUrl: 'https://github.com/o/r/actions/runs/77' }))
+      expect(screen.getByRole('link', { name: '#57' }).getAttribute('href')).toBe(PR_URL)
+      expect(screen.queryByRole('link', { name: 'Issue na GitHubie' })).toBeNull()
+      expect(screen.getByRole('link', { name: 'Zrzuty ekranu' }).getAttribute('href')).toBe(
+        'https://github.com/o/r/pull/57#issuecomment-1',
+      )
+      expect(screen.getByRole('link', { name: 'Log przebiegu' }).getAttribute('href')).toBe(
+        'https://github.com/o/r/actions/runs/77',
+      )
+    })
+
+    it('links the issue when there is no PR', () => {
+      renderCard(makeTask(noPr))
+      expect(screen.getByRole('link', { name: 'Issue na GitHubie' }).getAttribute('href')).toBe(
+        'https://github.com/o/r/issues/5',
+      )
+      expect(screen.queryByText('PR')).toBeNull()
+      expect(screen.queryByRole('link', { name: 'Zrzuty ekranu' })).toBeNull()
+      expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
+    })
+
+    it('blocked run log link replaces the issue link', () => {
+      const log = 'https://github.com/o/r/actions/runs/77'
+      renderCard(blockedWith('implement', { runLogUrl: log }))
+      expect(screen.getByRole('link', { name: 'Log przebiegu' }).getAttribute('href')).toBe(log)
+      expect(screen.queryByRole('link', { name: 'Issue na GitHubie' })).toBeNull()
+      cleanup()
+      renderCard(blockedWith('implement'))
+      expect(screen.getByRole('link', { name: 'Issue na GitHubie' })).toBeTruthy()
+      expect(screen.queryByRole('link', { name: 'Log przebiegu' })).toBeNull()
+      cleanup()
+      renderCard(makeTask({ ...noPr, labels: ['blocked', 'question'], attention: question }))
+      expect(screen.getByRole('link', { name: 'Issue na GitHubie' })).toBeTruthy()
+    })
+  })
+
   it('merge link and verdict buttons', () => {
     renderCard(makeTask())
     const merge = screen.getByRole('link', { name: 'Scal na GitHubie' })
