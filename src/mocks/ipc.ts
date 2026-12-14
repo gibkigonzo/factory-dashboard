@@ -1,5 +1,4 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import user from '../../e2e/fixtures/user.json'
 import { projectResponses } from './fixtures'
 
 /** Odpowiedzi komend Rusta w e2e i na zrzutach, po nazwie komendy. Dopisuje je zadanie, które dodaje komendę. */
@@ -7,12 +6,6 @@ const responses: Record<string, unknown> = {
   auth_status: { kind: 'signed_in', message: 'Zalogowany' },
   auth_start: { user_code: 'WDJB-MJHT', verification_uri: 'https://github.com/login/device', expires_in: 900 },
   auth_cancel: { kind: 'signed_out', message: 'Niezalogowany' },
-}
-
-/** Odpowiedzi API GitHuba po ścieżce żądania `github_request`, z fikstur w e2e/fixtures/. */
-const githubResponses: Record<string, unknown> = {
-  '/user': user,
-  ...projectResponses,
 }
 
 /** Klucz w localStorage: `empty`, `loading` albo `network-error` zmienia odpowiedź na listę projektów. */
@@ -44,11 +37,11 @@ export function installIpcMock(): void {
       }
       // Like GitHub, the issues list answers only the requested `state`.
       const state = query?.find(([key]) => key === 'state')?.[1]
-      const issues = githubResponses[path]
+      const issues = projectResponses[path]
       if (path.endsWith('/issues') && Array.isArray(issues) && state) {
         return { status: 200, body: issues.filter((issue: { state?: string }) => issue.state === state) }
       }
-      if (path in githubResponses) return { status: 200, body: githubResponses[path] }
+      if (path in projectResponses) return { status: 200, body: projectResponses[path] }
       // Jak Rust: ścieżka bez odpowiedzi to 404, np. brak gałęzi dziennika.
       return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
     }

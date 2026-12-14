@@ -1,0 +1,25 @@
+{
+  "/repos/wlasciciel/gamma/contents/.github/workflows": [{ "path": ".github/workflows/factory.yml", "type": "file" }],
+  "/repos/wlasciciel/gamma/contents/.github/workflows/factory.yml": {
+    "$file": "jobs:\n  factory:\n    uses: gibkigonzo/factory/.github/workflows/pipeline.yml@main\n"
+  },
+  "/repos/wlasciciel/gamma/issues": [
+    {
+      "number": 9,
+      "state": "open",
+      "title": "Limit zapytań",
+      "body": "<!-- factory:stop {\"until\":\"2099-01-01T12:00:00Z\"} -->",
+      "updated_at": "2026-11-20T08:00:00Z",
+      "labels": [{ "name": "factory:stopped" }]
+    }
+  ],
+  "/repos/wlasciciel/gamma/pulls": [
+    {
+      "number": 30,
+      "updated_at": "2026-11-01T08:00:00Z",
+      "body": null,
+      "user": { "login": "dependabot[bot]" },
+      "head": { "ref": "dependabot/npm_and_yarn/vite-7" }
+    }
+  ]
+}

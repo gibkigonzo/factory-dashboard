@@ -1,5 +1,3 @@
-import projects from '../../e2e/fixtures/projects.json'
-
 function toBase64(text: string): string {
   let binary = ''
   for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte)
@@ -14,7 +12,25 @@ function resolve(value: unknown): unknown {
   return value
 }
 
-/** GitHub answers for the project list, by request path; a path that is missing answers 404 in the mock. */
-export const projectResponses: Record<string, unknown> = Object.fromEntries(
-  Object.entries(projects as Record<string, unknown>).map(([path, value]) => [path, resolve(value)]),
-)
+/** Merges fixture files (name → `path → response`) into one map; a path in two files is an error. */
+export function mergeFixtures(files: Record<string, Record<string, unknown>>): Record<string, unknown> {
+  const merged: Record<string, unknown> = {}
+  const owners = new Map<string, string>()
+  for (const [file, entries] of Object.entries(files)) {
+    for (const [path, value] of Object.entries(entries)) {
+      const owner = owners.get(path)
+      if (owner !== undefined) throw new Error(`Fixture path ${path} is defined in both ${owner} and ${file}`)
+      owners.set(path, file)
+      merged[path] = resolve(value)
+    }
+  }
+  return merged
+}
+
+const files = import.meta.glob<Record<string, unknown>>('../../e2e/fixtures/github/**/*.json', {
+  eager: true,
+  import: 'default',
+})
+
+/** GitHub answers by request path, from every file in e2e/fixtures/github/; a missing path answers 404 in the mock. */
+export const projectResponses: Record<string, unknown> = mergeFixtures(files)

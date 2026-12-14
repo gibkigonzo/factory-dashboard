@@ -1,0 +1,44 @@
+{
+  "/repos/wlasciciel/aplikacja-budzet/issues/33": {
+    "number": 33,
+    "state": "open",
+    "title": "Budżet domowy dla kilku osób",
+    "body": "## Cel\nKilka osób prowadzi wspólny budżet domowy i widzi te same wydatki.\n\n## Kryteria akceptacji (sprawdzalne maszynowo)\n- [ ] Właściciel budżetu zaprasza osobę linkiem i widzi ją na liście członków.\n- [ ] Członek widzi i dodaje wydatki wspólnego budżetu.\n\n## Poza zakresem\n- Powiadomienia",
+    "updated_at": "2026-12-01T01:00:00Z",
+    "labels": [{ "name": "planned" }]
+  },
+  "/repos/wlasciciel/aplikacja-budzet/issues/33/comments": [
+    {
+      "id": 501,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:plan -->\n<details><summary>JSON</summary>\n\n```json\n{\"summary\":\"Budżet dostaje listę członków z rolą. Właściciel budżetu zaprasza osobę linkiem i może ją usunąć.\",\"size\":{\"lines\":90,\"files\":4},\"expected_level\":\"High\",\"decisions\":[{\"choice\":\"Osobna tabela członków budżetu\",\"reason\":\"Rola i data dołączenia należą do członkostwa, nie do budżetu.\",\"rejected\":[\"lista adresów e-mail w samym budżecie\"]}]}\n```\n</details>"
+    }
+  ],
+  "/repos/wlasciciel/aplikacja-budzet/issues/233/comments": [
+    {
+      "id": 610,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:report -->\nOcena ryzyka\n<!-- factory:risk-data {\"level\":\"High\",\"split\":false,\"gates\":[],\"top\":\"zmiana dostępu do budżetu w strefie security.\",\"rules\":[{\"rule\":\"zones\",\"name\":\"Strefy\",\"level\":\"High\",\"reasons\":[\"src/lib/budget/members.ts: strefa security\"]},{\"rule\":\"behavior\",\"name\":\"Zachowanie i odwracalność\",\"level\":\"High\",\"reasons\":[\"Zmienia, kto widzi budżet: dane innych osób trafiają do zaproszonych.\"]},{\"rule\":\"tests\",\"name\":\"Brak testów\",\"level\":\"Low\",\"reasons\":[\"Zmieniony kod jest w strefach z testami.\"]},{\"rule\":\"size\",\"name\":\"Rozmiar\",\"level\":\"Low\",\"reasons\":[\"Kod produkcyjny: 86 linii, 4 pliki.\"]},{\"rule\":\"evidence\",\"name\":\"Dowody\",\"level\":\"Low\",\"reasons\":[\"Komplet dowodów dla Low.\"]}]} -->\n<!-- factory:follow-up [{\"perspective\":\"tests\",\"level\":\"low\",\"summary\":\"Brak testu, że usunięty członek traci dostęp do budżetu od razu.\"},{\"perspective\":\"design\",\"level\":\"high\",\"kind\":\"design-system\",\"summary\":\"Brakuje wariantu odznaki w Design Systemie.\"},{\"perspective\":\"security\",\"level\":\"medium\",\"summary\":\"Zaproszenie do budżetu nie wygasa, więc stary link daje dostęp także po usunięciu osoby.\"}] -->"
+    },
+    {
+      "id": 611,
+      "user": { "login": "obcy-autor" },
+      "body": "<!-- factory:report -->\n<!-- factory:risk-data {\"level\":\"Low\",\"top\":\"Tekst obcego autora\",\"rules\":[]} -->"
+    },
+    {
+      "id": 606,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:screenshots -->\nZrzuty ekranu. Log: https://github.com/wlasciciel/aplikacja-budzet/actions/runs/9001"
+    },
+    {
+      "id": 602,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:shadow -->\n<!-- factory:shadow-data {\"round\":3,\"level\":\"High\",\"action\":\"escalate\"} -->"
+    },
+    {
+      "id": 603,
+      "user": { "login": "github-actions[bot]" },
+      "body": "<!-- factory:usage [{\"stage\":\"planner\",\"cost_usd\":1.12},{\"stage\":\"implementer\",\"cost_usd\":3.0}] -->"
+    }
+  ]
+}
