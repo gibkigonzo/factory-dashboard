@@ -1,5 +1,4 @@
 import { parseFactoryProjects, type RepoWorkflows } from '../factory/project'
-import { parseJournal } from '../factory/journal'
 import { projectCard, type CardIssue, type CardPr, type ProjectCard } from '../factory/projectCard'
 import { reviewAction } from '../factory/review'
 import { githubRequest } from './request'
@@ -7,10 +6,13 @@ import {
   PER_PAGE,
   decode,
   fetchIssues,
+  fetchJournal,
+  fetchOpenPulls,
   fetchPrComments,
   getOrNull,
   withoutPulls,
   type ContentsFile,
+  type PullItem,
 } from './githubData'
 
 interface RepoItem {
@@ -22,12 +24,6 @@ interface RepoItem {
 interface ContentsEntry {
   path: string
   type: string
-}
-
-interface PullItem {
-  number: number
-  updated_at: string
-  head: { ref: string }
 }
 
 async function fetchWorkflows(repo: string): Promise<RepoWorkflows> {
@@ -51,10 +47,10 @@ async function fetchPr(repo: string, pr: PullItem): Promise<CardPr> {
 
 async function fetchCard(repo: RepoItem, version: string | null): Promise<ProjectCard> {
   const name = repo.full_name
-  const [issues, pulls, journalFile] = await Promise.all([
+  const [issues, pulls, journal] = await Promise.all([
     fetchIssues(name, 'open'),
-    githubRequest<PullItem[]>({ method: 'GET', path: `/repos/${name}/pulls`, query: [['state', 'open'], PER_PAGE] }),
-    getOrNull<ContentsFile>(`/repos/${name}/contents/journal.json`, [['ref', 'factory-journal']]),
+    fetchOpenPulls(name),
+    fetchJournal(name),
   ])
   const prs = await Promise.all(pulls.map((pr) => fetchPr(name, pr)))
   const cardIssues: CardIssue[] = withoutPulls(issues).map((i) => ({
@@ -65,7 +61,6 @@ async function fetchCard(repo: RepoItem, version: string | null): Promise<Projec
     body: i.body,
     updatedAt: i.updated_at,
   }))
-  const journal = parseJournal(name, journalFile ? decode(journalFile) : null).value
   return projectCard({ repo: name, version, pushedAt: repo.pushed_at, issues: cardIssues, prs, journal })
 }
 

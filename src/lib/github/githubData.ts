@@ -1,4 +1,5 @@
 import type { PrComment } from '../factory/blocks'
+import { JOURNAL_BRANCH, JOURNAL_PATH, parseJournal, type Journal } from '../factory/journal'
 import { githubRequest, type GithubError } from './request'
 
 export interface ContentsFile {
@@ -75,6 +76,29 @@ export function fetchPrComments(repo: string, number: number): Promise<PrComment
     path: `/repos/${repo}/issues/${number}/comments`,
     query: [PER_PAGE],
   })
+}
+
+export interface PullItem {
+  number: number
+  body: string | null
+  updated_at: string
+  head: { ref: string }
+  user: { login: string }
+}
+
+/** Open pull requests of a repo (first page). */
+export function fetchOpenPulls(repo: string): Promise<PullItem[]> {
+  return githubRequest<PullItem[]>({
+    method: 'GET',
+    path: `/repos/${repo}/pulls`,
+    query: [['state', 'open'], PER_PAGE],
+  })
+}
+
+/** The factory journal of a repo, read from its journal branch; a missing file gives `missing`. */
+export async function fetchJournal(repo: string): Promise<Journal> {
+  const file = await getOrNull<ContentsFile>(`/repos/${repo}/contents/${JOURNAL_PATH}`, [['ref', JOURNAL_BRANCH]])
+  return parseJournal(repo, file ? decode(file) : null).value
 }
 
 /** Drops pull requests from the issues endpoint's items. */
