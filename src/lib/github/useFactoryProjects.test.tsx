@@ -2,7 +2,7 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
 import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createQueryWrapper } from '../../__tests__/queryClient'
-import { githubResponses } from '../../mocks/fixtures'
+import { projectResponses } from '../../mocks/fixtures'
 import { useFactoryProjects } from './useFactoryProjects'
 
 function renderFactoryProjects() {
@@ -23,7 +23,7 @@ function queryOf(path: string): Record<string, string> {
   return Object.fromEntries(calls.filter((c) => c.path === path).flatMap((c) => c.query))
 }
 
-function mockGithub(answers: Answers = githubResponses, reject?: Reject): void {
+function mockGithub(answers: Answers = projectResponses, reject?: Reject): void {
   calls = []
   mockIPC((command, args) => {
     if (command !== 'github_request') throw new Error(`Unexpected command ${command}`)
@@ -52,10 +52,10 @@ describe('useFactoryProjects', () => {
   })
 
   it('puts the project waiting for your decision first even when another has newer activity', async () => {
-    const repos = (githubResponses['/user/repos'] as { full_name: string; pushed_at: string }[]).map((r) =>
+    const repos = (projectResponses['/user/repos'] as { full_name: string; pushed_at: string }[]).map((r) =>
       r.full_name === 'wlasciciel/gamma' ? { ...r, pushed_at: '2027-01-01T00:00:00Z' } : r,
     )
-    mockGithub({ ...githubResponses, '/user/repos': repos })
+    mockGithub({ ...projectResponses, '/user/repos': repos })
     const { result } = renderFactoryProjects()
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     const cards = result.current.data ?? []
@@ -126,7 +126,7 @@ describe('useFactoryProjects', () => {
       labels: [],
       pull_request: {},
     }))
-    const base = githubResponses as Record<string, unknown>
+    const base = projectResponses as Record<string, unknown>
     mockIPC((_command, args) => {
       const request = (args as { request: { path: string; query?: [string, string][] } }).request
       calls.push({ path: request.path, query: request.query ?? [] })
@@ -156,7 +156,7 @@ describe('useFactoryProjects', () => {
   })
 
   it('other HTTP error on the journal puts the query in error state', async () => {
-    mockGithub(githubResponses, (path) =>
+    mockGithub(projectResponses, (path) =>
       path === '/repos/wlasciciel/alpha/contents/journal.json'
         ? { kind: 'http', message: 'Błąd GitHuba', status: 500 }
         : undefined,
@@ -166,7 +166,7 @@ describe('useFactoryProjects', () => {
   })
 
   it('network error puts the query in error state', async () => {
-    mockGithub(githubResponses, (path) =>
+    mockGithub(projectResponses, (path) =>
       path === '/user/repos' ? { kind: 'network', message: 'Nie udało się połączyć z GitHubem' } : undefined,
     )
     const { result } = renderFactoryProjects()
@@ -175,7 +175,7 @@ describe('useFactoryProjects', () => {
   })
 
   it('network error for one project gives an error and not a partial list', async () => {
-    mockGithub(githubResponses, (path) =>
+    mockGithub(projectResponses, (path) =>
       path === '/repos/wlasciciel/beta/issues'
         ? { kind: 'network', message: 'Nie udało się połączyć z GitHubem' }
         : undefined,

@@ -1,5 +1,5 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import { githubResponses } from './fixtures'
+import { projectResponses } from './fixtures'
 
 /** Odpowiedzi komend Rusta w e2e i na zrzutach, po nazwie komendy. Dopisuje je zadanie, które dodaje komendę. */
 const responses: Record<string, unknown> = {
@@ -37,11 +37,11 @@ export function installIpcMock(): void {
       }
       // Like GitHub, the issues list answers only the requested `state`.
       const state = query?.find(([key]) => key === 'state')?.[1]
-      const issues = githubResponses[path]
+      const issues = projectResponses[path]
       if (path.endsWith('/issues') && Array.isArray(issues) && state) {
         return { status: 200, body: issues.filter((issue: { state?: string }) => issue.state === state) }
       }
-      if (path in githubResponses) return { status: 200, body: githubResponses[path] }
+      if (path in projectResponses) return { status: 200, body: projectResponses[path] }
       // Jak Rust: ścieżka bez odpowiedzi to 404, np. brak gałęzi dziennika.
       return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
     }

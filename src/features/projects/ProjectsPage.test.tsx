@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createQueryWrapper, createTestQueryClient } from '../../__tests__/queryClient'
-import { githubResponses } from '../../mocks/fixtures'
+import { projectResponses } from '../../mocks/fixtures'
 import { ProjectsPage } from './ProjectsPage'
 
 let reposCalls = 0
@@ -20,7 +20,7 @@ function mockGithub(options: { reposError?: () => unknown; repos?: unknown[] } =
       if (error !== undefined) return Promise.reject(error)
       if (options.repos) return { status: 200, body: options.repos }
     }
-    if (path in githubResponses) return { status: 200, body: githubResponses[path] }
+    if (path in projectResponses) return { status: 200, body: projectResponses[path] }
     return Promise.reject({ kind: 'http', message: 'Nie znaleziono', status: 404 })
   })
 }
