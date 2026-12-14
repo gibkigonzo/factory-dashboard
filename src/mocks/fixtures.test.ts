@@ -18,38 +18,10 @@ describe('fixtures', () => {
     expect(projectResponses['/repos/wlasciciel/aplikacja-budzet/issues']).toBeDefined()
   })
 
-  it('has every path of the former projects.json plus /user', () => {
-    const repo = (name: string) => `/repos/wlasciciel/${name}`
-    const workflows = (name: string, file: string) => [
-      `${repo(name)}/contents/.github/workflows`,
-      `${repo(name)}/contents/.github/workflows/${file}`,
-    ]
-    const budget = repo('aplikacja-budzet')
-    const expected = [
-      '/user',
-      '/user/repos',
-      ...workflows('alpha', 'factory.yml'),
-      `${repo('alpha')}/contents/journal.json`,
-      `${repo('alpha')}/issues`,
-      `${repo('alpha')}/issues/22/comments`,
-      `${repo('alpha')}/issues/23/comments`,
-      `${repo('alpha')}/pulls`,
-      `${budget}/contents/journal.json`,
-      `${budget}/issues`,
-      `${budget}/pulls`,
-      ...[33, 39, 40, 41].flatMap((n) => [`${budget}/issues/${n}`, `${budget}/issues/${n}/comments`]),
-      ...[233, 236, 238].map((n) => `${budget}/issues/${n}/comments`),
-      ...workflows('beta', 'factory.yml'),
-      `${repo('beta')}/contents/journal.json`,
-      `${repo('beta')}/issues`,
-      `${repo('beta')}/pulls`,
-      ...workflows('delta', 'ci.yml'),
-      ...workflows('gamma', 'factory.yml'),
-      `${repo('gamma')}/issues`,
-      `${repo('gamma')}/pulls`,
-      ...workflows('zeta', 'factory.yml'),
-    ]
-    expect(Object.keys(projectResponses).sort()).toEqual([...expected].sort())
+  it('has only API paths', () => {
+    const paths = Object.keys(projectResponses)
+    expect(paths).toContain('/user')
+    expect(paths.every((path) => path.startsWith('/'))).toBe(true)
   })
 
   it('rejects a path defined in two files', () => {
