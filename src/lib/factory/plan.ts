@@ -1,3 +1,4 @@
+import { plural } from '@/lib/plural'
 import { TRUSTED_AUTHORS, isRecord, type PrComment } from './blocks'
 
 export interface PlanDecision {
@@ -93,13 +94,6 @@ export function parsePlan(comments: PrComment[]): Plan | null {
   const data = parsePlanData(newest.body)
   const dependencies = parseDependencies(data)
   return planFromData(data, dependencies) ?? parsePlanJson(newest.body, dependencies)
-}
-
-const plurals = new Intl.PluralRules('pl')
-
-function plural(n: number, one: string, few: string, many: string): string {
-  const category = plurals.select(n)
-  return `${n} ${category === 'one' ? one : category === 'few' ? few : many}`
 }
 
 /** Estimate line, e.g. "Szacunek: 90 linii, 4 pliki · prognoza High". */
