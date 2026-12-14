@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { LoginCodePanel } from './LoginCodePanel'
+import { LoginHeading } from './LoginHeading'
 import { useLogin } from './useLogin'
 
 const NOTE = 'Token zostaje w systemowym pęku kluczy.'
@@ -34,14 +35,14 @@ export function LoginPage() {
           ) : (
             <>
               <div className="flex flex-1 flex-col justify-center gap-2 lg:flex-none lg:gap-1 lg:px-4">
-                <h1 className="font-heading text-2xl leading-8 font-semibold lg:text-base lg:leading-snug lg:font-medium">
-                  {state.phase === 'error' ? state.status.message : 'Zaloguj się'}
-                </h1>
-                <p className="text-base text-muted-foreground lg:text-sm">
-                  {state.phase === 'error'
-                    ? 'Zaloguj się jeszcze raz, żeby dalej korzystać z aplikacji.'
-                    : 'Dostaniesz kod, który wpiszesz na stronie GitHuba.'}
-                </p>
+                <LoginHeading
+                  title={state.phase === 'error' ? state.status.message : 'Zaloguj się'}
+                  description={
+                    state.phase === 'error'
+                      ? 'Zaloguj się jeszcze raz, żeby dalej korzystać z aplikacji.'
+                      : 'Dostaniesz kod, który wpiszesz na stronie GitHuba.'
+                  }
+                />
               </div>
               <div className="flex flex-col gap-4 lg:px-4">
                 <Button type="button" onClick={() => void start()}>

@@ -1,6 +1,7 @@
 import { Copy, ExternalLink, LoaderCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { LoginCode } from './authCommands'
+import { LoginHeading } from './LoginHeading'
 
 interface LoginCodePanelProps {
   code: LoginCode
@@ -15,10 +16,7 @@ export function LoginCodePanel({ code, onCancel }: LoginCodePanelProps) {
   return (
     <>
       <div className="flex flex-col gap-1 lg:px-4">
-        <h1 className="font-heading text-2xl leading-8 font-semibold lg:text-base lg:leading-snug lg:font-medium">
-          Wpisz kod w GitHubie
-        </h1>
-        <p className="text-base text-muted-foreground lg:text-sm">Kod wygasa za {minutes} minut.</p>
+        <LoginHeading title="Wpisz kod w GitHubie" description={`Kod wygasa za ${minutes} minut.`} />
       </div>
       <div className="flex flex-1 flex-col gap-4 lg:flex-none lg:px-4">
         <div

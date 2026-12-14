@@ -126,4 +126,37 @@ describe('LoginPage', () => {
     expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Brak połączenia z GitHubem')
     expect(screen.getByRole('button', { name: 'Spróbuj ponownie' })).toBeTruthy()
   })
+
+  it("start, error and code screens each have exactly one level-1 heading with today's text", async () => {
+    const user = userEvent.setup()
+    setup({ wait: () => Promise.resolve({ kind: 'expired', message: 'Kod wygasł' }) })
+
+    expect((await screen.findAllByRole('heading', { level: 1 })).map((h) => h.textContent)).toEqual(['Zaloguj się'])
+    expect(screen.getByText('Dostaniesz kod, który wpiszesz na stronie GitHuba.')).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: 'Zaloguj się przez GitHuba' }))
+    await screen.findByText('Zaloguj się jeszcze raz, żeby dalej korzystać z aplikacji.')
+    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Kod wygasł'])
+  })
+
+  it('code screen has one level-1 heading with its text', async () => {
+    const user = userEvent.setup()
+    setup()
+    await user.click(await screen.findByRole('button', { name: 'Zaloguj się przez GitHuba' }))
+
+    expect((await screen.findAllByRole('heading', { level: 1 })).map((h) => h.textContent)).toEqual([
+      'Wpisz kod w GitHubie',
+    ])
+    expect(screen.getByText('Kod wygasa za 15 minut.')).toBeTruthy()
+  })
+
+  it('start and code screen headings share the same classes', async () => {
+    const user = userEvent.setup()
+    setup()
+    const startClass = (await screen.findByRole('heading', { level: 1 })).getAttribute('class')
+    await user.click(screen.getByRole('button', { name: 'Zaloguj się przez GitHuba' }))
+    await screen.findByLabelText('Kod urządzenia')
+
+    expect(screen.getByRole('heading', { level: 1 }).getAttribute('class')).toBe(startClass)
+  })
 })
