@@ -50,6 +50,13 @@ describe('ProjectsPage', () => {
     expect(screen.queryByText(/Bramka 1/)).toBeNull()
   })
 
+  it('does not show an archived repo', async () => {
+    mockGithub()
+    renderPage()
+    expect(await screen.findByRole('link', { name: 'alpha' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'zeta' })).toBeNull()
+  })
+
   it('shows loading state while fetching', () => {
     mockIPC(() => new Promise(() => undefined))
     renderPage()
