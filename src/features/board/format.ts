@@ -1,7 +1,6 @@
 import type { ProjectBoard } from '@/lib/factory/boardModel'
 import { MAX_REVIEW_ROUNDS } from '@/lib/factory/review'
-
-const plurals = new Intl.PluralRules('pl')
+import { plural } from '@/lib/plural'
 
 export function roundText(round: number): string {
   return `runda ${round} z ${MAX_REVIEW_ROUNDS}`
@@ -14,7 +13,5 @@ export function openTasksCount(board: ProjectBoard): number {
 
 /** "1 otwarte zadanie", "3 otwarte zadania", "5 otwartych zadań". */
 export function openTasksText(count: number): string {
-  const category = plurals.select(count)
-  if (category === 'one') return `${count} otwarte zadanie`
-  return `${count} ${category === 'few' ? 'otwarte zadania' : 'otwartych zadań'}`
+  return plural(count, 'otwarte zadanie', 'otwarte zadania', 'otwartych zadań')
 }
