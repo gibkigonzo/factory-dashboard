@@ -71,6 +71,34 @@ describe('PlanCard', () => {
     expect(screen.getByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
   })
 
+  it('shows the summary, the estimate and the decisions', () => {
+    renderCard(makeTask(), 1, {
+      ...plan,
+      level: 'High',
+      decisions: [{ choice: 'Wybór A', reason: 'Powód A', rejected: ['Opcja B', 'Opcja C'] }],
+    })
+    expect(screen.getByText('Podsumowanie planu')).toBeTruthy()
+    expect(screen.getByText('Szacunek: 90 linii, 4 pliki · prognoza High')).toBeTruthy()
+    expect(screen.getByText('Decyzje')).toBeTruthy()
+    expect(screen.getByText('Wybór A')).toBeTruthy()
+    expect(screen.getByText('Powód A')).toBeTruthy()
+    expect(screen.getByText('Odrzucone: Opcja B; Opcja C')).toBeTruthy()
+  })
+
+  it('hides the decisions section when the plan has none', () => {
+    renderCard()
+    expect(screen.getByText('Podsumowanie planu')).toBeTruthy()
+    expect(screen.queryByText('Decyzje')).toBeNull()
+    expect(screen.queryByText(/Odrzucone/)).toBeNull()
+  })
+
+  it('shows the no-plan message without a plan', () => {
+    renderCard(makeTask(), 1, null)
+    expect(screen.getByRole('heading', { name: 'Plan' })).toBeTruthy()
+    expect(screen.getByText('Zadanie nie ma jeszcze planu.')).toBeTruthy()
+    expect(screen.queryByText('Decyzje')).toBeNull()
+  })
+
   it('lists new dependencies above the approve button', () => {
     renderCard(makeTask(), 1, {
       ...plan,
