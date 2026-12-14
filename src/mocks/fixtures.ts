@@ -33,4 +33,4 @@ const files = import.meta.glob<Record<string, unknown>>('../../e2e/fixtures/gith
 })
 
 /** GitHub answers by request path, from every file in e2e/fixtures/github/; a missing path answers 404 in the mock. */
-export const projectResponses: Record<string, unknown> = mergeFixtures(files)
+export const githubResponses: Record<string, unknown> = mergeFixtures(files)
